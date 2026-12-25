@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>北部不分拉｜2026 年度總覽</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --dora-blue: #0096e1;
+      --dora-blue-dark: #0077b6;
+      --dora-sky: #e6f6ff;
+      --dora-red: #e60012;
+      --dora-bell: #ffd400;
+      --dora-door: #ff7eb3;
+      --dora-ink: #1e293b;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, #ffffff 0 28px, transparent 29px),
+        radial-gradient(circle at 88% 18%, #ffffff 0 36px, transparent 37px),
+        linear-gradient(180deg, #d7f0ff 0%, #eef8ff 45%, #ddf2ff 100%);
+      color: var(--dora-ink);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .pb-safe { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* 漫畫風圓潤粗框＋硬陰影（取代原本雜亂的細灰框） */
+    .dora-card {
+      background: #ffffff;
+      border: 2.5px solid #1e293b;
+      border-radius: 26px;
+      box-shadow: 0 5px 0 rgba(0, 119, 182, 0.16);
+    }
+
+    .dora-card-soft {
+      background: #f4fbff;
+      border: 2px solid #bae6fd;
+      border-radius: 20px;
+    }
+
+    /* 四次元百寶袋白色半圓 */
+    .dora-pocket {
+      background: #ffffff;
+      border: 3px solid #1e293b;
+      border-radius: 24px 24px 120px 120px;
+      box-shadow: inset 0 -6px 0 rgba(0, 150, 225, 0.1), 0 6px 0 rgba(0, 0, 0, 0.12);
+    }
+
+    /* 任意門粉紅相框 */
+    .dora-door-frame {
+      background: #fff5f9;
+      border: 3px solid var(--dora-door);
+      border-radius: 20px;
+      box-shadow: 0 4px 0 rgba(236, 72, 153, 0.25);
+    }
+
+    /* 哆啦A夢金鈴鐺按鈕 */
+    .dora-bell-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 30%, #fff480, #ffd400 62%, #eab308 100%);
+      border: 2.5px solid #1e293b;
+      box-shadow: 0 3px 0 rgba(30, 41, 59, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .dora-bell-btn:active { transform: scale(0.92); }
+
+    @keyframes bellSwing {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(16deg); }
+      45% { transform: rotate(-14deg); }
+      70% { transform: rotate(10deg); }
+    }
+    .bell-ring { animation: bellSwing 0.6s ease-in-out; }
+
+    .scratch-canvas { touch-action: none; transition: opacity 0.45s ease-out; }
+    .scratch-canvas.revealed { opacity: 0; pointer-events: none; }
+
+    @keyframes popReveal {
+      0% { transform: scale(0.9); }
+      60% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .animate-pop-reveal { animation: popReveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .animate-shake { animation: shakeError 0.35s ease-in-out; }
+
+    /* 導覽列選中狀態 */
+    .nav-btn[aria-selected="true"] {
+      background: #e0f4ff;
+      color: #006699;
+      border: 2px solid #0096e1;
+      box-shadow: 0 2px 0 rgba(0, 150, 225, 0.25);
+    }
+
+    /* 手機橫拿（高度偏矮）微調，避免燈箱與卡片過於擁擠 */
+    @media (orientation: landscape) and (max-height: 500px) {
+      #gallery-lightbox .lb-media-area { min-height: 55dvh; }
+      #gallery-lightbox #lb-img { max-height: 58dvh; }
+      #gallery-lightbox .lb-info-area { padding: 0.625rem 1rem; }
+    }
+  </style>
+</head>
+<body class="min-h-dvh antialiased">
+  <canvas id="confetti-canvas" class="pointer-events-none fixed inset-0 z-50 h-full w-full"></canvas>
+
+  <div class="mx-auto flex min-h-dvh w-full max-w-5xl flex-col bg-[#f7fcff] shadow-xl">
+    <!-- 頂部：紅項圈＋立體金鈴鐺標題列（桌面版同步內嵌 5 大分頁導覽） -->
+    <header class="sticky top-0 z-30 border-b-[4px] border-[#e60012] bg-white/95 px-4 py-2.5 backdrop-blur-md">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <button id="dora-bell-trigger" type="button" class="dora-bell-btn shrink-0" aria-label="搖響哆啦鈴鐺">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none">
+              <line x1="2" y1="9" x2="22" y2="9" stroke="#1e293b" stroke-width="2.2" />
+              <circle cx="12" cy="14" r="2.2" fill="#1e293b" />
+              <line x1="12" y1="16" x2="12" y2="21" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </button>
+          <h1 id="page-title" class="text-base font-black tracking-wide text-[#0077b6] sm:text-lg">首頁</h1>
+        </div>
+
+        <!-- 桌面／橫向平板頂部導覽列（手機直拿隱藏） -->
+        <div role="tablist" aria-label="桌面主導覽列" class="hidden md:flex items-center gap-1.5">
+          <button type="button" role="tab" data-tab="home" aria-controls="tab-home" aria-selected="true" class="nav-btn flex items-center gap-1.5 rounded-full border-2 border-transparent px-3.5 py-1.5 text-xs font-black text-slate-500 transition hover:bg-sky-50 active:scale-95">
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+            <span>首頁</span>
+          </button>
+          <button type="button" role="tab" data-tab="leaderboard" aria-controls="tab-leaderboard" aria-selected="false" class="nav-btn flex items-center gap-1.5 rounded-full border-2 border-transparent px-3.5 py-1.5 text-xs font-black text-slate-500 transition hover:bg-sky-50 active:scale-95">
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+            <span>排行榜</span>
+          </button>
+          <button type="button" role="tab" data-tab="gallery" aria-controls="tab-gallery" aria-selected="false" class="nav-btn flex items-center gap-1.5 rounded-full border-2 border-transparent px-3.5 py-1.5 text-xs font-black text-slate-500 transition hover:bg-sky-50 active:scale-95">
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="15.5" cy="12" r="1"/></svg>
+            <span>任意門</span>
+          </button>
+          <button type="button" role="tab" data-tab="vision" aria-controls="tab-vision" aria-selected="false" class="nav-btn flex items-center gap-1.5 rounded-full border-2 border-transparent px-3.5 py-1.5 text-xs font-black text-slate-500 transition hover:bg-sky-50 active:scale-95">
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"/></svg>
+            <span>願景</span>
+          </button>
+          <button type="button" role="tab" data-tab="quiz" aria-controls="tab-quiz" aria-selected="false" class="nav-btn flex items-center gap-1.5 rounded-full border-2 border-transparent px-3.5 py-1.5 text-xs font-black text-slate-500 transition hover:bg-sky-50 active:scale-95">
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2-2.4 3.7M12 17h.01"/></svg>
+            <span>測驗</span>
+          </button>
+        </div>
+
+        <span class="h-[34px] w-[34px] md:hidden" aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <main class="flex-1 px-4 pt-4 pb-28 md:px-6 md:pt-6 md:pb-12">
+      <!-- 分頁 0：首頁（大幅精簡小字與雜亂標籤，加入經典哆啦臉＋四次元百寶袋） -->
+      <section id="tab-home" role="tabpanel" aria-labelledby="nav-home" class="tab-panel space-y-5">
+        <!-- 哆啦A夢主視覺卡片 -->
+        <div class="relative overflow-hidden rounded-[30px] border-[3px] border-[#1e293b] bg-[#0096e1] px-5 pt-5 pb-6 text-white shadow-[0_6px_0_rgba(0,119,182,0.28)]">
+          <!-- 頂部簡約哆啦臉（紅鼻子＋左右貓鬍鬚＋竹蜻蜓） -->
+          <div class="flex flex-col items-center">
+            <svg viewBox="0 0 180 76" class="h-16 w-40" aria-hidden="true">
+              <!-- 竹蜻蜓 -->
+              <rect x="87" y="10" width="6" height="12" rx="3" fill="#ffd400" stroke="#1e293b" stroke-width="2"/>
+              <ellipse cx="90" cy="9" rx="28" ry="4.5" fill="#ffd400" stroke="#1e293b" stroke-width="2"/>
+              <!-- 臉部白底弧線 -->
+              <path d="M22,76 C22,36 52,22 90,22 C128,22 158,36 158,76 Z" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+              <!-- 眼睛 -->
+              <ellipse cx="77" cy="34" rx="11" ry="13" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+              <ellipse cx="103" cy="34" rx="11" ry="13" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+              <circle cx="80" cy="36" r="3.2" fill="#1e293b"/>
+              <circle cx="100" cy="36" r="3.2" fill="#1e293b"/>
+              <!-- 紅鼻子 -->
+              <circle cx="90" cy="48" r="8" fill="#e60012" stroke="#1e293b" stroke-width="2.5"/>
+              <circle cx="87.5" cy="45.5" r="2.2" fill="#ffffff"/>
+              <!-- 嘴巴中線 -->
+              <line x1="90" y1="56" x2="90" y2="70" stroke="#1e293b" stroke-width="2.4"/>
+              <!-- 左側三根鬍鬚 -->
+              <line x1="36" y1="48" x2="64" y2="52" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="33" y1="58" x2="63" y2="58" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="36" y1="68" x2="64" y2="64" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+              <!-- 右側三根鬍鬚 -->
+              <line x1="144" y1="48" x2="116" y2="52" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="147" y1="58" x2="117" y2="58" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="144" y1="68" x2="116" y2="64" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <h2 class="mt-1 text-center text-xl font-black tracking-tight sm:text-2xl">北部不分拉・2026 年度回顧</h2>
+            <p class="mt-1 text-center text-xs font-bold text-sky-100">創群第 5 年・一起上山下海</p>
+          </div>
+
+          <!-- 四次元百寶袋：裝進 3 個核心大數字（拿掉多餘小字） -->
+          <div class="dora-pocket mx-auto mt-5 max-w-2xl px-4 pt-4 pb-6 text-[#1e293b]">
+            <div class="grid grid-cols-3 divide-x-2 divide-sky-100 text-center">
+              <div class="px-1">
+                <div class="text-2xl font-black text-[#0096e1] sm:text-3xl">118</div>
+                <div class="mt-1 text-xs font-extrabold text-slate-600">開團數</div>
+              </div>
+              <div class="px-1">
+                <div class="text-2xl font-black text-[#e60012] sm:text-3xl">874</div>
+                <div class="mt-1 text-xs font-extrabold text-slate-600">參與人次</div>
+              </div>
+              <div class="px-1">
+                <div class="text-2xl font-black text-[#d97706] sm:text-3xl">35</div>
+                <div class="mt-1 text-xs font-extrabold text-slate-600">活動類型</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 桌面版／手機橫拿：趨勢圖與大事紀左右並排 -->
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <!-- 歷年趨勢圖 -->
+          <div class="dora-card flex flex-col justify-between p-5">
+            <div>
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-black text-[#0077b6]">歷年成長趨勢</h3>
+                <span class="text-xs font-bold text-slate-400">點年份看細節</span>
+              </div>
+              <div class="mt-3 flex items-center justify-end gap-4 text-xs font-bold text-slate-500">
+                <div class="flex items-center gap-1.5"><span class="inline-block h-2.5 w-2.5 rounded-sm bg-[#0096e1]"></span>開團</div>
+                <div class="flex items-center gap-1.5"><span class="inline-block h-2.5 w-2.5 rounded-full bg-[#ffd400] ring-2 ring-[#1e293b]"></span>人次</div>
+              </div>
+              <div id="trend-chart-container" class="mt-2 w-full overflow-hidden rounded-2xl bg-[#f4fbff] p-2"></div>
+            </div>
+            <div>
+              <div id="trend-detail-card" class="mt-3 rounded-2xl border-2 border-sky-200 bg-sky-50 px-3.5 py-2.5"></div>
+              <p class="mt-2 text-xs text-slate-400">* 2022/09 起開始建檔統計</p>
+            </div>
+          </div>
+
+          <!-- 歷年大事紀（清爽留白、拿掉多餘小徽章） -->
+          <div class="dora-card p-5">
+            <h3 class="text-base font-black text-[#0077b6]">歷年大事紀</h3>
+            <div id="milestones-timeline" class="relative mt-4 ml-2 space-y-4 border-l-[3px] border-sky-200 pl-5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 分頁 1：排行榜（乾淨子分頁膠囊） -->
+      <section id="tab-leaderboard" role="tabpanel" aria-labelledby="nav-leaderboard" class="tab-panel hidden space-y-4">
+        <div class="sticky top-[58px] z-20 -mx-4 bg-[#f7fcff]/95 px-4 py-2 backdrop-blur-md md:-mx-6 md:px-6">
+          <div role="tablist" aria-label="排行榜子分類" class="grid grid-cols-5 gap-1.5 md:mx-auto md:max-w-lg md:gap-2">
+            <button type="button" role="tab" data-subtab="category" aria-selected="true" class="lb-subtab-btn rounded-full px-1 py-2 text-center text-xs font-black transition active:scale-95">活動類型</button>
+            <button type="button" role="tab" data-subtab="host-count" aria-selected="false" class="lb-subtab-btn rounded-full px-1 py-2 text-center text-xs font-black transition active:scale-95">開團王</button>
+            <button type="button" role="tab" data-subtab="host-variety" aria-selected="false" class="lb-subtab-btn rounded-full px-1 py-2 text-center text-xs font-black transition active:scale-95">全能王</button>
+            <button type="button" role="tab" data-subtab="host-attendance" aria-selected="false" class="lb-subtab-btn rounded-full px-1 py-2 text-center text-xs font-black transition active:scale-95">人氣王</button>
+            <button type="button" role="tab" data-subtab="host-innovation" aria-selected="false" class="lb-subtab-btn rounded-full px-1 py-2 text-center text-xs font-black transition active:scale-95">創新王</button>
+          </div>
+        </div>
+
+        <!-- 子分頁 1：活動類型 -->
+        <div id="subtab-category" class="lb-subpanel space-y-5">
+          <div class="dora-card p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-black text-[#0077b6]">活動類型排行前三名</h3>
+              <button type="button" id="reset-category-guess-btn" class="hidden rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">重猜</button>
+            </div>
+            <p id="category-guess-hint" class="text-xs font-bold text-slate-500">猜猜看哪個是 2026 活動類型第一名？</p>
+            <div id="category-quiz-options" class="space-y-2.5"></div>
+            <div id="podium-container" class="hidden grid grid-cols-3 items-end gap-2 pt-2"></div>
+          </div>
+
+          <div class="dora-card p-4">
+            <h3 class="mb-3 text-base font-black text-[#0077b6]">熱門常駐（第 4～14 名）</h3>
+            <div id="regular-rank-list" class="space-y-2.5"></div>
+          </div>
+
+          <div class="dora-card p-4">
+            <h3 class="mb-3 text-base font-black text-[#0077b6]">特色企劃（1 團獨家）</h3>
+            <div id="niche-grid" class="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"></div>
+          </div>
+        </div>
+
+        <!-- 子分頁 2：開團次數 -->
+        <div id="subtab-host-count" class="lb-subpanel hidden space-y-5">
+          <div class="dora-card p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-black text-[#0077b6]">開團次數三冠王</h3>
+                <p class="text-xs font-bold text-slate-500">按住銀漆來回刮開揭曉</p>
+              </div>
+              <button type="button" data-reset-group="hostCount" class="reset-scratch-btn hidden rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">重刮</button>
+            </div>
+            <div id="host-count-podium" class="grid grid-cols-3 items-end gap-2 pt-1"></div>
+          </div>
+          <div class="dora-card p-4">
+            <h3 class="mb-3 text-base font-black text-[#0077b6]">主力主揪（第 4～8 名）</h3>
+            <div id="host-count-list" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- 子分頁 3：類型多元 -->
+        <div id="subtab-host-variety" class="lb-subpanel hidden space-y-5">
+          <div class="dora-card p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-black text-[#0077b6]">跨界全能三冠王（開團 BY 類型）</h3>
+                <p class="text-xs font-bold text-slate-500">按住銀漆來回刮開揭曉</p>
+              </div>
+              <button type="button" data-reset-group="hostVariety" class="reset-scratch-btn hidden rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">重刮</button>
+            </div>
+            <div id="host-variety-podium" class="grid grid-cols-3 items-end gap-2 pt-1"></div>
+          </div>
+          <div class="dora-card p-4">
+            <h3 class="mb-3 text-base font-black text-[#0077b6]">涉獵領域（3 種以上）</h3>
+            <div id="host-variety-list" class="grid grid-cols-1 gap-2.5 md:grid-cols-2"></div>
+          </div>
+        </div>
+
+        <!-- 子分頁 4：單場人氣 -->
+        <div id="subtab-host-attendance" class="lb-subpanel hidden space-y-5">
+          <div class="dora-card p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-black text-[#0077b6]">開團單場人氣三冠王</h3>
+                <p class="text-xs font-bold text-slate-500">按住銀漆來回刮開揭曉</p>
+              </div>
+              <button type="button" data-reset-group="hostAttendance" class="reset-scratch-btn hidden rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">重刮</button>
+            </div>
+            <div id="host-attendance-podium" class="grid grid-cols-3 items-end gap-2 pt-1"></div>
+          </div>
+          <div class="dora-card p-4">
+            <h3 class="mb-3 text-base font-black text-[#0077b6]">大型團主揪（第 4～7 名）</h3>
+            <div id="host-attendance-list" class="grid grid-cols-1 gap-2.5 md:grid-cols-2"></div>
+          </div>
+        </div>
+
+        <!-- 子分頁 5：創新開團 -->
+        <div id="subtab-host-innovation" class="lb-subpanel hidden space-y-4">
+          <div class="dora-card p-4">
+            <h3 class="mb-3 text-base font-black text-[#0077b6]">年度創新開團先鋒</h3>
+            <div id="host-innovation-list" class="grid grid-cols-1 gap-2.5 md:grid-cols-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 分頁 2：照片牆（任意門粉紅相框＋完整 113 張活動回憶） -->
+      <section id="tab-gallery" role="tabpanel" aria-labelledby="nav-gallery" class="tab-panel hidden space-y-4">
+        <div class="sticky top-[58px] z-20 -mx-4 bg-[#f7fcff]/95 px-4 py-2 backdrop-blur-md md:-mx-6 md:px-6">
+          <div id="gallery-filter-bar" class="flex items-center gap-1.5"></div>
+        </div>
+        <div class="flex items-center justify-between px-1">
+          <span class="text-sm font-black text-[#0077b6]">任意門相簿</span>
+          <span id="gallery-count-badge" class="rounded-full bg-[#ff7eb3] px-3 py-0.5 text-xs font-black text-white">0 場</span>
+        </div>
+        <div id="gallery-grid" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"></div>
+      </section>
+
+      <!-- 分頁 3：核心與願景 -->
+      <section id="tab-vision" role="tabpanel" aria-labelledby="nav-vision" class="tab-panel hidden space-y-5">
+        <div class="dora-card p-5">
+          <h3 class="mb-3 text-base font-black text-[#0077b6]">社群核心價值</h3>
+          <div id="core-values-grid" class="grid grid-cols-1 gap-2.5 md:grid-cols-2"></div>
+        </div>
+
+        <div class="dora-card p-5 space-y-3">
+          <h3 class="text-base font-black text-[#0077b6]">社群願景</h3>
+          <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <div class="rounded-2xl border-2 border-[#1e293b] bg-[#0096e1] p-4 text-white shadow-[0_4px_0_rgba(0,119,182,0.28)]">
+              <div class="text-xs font-black text-[#ffd400]">VISION 01</div>
+              <h4 class="mt-1 text-lg font-black">最大”活人”拉拉平台</h4>
+            </div>
+            <div class="rounded-2xl border-2 border-[#1e293b] bg-[#ffd400] p-4 text-[#1e293b] shadow-[0_4px_0_rgba(30,41,59,0.22)]">
+              <div class="text-xs font-black text-[#e60012]">VISION 02</div>
+              <h4 class="mt-1 text-lg font-black">建立拉拉大數據</h4>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 分頁 4：玩咖測驗（置中適中閱讀寬度，新增雙子分頁：玩咖測驗｜命運轉盤） -->
+      <section id="tab-quiz" role="tabpanel" aria-labelledby="nav-quiz" class="tab-panel hidden space-y-4">
+        <div class="sticky top-[58px] z-20 -mx-4 bg-[#f7fcff]/95 px-4 py-2 backdrop-blur-md md:-mx-6 md:px-6">
+          <div role="tablist" aria-label="測驗子分類" class="mx-auto grid max-w-xs grid-cols-2 gap-2">
+            <button type="button" role="tab" data-quiz-subtab="personality" aria-selected="true" class="quiz-subtab-btn rounded-full border-2 border-[#1e293b] bg-[#0096e1] px-2 py-2 text-center text-xs font-black text-white shadow-[0_2px_0_rgba(30,41,59,0.22)] transition active:scale-95">玩咖測驗</button>
+            <button type="button" role="tab" data-quiz-subtab="wheel" aria-selected="false" class="quiz-subtab-btn rounded-full border-2 border-sky-200 bg-white px-2 py-2 text-center text-xs font-black text-slate-600 transition active:scale-95">命運轉盤</button>
+          </div>
+        </div>
+        <div id="quiz-subpanel-personality" class="mx-auto w-full max-w-xl">
+          <div id="quiz-container"></div>
+        </div>
+        <div id="quiz-subpanel-wheel" class="mx-auto hidden w-full max-w-xl">
+          <div id="wheel-container"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 照片放大燈箱（任意門粉紅外框） -->
+    <div id="gallery-lightbox" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-slate-950/85 p-3 sm:p-4 backdrop-blur-sm">
+      <div class="flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-[28px] border-[4px] border-[#ff7eb3] bg-slate-900 shadow-2xl">
+        <div class="lb-media-area relative flex min-h-[40dvh] flex-1 items-center justify-center overflow-hidden bg-black">
+          <img id="lb-img" src="" alt="" class="max-h-[72dvh] w-full object-contain" />
+          <div id="lb-fallback" class="hidden flex h-full w-full flex-col items-center justify-center bg-[#0096e1] p-6 text-center text-white">
+            <span class="text-sm font-black">圖片暫時無法載入</span>
+          </div>
+          <button type="button" id="lb-close" aria-label="關閉大圖" class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-[#e60012] text-sm font-black text-white shadow">✕</button>
+          <span id="lb-city" class="absolute left-3 top-3 rounded-full bg-black/65 px-3 py-1 text-xs font-bold text-white"></span>
+        </div>
+        <div class="lb-info-area shrink-0 bg-white p-4">
+          <div class="flex items-center justify-between gap-2 text-xs font-bold text-[#0077b6]">
+            <span id="lb-date"></span>
+            <span id="lb-type" class="rounded-full bg-sky-100 px-2.5 py-0.5 font-black text-[#0077b6]"></span>
+          </div>
+          <h4 id="lb-title" class="mt-1.5 text-base font-black text-[#1e293b] sm:text-lg"></h4>
+        </div>
+      </div>
+    </div>
+
+    <!-- 手機版底部固定導覽列（桌面／橫向平板自動隱藏，改用頂部導覽） -->
+    <nav aria-label="主導覽列" class="fixed bottom-0 left-1/2 z-40 w-full -translate-x-1/2 border-t-[4px] border-[#e60012] bg-white/95 px-2 pt-2 pb-safe shadow-[0_-6px_24px_rgba(0,119,182,0.12)] backdrop-blur-md md:hidden">
+      <div role="tablist" class="grid grid-cols-5 gap-1">
+        <button id="nav-home" type="button" role="tab" data-tab="home" aria-controls="tab-home" aria-selected="true" class="nav-btn flex min-h-[54px] flex-col items-center justify-center gap-0.5 rounded-2xl border-2 border-transparent px-1 py-1.5 text-[11px] font-black text-slate-500 transition active:scale-95">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+          <span>首頁</span>
+        </button>
+        <button id="nav-leaderboard" type="button" role="tab" data-tab="leaderboard" aria-controls="tab-leaderboard" aria-selected="false" class="nav-btn flex min-h-[54px] flex-col items-center justify-center gap-0.5 rounded-2xl border-2 border-transparent px-1 py-1.5 text-[11px] font-black text-slate-500 transition active:scale-95">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+          <span>排行榜</span>
+        </button>
+        <button id="nav-gallery" type="button" role="tab" data-tab="gallery" aria-controls="tab-gallery" aria-selected="false" class="nav-btn flex min-h-[54px] flex-col items-center justify-center gap-0.5 rounded-2xl border-2 border-transparent px-1 py-1.5 text-[11px] font-black text-slate-500 transition active:scale-95">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="15.5" cy="12" r="1"/></svg>
+          <span>任意門</span>
+        </button>
+        <button id="nav-vision" type="button" role="tab" data-tab="vision" aria-controls="tab-vision" aria-selected="false" class="nav-btn flex min-h-[54px] flex-col items-center justify-center gap-0.5 rounded-2xl border-2 border-transparent px-1 py-1.5 text-[11px] font-black text-slate-500 transition active:scale-95">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"/></svg>
+          <span>願景</span>
+        </button>
+        <button id="nav-quiz" type="button" role="tab" data-tab="quiz" aria-controls="tab-quiz" aria-selected="false" class="nav-btn flex min-h-[54px] flex-col items-center justify-center gap-0.5 rounded-2xl border-2 border-transparent px-1 py-1.5 text-[11px] font-black text-slate-500 transition active:scale-95">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2-2.4 3.7M12 17h.01"/></svg>
+          <span>測驗</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const TAB_TITLES = {
+        home: '首頁',
+        leaderboard: '2026 排行榜',
+        gallery: '任意門相簿',
+        vision: '核心與願景',
+        quiz: '2027 玩咖測驗',
+      };
+
+      const DEFAULT_TAB = 'home';
+      let activeLeaderboardSubtab = 'category';
+      let activeGalleryGroup = 'hiking';
+      let savedGalleryScroll = 0;
+      let activeQuizSubtab = 'personality';
+
+      // 歷年所有活動類型（已去重並合併 2026 類型）
+      const ALL_HISTORICAL_TYPES = [
+        '閃動格子', '羽球', '爬山', '聚餐', '音樂會', '展覽', '寵物聚', '卡打掐', '讀書會', '電影',
+        '射擊', '野餐', '壁球', '同志大遊行', '匹克球', '歌唱跳舞', '棒球', '籃球', '密室逃脫', '陶藝',
+        '小酌', '唱歌', '小旅行', '鎮暴槍', '書法', '人類圖', '滑輪', '繞境', '烤肉', '頌缽',
+        '散步', '皮件', '滑冰', '動物園', '保齡球', '咖啡', '音樂劇', '木工', '進香', '運動酒吧',
+        '露營', '花藝', '桌球', '雷射槍', '二日遊', '控窯', '烹飪桌遊', '滑草', '皮克敏', '桌遊',
+        '卡丁車', '麻將', '烘焙', '檔車', '絹印', '創業', '馬拉松', '釣蝦', '藝文', '閱讀',
+        '抱石', '共學分享', '賽事應援', '表演藝術', '高爾夫', '實境解謎', '拉密', '電競電玩',
+        '划龍舟', '美體保養', '研討課程', '滑雪', '射箭', '感官品味', '畫畫'
+      ];
+
+      let wheelOptions = [];
+      let wheelRotation = 0;
+      let wheelSpinning = false;
+      let wheelResult = null;
+
+      function pickRandomWheelOptions() {
+        const shuffled = [...ALL_HISTORICAL_TYPES].sort(() => Math.random() - 0.5);
+        wheelOptions = shuffled.slice(0, 12);
+        wheelResult = null;
+      }
+
+      const SCRATCH_STORAGE_KEY = 'group2026_scratched_podiums_dora_v1';
+      const CATEGORY_GUESS_STORAGE_KEY = 'group2026_category_guess_dora_v1';
+
+      // 哆啦A夢金鈴鐺隨機語錄
+      const DORA_QUOTES = [
+        '叮鈴鈴～從四次元百寶袋掏出北部不分拉 2026 最棒的回憶',
+        '任意門開啟！2027 繼續一起上山下海',
+        '竹蜻蜓起飛！祝明年開團場場額滿',
+        '記憶吐司吃下去，874 人次的快樂永遠不會忘',
+      ];
+
+      function showBellToast() {
+        let toast = document.getElementById('dora-bell-toast');
+        if (!toast) {
+          toast = document.createElement('div');
+          toast.id = 'dora-bell-toast';
+          toast.className = 'fixed top-16 left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-full border-2 border-[#1e293b] bg-[#ffd400] px-4 py-1.5 text-xs font-black text-[#1e293b] shadow-md transition-all duration-300 opacity-0 pointer-events-none';
+          document.body.appendChild(toast);
+        }
+        toast.textContent = DORA_QUOTES[Math.floor(Math.random() * DORA_QUOTES.length)];
+        toast.classList.remove('opacity-0', '-translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(window.__doraToastTimer);
+        window.__doraToastTimer = setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', '-translate-y-2');
+        }, 2300);
+      }
+
+      // 完整 113 場活動明細（直接內建於單一檔案）
+      const RAW_113_PHOTOS = [
+        '2026-01-04|川邸鍋物|聚餐|丸|雙北|1i73cP16Dkh8el5CV56iqP_ps6wtsa9P1',
+        '2026-01-04|劍潭山|爬山|gucci|雙北|1YvUZXpFUctfmnOdfbRaBMRKsH4ywPbmJ',
+        '2026-01-04|CPR+ AED及創傷止血課程|共學分享|好der~|雙北|1Igb1gzXsmajJiG6qpylYFoHQ-_ZaSyXX',
+        '2026-01-04|拉拉讀書會「行為」第三、四、五章+御鼎烤鴨|共學分享|Michelle|雙北|16CaNA9RsrCL0QgTJEzthoFveiD6CIYRl',
+        '2026-01-06|樹林大同山|爬山|娟|雙北|16KjMxj2Bh61RzhMCbrrUKwBWZuatUDAd',
+        '2026-01-10|北醫大羽球+大吉團|羽球|花兒|雙北|1so_FwPgMoRISps6J8KUm40uSJnA6ufiP',
+        '2026-01-11|去油腳踏車輕鬆騎|卡打掐|慢漫|雙北|1B_6G03ooI82S0uH4OymzFCtqXhLX5ZMW',
+        '2026-01-11|龍都|聚餐|月夜|雙北|1gFVdruQl3fR6LYm-0VP3lzLg6-7aa0Qe',
+        '2026-01-17|抱石+22:02火鍋。樂活|抱石|花兒|雙北|1yk1Bwc1ue0cwuillFaC13ygSOLgxh2HI',
+        '2026-01-18|老鷹107營地|小旅行|慢漫|雙北|1Mz-XHiw7X997ljE75dXG27DK1cV44XfO',
+        '2026-01-18|小百岳大棟山|爬山|亞力安|雙北|1QtyC7FpccqgnoxHxyxxNUTJjG1PAtBf5',
+        '2026-01-24|福人步道+大江屋/6028|爬山|Zoe|桃園|1J4_rFUFbDVncUkXkc_HUz_U3x_DaBlNR',
+        '2026-01-25|微笑山線-鳶山彩壁段|爬山|gucci|雙北|15ZA2tmWMkiIdtg5_As9BizaDKQHf-vyj',
+        '2026-01-30|有球必應 Baby King 桌球同樂會|桌球|亞力安|雙北|1BCGVWv4DnJGcjQvE3OPwO2KhBpa-TKBk',
+        '2026-02-07|樂天冠軍路跑|路跑馬拉|Jessie|雙北|1UO5clA0cl0UgeG8vk70DvS45RcPJ6UZO',
+        '2026-02-21|走春進香迎財神|進香|gucci|雙北|1JThvhIbdqBFm4klNzgXvBGxBdQFgPHNo',
+        '2026-02-24|自行車騎景|卡打掐|Michelle|雙北|1GngByIukHhsSsuGWj6_1l2MABT1Vel5l',
+        '2026-02-28|悠閒打壁球|壁球|Penny|雙北|1OJCvPN5MDG8Rc2YObj7Ac5wNkgYne4vm',
+        '2026-02-28|放鬆小畫聚|畫畫|豆|雙北|1eE2DOkKhwrGiXiQ7qOQG7yund4gUHtxz',
+        '2026-02-28|高岩值抱石團+22:02火鍋|抱石|花兒|雙北|1FsYirwtIO5Ua6HwffsCDFFV7q_3N4K9e',
+        '2026-03-06|新北國王 v.s 臺北台新戰神|賽事應援|Jaime|雙北|1M7M2gabJ5Tjagc6n6fivcO5AKbkJTJXf',
+        '2026-03-07|品香優雅麻將|感官品味|風風風～|雙北|1eIvsCPPh-CctEILxcha2wrmpIYYArr5k',
+        '2026-03-07|信義羽球+Nomonohe のものへ|羽球|花兒|雙北|1BAj2DT4GdCbzj8ff6uGEfeDpviShzljx',
+        '2026-03-07|馬力全開馬拉邦|爬山|亞力安|苗栗|1NrIrbDoVBYvcPNS3pGxBtYS66WBYTq2p',
+        '2026-03-08|Calcutta Indian Food|聚餐|慢漫|雙北|1EJGlJSvn_RHqNwov3pqQ-A50gdqR4pOP',
+        '2026-03-08|拉拉讀書會「行為」第6、7、8章+徐淮人家|共學分享|Michelle|雙北|1peZIBqyPEggEXretFhe4uPGTmp0EAZcB',
+        '2026-03-14|射箭體驗|射箭|花兒|雙北|1glC0OPsRBB1snvpKnV6h4lIZG5ER_9l8',
+        '2026-03-15|隨緣匹克球|匹克球|亞力安|雙北|1j_15mlLYBnrpOKNCQbG2qWVpHTVBfBam',
+        '2026-03-21|大尖山+秘境美食|爬山|gucci|雙北|12rhsWaHuz-9cD84bqbxoqa2F_ojxfE3V',
+        '2026-03-28|東滿步道|爬山|Kay|桃園.雙北|1Yda-23_zj4cc6qciwshlahghYalLgVQ1',
+        '2026-03-30|七星山|爬山|娟|雙北|1wt7Kvg-SD83OPoWLSL_1qy6JAt-j5TPi',
+        '2026-03-31|日本料理之心心相惜|聚餐|Grace|桃園|10m0artz7ZKFF9PuNB0VjnQfh-EVR1g4e',
+        '2026-04-03|漫步大稻埕：春日河岸野餐派對|野餐|Kay|雙北|1QXsuCHzjJCyKmzmro2a49kVGo-y2z9jS',
+        '2026-04-03|匹克球|匹克球|吾|雙北|14tYn9TB6m2ydCaGpDTXY_vsKci0tmudz',
+        '2026-04-04|彼時之光-全台首款民防主題實境遊戲|實境解謎|丸|雙北|1_VrmczpWZf8fChYjGgj12rS__ipGXaqx',
+        '2026-04-05|迷霧島+老王炸烤|密室逃脫|花兒|雙北|1UxmwvVZLOBQOy81YkqTDcVz7yNgXD3z5',
+        '2026-04-06|清明時節拉密小聚|拉密|一隻兔子|雙北|1F1bpOHWyQW_bydMz0dpuue8H__nbz8F-',
+        '2026-04-11|市民攀岩抱石館+泰式快炒|抱石|K|雙北|1ow8Ftm7GqzAK0O1Xm9t5xIVY9fa9iWaz',
+        '2026-04-12|白沙屯徒步進香|進香|Molly|台灣|17-wNOsogCeRcIl6awmAbnxsmuGu7sDg8',
+        '2026-04-12|拉讀書會-薩提爾的對話練習+南北合小館|共學分享|Michelle|雙北|1mbTVC1eoLl9QcZRb5CBkgWa0-PyqwR2L',
+        '2026-04-18|菜雞打高爾夫|高爾夫|亞力安|雙北|1YOPRPi9-n77HIP_eIbyVnfnzkPdz6Gsn',
+        '2026-04-19|拉密@Modo Café|拉密|Logarithm|雙北|1PAB6ZC4BAihiBJAXQTHq5paFy0TcTo1X',
+        '2026-04-19|七汐騎遇|卡打掐|亞力安|雙北|1bwvZc1p8uFsBHywX4_HL4DqTil1uo45r',
+        '2026-04-20|GUMGUM Beer & Wings|聚餐|花兒|雙北|10o2MyxyAlZc_UEygiQcQLFI4G8sJnBzu',
+        '2026-04-21|筆架連峰+二格山|爬山|gucci|雙北|1qY9BVaTTe8r_cI5leK7GRkWcksRru7EU',
+        '2026-04-25|iski滑雪體驗課|滑雪|Sandu|雙北|1-FtAEeMHuctpDf9nkQoSMpC42VY9POr_',
+        '2026-04-25|人權博物館|實境解謎|花兒|雙北|1GKQ740ksVV8KqpsEUnPM3R0HVXfEpw-X',
+        '2026-04-26|三員縱走|爬山|gucci|苗栗|10BTQ5jgFYULyNoFg_Urwwh-Ovs4dA_8K',
+        '2026-05-01|水瀨綠洲匹克球|匹克球|吾|雙北|1OslVLUKD4xPAG-FAJEuwsVPvQAcvK9up',
+        '2026-05-02|新北國王VS桃園台啤永豐雲豹|賽事應援|Logarithm|雙北|1angaXOSuYctme-YY_AC2g-zi4YaPqhXg',
+        '2026-05-04|榕景時光園區|聚餐|Michelle|雙北|1_i-_b8dYYYbsx0RObWlDLyAHNNE2fui2',
+        '2026-05-09|苗栗獅潭仙山O型(八仙古道)+鳴鳳古道|爬山|gucci|苗栗|1VWB5YYA01rCBlQt4s4MNt0ZOIZwu1q5n',
+        '2026-05-09|台北大縱走第一段|爬山|Kay|雙北|1BcexFFZbfnrN9qsl7W9m07QCSrAt1XU6',
+        '2026-05-09|點心桌遊同樂會|麻將|風風風～|雙北|1LzwZRzYNh3QREjSk0XHe9oIVMTj8N54-',
+        '2026-05-16|三貂嶺越嶺猴硐步道|爬山|gucci|雙北|1bBqSuIm5nQ2Rqtqaiwv2hTCOgKyt28v_',
+        '2026-05-16|圓山飯店圓苑餐廳&東西密道|聚餐|風風風～|雙北|1IlLw0dS0n6ktoUE0Ejg3pB1ZIY6amVjr',
+        '2026-05-17|拉拉讀書會「薩提爾的對話練習」p65~138+玉喜飯店|共學分享|Michelle|雙北|1E6SKCBwcLWQ9WkP08L25jPfKBVLhSxlp',
+        '2026-05-31|桃源谷|爬山|Kay|雙北.宜蘭|1znHKMNPgTr29sUf6RiY5LUcJ8TgzVeR9',
+        '2026-05-31|高蛋白運動團(大縱走五)|爬山|亞力安|雙北|1-ITKRfdOygtfi_KZfH00RipyBKybFtDu',
+        '2026-05-31|貴婦團猿聚|賽事應援|Jessie|桃園|1QNVRbMhlzKpM-ieMNV6rfvAU-RGpgw_P',
+        '2026-06-01|軍艦岩|爬山|娟|雙北|1gKPpt5WiVeTd9n9WNCATo56g8XyJ2R4r',
+        '2026-06-06|北醫大羽球+喬凡尼小廚|羽球|花兒|雙北|1cO0z68K4HJVsOpZUuv04nvtmsTbCXebT',
+        '2026-06-13|北醫大羽球+A Beach|羽球|花兒|雙北|1T51CmS7XMLIoAcrPwJJhRRSmXS6TDyg6',
+        '2026-06-14|神木之島|電影|凱西|雙北|1YgFA1fFR34rZNZojeLBkzV6rrvSMcG5Z',
+        '2026-06-14|高岩值抱石團+22:02火鍋|抱石|花兒|雙北|1xGIJHVUoyDJH-bY-K6sUwuxz_4XGruKn',
+        '2026-06-19|樂天桃猿動紫趴|賽事應援|Jessie|桃園|1jVUz9PbXSMjXdaiz8cclDY5rZ3gOHNbG',
+        '2026-06-20|楊明山水圳亂亂走+竹子湖吉園圃|爬山|gucci|雙北|1bilh5pIrnWaPN4GGIvdsv00kr14vRXKG',
+        '2026-06-25|蕭家臭豆腐|聚餐|Jaime|雙北|10bbs0ai3mILwPGjv8zB0XkXQeZ8GYj3K',
+        '2026-06-27|羽球外掛籃球盃|羽球|花兒|雙北|1R66KyI-wI0IAYEeTlxiMykfUuYswqx0i',
+        '2026-06-27|雲門舞集--一個藍色的地方+來|表演藝術|崔崔|雙北|10Y-_7cP66hADf7zvB29Zr-181emyAv07',
+        '2026-06-28|高岩值抱石團+曼谷泰式快炒|抱石|花兒|雙北|1owIhhHtlSYKG8tzXaMQutQgGq_UWuq4Y',
+        '2026-07-04|鹼粽冰+剝皮寮|聚餐|芽芽|雙北|1peUopfAE6TPmMfrw1VphpArpoVvfSh-v',
+        '2026-07-05|AI作圖和影片|共學分享|天空|雙北|1_SrlGqw2ESkr0j_30g-mlQ7878e4wtpD',
+        '2026-07-12|果然匯|聚餐|夜夏|雙北|1cswx9PrihhRJaEoNWCBc3xcB9kM2VF4n',
+        '2026-07-18|北醫大羽球+Simple Kaffa 101|羽球|花兒|雙北|1sLULvtHfeUikGb0D3r_CMrKJJcKZcb7I',
+        '2026-07-26|內雙溪+荷蘭古道+回田蔬苑|爬山|gucci|雙北|1S1RMaDMTfwXWTjI44J0hHAWDKeJb5OiP',
+        '2026-08-01|台派羽球日|羽球|花兒|雙北|1QbmlZipPAQBxWsw3kSZiefXYwDMrrnhU',
+        '2026-08-01|拉拉台派好客日|休閒聚會|Molly|雙北|146Y5JBRdyRbI0gjLB4Y7fIvWoVMZ8QKH',
+        '2026-08-09|北醫大羽球+大吉團|羽球|花兒|雙北|1vnK1QQu_x1WWaB6dvgDSTDA2Mv60IKr6',
+        '2026-08-16|高岩值抱石團+Bogart\'s Smokehouse|抱石|花兒|雙北|1h98220TwXe2japuOE_EEvxBZHTJNWwmR',
+        '2026-08-22|北醫大羽球|羽球|花兒|雙北|1EHFmdHJBWh-rz_Z_rHyIm4TqjRuq1HHh',
+        '2026-08-29|桌撞球大亂鬥|桌球|亞力安|雙北|1z58tlTJech21qO2PUv8Q9Nza5zXcN5pe',
+        '2026-09-01|白霧堡|聚餐|Michelle|雙北|1wwvAKxsevCy3wOPH_XfrKJ3DfClrXgtm',
+        '2026-09-06|北醫大羽球+傑克兄弟牛排|羽球|花兒|雙北|1irVfm-J-Q_YNR2YkZuL_AKnaH6Tj9SS3',
+        '2026-09-12|匹克球新手體驗|匹克球|小P|雙北|1rzvkIzUpYVT_5odM6zIEe5rV14IT32p_',
+        '2026-09-12|CPBL桃猿輕貴婦團|賽事應援|Jessie|桃園|1BwOXspyDdj_szWUx7ovDkrjgiAgp3F8U',
+        '2026-09-13|彩虹酥手作|烘焙|天空|雙北|1LPDNmbvCxynLhkE4-mG4KB4WFmKxZKHL',
+        '2026-10-03|書寫的變奏與對法：書法。設計的當代語境|書法|小舞|桃園|195Jd8Y8ffEd2GC0poO_o4nW8_fXv-4gI',
+        '2026-10-03|空氣槍射擊|射擊|E|雙北|1ReI-xJq9ITskARbzC0WgPSf5AlLGSC7G',
+        '2026-10-03|江美琪演唱會|表演藝術|Ostrich|雙北|1BwOXspyDdj_szWUx7ovDkrjgiAgp3F8U',
+        '2026-10-09|時時香|聚餐|風風風～|雙北|1o1yk_1wTbQIb4Lb1dnOiMuRJvFXd4v8Z',
+        '2026-10-10|馬年馬崙山慶雙十|爬山|gucci|台中|1GJ3WMNh2052-LYs7oYSZ_ZiRpufFXigs',
+        '2026-10-13|天上山|爬山|娟|雙北|1o7QpjuaiKfjAnYk_cm_5hqiTSg5s847y',
+        '2026-10-17|李棟山|爬山|亞力安|新竹|1xh5ZY6aMhaV6hEuJt0WvIIRR37EA-Ees',
+        '2026-10-18|運動放鬆課程+抱石|研討課程|花兒|雙北|1FOvBAYxEMV9Jb_APhAa__fQ78uyAjnMd',
+        '2026-10-18|P克球*羽球*野餐|匹克球|亞力安|雙北|1ErZTyKsBnFfjEYX4mFYKbL6fI8UOMlhf',
+        '2026-10-31|台北大縱走第四段|爬山|Kay|雙北|1WyjfOlcFAN4RQILdTa0yZ4OdZU_ilPvK',
+        '2026-10-31|HOOTERS+同志大遊行|同志大遊行|花兒|雙北|1OA8EdHgLq8gNLBkeGgMeJbUdYoHO8YpG',
+        '2026-11-01|菜雞打高爾夫|高爾夫|亞力安|雙北|1JEYQ1UbGSMSZZ_E06UFUVki4vNGHfkMn',
+        '2026-11-07|淡江大橋鐵馬行|卡打掐|亞力安|雙北|1GhqA4ppcCB22W3aJRWNUFwoyJsARmvSJ',
+        '2026-11-10|三角埔頂山|爬山|本丸|雙北|1MSkezhYSLIbvditiXSnIh3vEHKPXW94g',
+        '2026-11-14|整復+美食|美體保養|風風風～|新竹|1dPwxUE_MXm_Gok-k7gLkhhRqMz_K9vdB',
+        '2026-11-14|黃金20山海賞芒|爬山|gucci|雙北|1R2dboM6kIM0z1WKV-UfI8YQDlZrh6WH6',
+        '2026-11-15|仙跡岩+小蔬杭|爬山|亞力安|雙北|18ycmwQ_ZrhmcqJtlnwUSNT1twc4EA4Pe',
+        '2026-11-21|天際線最終章-迴鶯縱走|爬山|亞力安|雙北|10RwIkfvh9wPR0EjB33DE9vwEYCTe1Y-D',
+        '2026-11-22|藤本壯介建築展|展覽|夜夏|雙北|1iZFkKFAPqkocYXa4jsSHsWFRCsptG1qc',
+        '2026-11-25|樂子|聚餐|LL|雙北|1CthwLieRoPNeRK5O81fLunTg9SbczMbk',
+        '2026-11-30|即興劇|表演藝術|崔崔|雙北|1CU7E3q6Ue0CkR_ftAbOq2RdFzQY_Ynyy',
+        '2026-12-05|P克球+羽球|匹克球|亞力安|雙北|1DxjzJYo2te7mCk1P9vXxA4v9tV4f3z8S',
+        '2026-12-06|三腳渡大龍舟體驗|划龍舟|Gin|雙北|1a2EZSiWsAviqdT-lnWfXb37bZ1cYYkDu',
+        '2026-12-12|椒心苑麻辣鍋|聚餐|金賞|雙北|1chpKYdlBfDrmquLErQwte3AgZGoaicid1NWTwukOKjQ',
+        '2026-12-12|中壢電競場|電競電玩|東東|桃園|1Eby0yPFGwyBUSmzobhLd7xgREPqn8T7g',
+        '2026-12-12|特富野|爬山|小品|嘉義|1QLyMM5zu5X1pLNkFkBeVoRr_IOZbVcJZ',
+        '2026-12-18|鳶山彩壁|爬山|Michelle|雙北|1BrT3jmN87-OOUtMOEi95c_hXmGsy_LnA',
+        '2026-12-19|高島縱走|爬山|月夜|桃園|1aCzVZzPaZHI04v7A4pYgcU8-UMU_q1b0',
+        '2026-12-19|北醫大羽球+辛喬麻辣|羽球|花兒|雙北|17M9gQvMpYHXmb4ewjFu_ugIUMMWg-Xj9',
+        '2026-12-20|三重霸味薑母鴨|聚餐|gucci|雙北|1IIwD0mVaKrPqIBqZKOOAwlq-roB8DTnw',
+        '2026-12-20|年終總結Baby們打桌球|桌球|E|雙北|1He3_4oFu70Pd3foZ27rOSJiCMfwpgOg2',
+      ];
+
+      const ALL_PHOTOS = RAW_113_PHOTOS.map((row) => {
+        const [date, title, type, host, city, id] = row.split('|');
+        return { date, title, type, host, city, id };
+      }).sort((a, b) => a.date.localeCompare(b.date));
+
+      const GALLERY_GROUPS = [
+        { key: 'hiking', label: '爬山健行', types: ['爬山'] },
+        { key: 'racket', label: '拍類球賽', types: ['羽球', '匹克球', '桌球', '高爾夫', '壁球'] },
+        { key: 'dining', label: '美食野餐', types: ['聚餐', '休閒聚會', '野餐'] },
+        { key: 'adventure', label: '戶外冒險', types: ['抱石', '卡打掐', '進香', '划龍舟', '滑雪', '路跑馬拉', '小旅行'] },
+        { key: 'culture', label: '共學藝文', types: ['共學分享', '表演藝術', '展覽', '電影', '研討課程'] },
+        { key: 'games', label: '燒腦競技', types: ['賽事應援', '實境解謎', '拉密', '密室逃脫', '電競電玩', '射擊', '射箭', '麻將'] },
+        { key: 'craft', label: '手作生活', types: ['同志大遊行', '書法', '烘焙', '美體保養', '感官品味', '畫畫'] },
+      ];
+
+      const CORE_VALUES_DATA = [
+        { name: '同理', en: 'EMPATHY', icon: '💗', color: '#ec4899', desc: '在多元碰撞中彼此理解，在自在與安全感中連結真誠的情感。' },
+        { name: '共融', en: 'INCLUSION', icon: '🤝', color: '#f59e0b', desc: '不設限、不貼標籤，讓每位夥伴都能找到屬於自己的位置與歸屬。' },
+        { name: '多元', en: 'DIVERSITY', icon: '🌈', color: '#0ea5e9', desc: '擁抱不同的個性、興趣與背景，激盪出更豐富精采的社群火花。' },
+        { name: '成長', en: 'GROWTH', icon: '🌱', color: '#10b981', desc: '透過共學、挑戰與體驗新事物，陪著彼此一起成為更好的自己。' },
+        { name: 'YOLO', en: 'LIVE ONCE', icon: '🔥', color: '#0096e1', desc: 'You Only Live Once！趁現在去冒險、去玩、去創造難忘的回憶。' },
+      ];
+      let activeCoreValueIdx = 0;
+
+      const GROUP_MILESTONES = [
+        { date: '2021 / 10', title: '社群創立', desc: '', highlight: false },
+        { date: '2022 / 11', title: '5G 管理群・製定初版公規', desc: '', highlight: false },
+        { date: '2023 / 10', title: '人數 ↑ 80 人・年齡 ↓ 1982', desc: '', highlight: false },
+        { date: '2024 / 04', title: '人數 ↑ 90 人・年齡 ↓ 1983', desc: '', highlight: false },
+        { date: '2025 / 03', title: '首次達成 100 人', desc: '', highlight: false },
+        { date: '2026 / 04', title: '人數 ↑ 120 人', desc: '', highlight: true },
+      ];
+
+      const YEARLY_TREND_DATA = [
+        { year: '2022*', events: 27, eventsLabel: '27+', participants: 153, participantsLabel: '153+', partial: true },
+        { year: '2023', events: 73, eventsLabel: '73', participants: 430, participantsLabel: '430', partial: false },
+        { year: '2024', events: 87, eventsLabel: '87', participants: 614, participantsLabel: '614', partial: false },
+        { year: '2025', events: 121, eventsLabel: '121', participants: 736, participantsLabel: '736', partial: false },
+        { year: '2026', events: 118, eventsLabel: '118', participants: 874, participantsLabel: '874', partial: false },
+      ];
+      let selectedTrendIndex = YEARLY_TREND_DATA.length - 1;
+
+      const EVENT_CATEGORIES = [
+        { name: '爬山', count: 30 }, { name: '聚餐', count: 15 }, { name: '羽球', count: 11 },
+        { name: '匹克球', count: 6 }, { name: '抱石', count: 6 }, { name: '共學分享', count: 6 },
+        { name: '賽事應援', count: 5 }, { name: '卡打掐', count: 4 }, { name: '表演藝術', count: 3 },
+        { name: '桌球', count: 3 }, { name: '高爾夫', count: 2 }, { name: '實境解謎', count: 2 },
+        { name: '拉密', count: 2 }, { name: '進香', count: 2 }, { name: '電競電玩', count: 1 },
+        { name: '划龍舟', count: 1 }, { name: '展覽', count: 1 }, { name: '美體保養', count: 1 },
+        { name: '同志大遊行', count: 1 }, { name: '研討課程', count: 1 }, { name: '射擊', count: 1 },
+        { name: '書法', count: 1 }, { name: '烘焙', count: 1 }, { name: '休閒聚會', count: 1 },
+        { name: '電影', count: 1 }, { name: '麻將', count: 1 }, { name: '滑雪', count: 1 },
+        { name: '密室逃脫', count: 1 }, { name: '野餐', count: 1 }, { name: '射箭', count: 1 },
+        { name: '感官品味', count: 1 }, { name: '畫畫', count: 1 }, { name: '壁球', count: 1 },
+        { name: '路跑馬拉', count: 1 }, { name: '小旅行', count: 1 },
+      ];
+
+      const CATEGORY_ORDER_CHOICES = [
+        { id: 'hiking_1st', label: '爬山', isCorrect: true },
+        { id: 'dining_1st', label: '聚餐', isCorrect: false },
+        { id: 'badminton_1st', label: '羽球', isCorrect: false },
+      ];
+      let categoryShuffledChoices = [...CATEGORY_ORDER_CHOICES].sort(() => Math.random() - 0.5);
+      let categoryWrongAttemptId = null;
+      let categoryGuessSolved = false;
+
+      const HOST_COUNT_RANKING = [
+        { name: '花兒', count: 22, title: '萬能揪團王' }, { name: '亞力安', count: 15, title: '全能運動狂' }, { name: 'gucci', count: 13, title: '山林隊長' },
+        { name: 'Michelle', count: 8 }, { name: '風風風～', count: 5 }, { name: 'Kay', count: 5 },
+        { name: '娟', count: 4 }, { name: 'Jessie', count: 4 },
+      ];
+
+      const HOST_VARIETY_RANKING = [
+        { name: '花兒', count: 9, title: '九項全能王', types: ['羽球', '抱石', '實境解謎', '密室逃脫', '同志大遊行', '研討課程', '射箭', '聚餐', '籃球'] },
+        { name: '亞力安', count: 8, title: '跨界玩家', types: ['爬山', '匹克球', '卡打掐', '高爾夫', '桌球', '羽球', '聚餐', '撞球'] },
+        { name: '風風風～', count: 5, title: '品味生活家', types: ['聚餐', '美體保養', '麻將', '感官品味', '導覽'] },
+        { name: 'Michelle', count: 4, types: ['爬山', '聚餐', '共學分享', '卡打掐'] },
+        { name: 'gucci', count: 3, types: ['爬山', '進香', '聚餐'] },
+        { name: '慢漫', count: 3, types: ['聚餐', '小旅行', '卡打掐'] },
+      ];
+
+      const HOST_ATTENDANCE_RANKING = [
+        { date: '2026/01/24', event: '福人步道+大江屋/6028', host: 'Zoe', count: 36, title: '人氣磁鐵' },
+        { date: '2026/08/29', event: '桌撞球大亂鬥', host: '亞力安', count: 33, title: '派對召集人' },
+        { date: '2026/03/14', event: '射箭體驗', host: '花兒', count: 24, title: '爆場製造機' },
+        { date: '2026/08/01', event: '拉拉台派好客日', host: 'Molly', count: 22 },
+        { date: '2026/10/31', event: 'HOOTERS+同志大遊行', host: '花兒', count: 19 },
+        { date: '2026/01/04', event: 'CPR+ AED及創傷止血課程', host: '好der~', count: 18 },
+        { date: '2026/12/06', event: '三腳渡大龍舟體驗', host: 'Gin', count: 17 },
+      ];
+
+      const HOST_INNOVATION_LIST = [
+        { date: '2026/02/28', event: '放鬆小畫聚', host: '豆', category: '畫畫' },
+        { date: '2026/03/07', event: '品香優雅麻將', host: '風風風～', category: '品香' },
+        { date: '2026/03/14', event: '射箭體驗', host: '花兒', category: '射箭' },
+        { date: '2026/04/04', event: '彼時之光-民防主題實境遊戲', host: '丸', category: '實境解謎' },
+        { date: '2026/04/06', event: '清明時節拉密小聚', host: '一隻兔子', category: '拉密' },
+        { date: '2026/04/18', event: '菜雞打高爾夫', host: '亞力安', category: '高爾夫' },
+        { date: '2026/04/25', event: 'iski滑雪體驗課', host: 'Sandu', category: '滑雪' },
+        { date: '2026/12/06', event: '三腳渡大龍舟體驗', host: 'Gin', category: '划龍舟' },
+        { date: '2026/12/12', event: '中壢電競場', host: '東東', category: '電競電玩' },
+      ];
+
+      const QUIZ_QUESTIONS = [
+        {
+          q: '1. 難得週末沒有安排，你最想怎麼度過？',
+          opts: [
+            { text: '吃早午餐，下午逛展或看電影', scores: { foodie: 2, gallery: 2, art: 1 } },
+            { text: '在安靜角落看書、畫畫或做手作', scores: { art: 3, study: 2 } },
+            { text: '走進山林步道或河濱散步透氣', scores: { mountain: 3, wanderer: 1 } },
+            { text: '約好友去球場揮拍流汗對決', scores: { racket: 3, climb: 1, gamer: 1 } },
+          ],
+        },
+        {
+          q: '2. 在群組聚會裡，你通常是哪種角色？',
+          opts: [
+            { text: '先研究路線、攻略或謎題線索', scores: { puzzle: 3, mountain: 1, study: 1 } },
+            { text: '自帶應援能量，哪裡熱鬧去哪裡', scores: { cheer: 3, foodie: 1 } },
+            { text: '喜歡深度聊天、交流想法', scores: { study: 3, art: 1 } },
+            { text: '隨揪隨到、說走就走的行動派', scores: { wanderer: 3, water: 1 } },
+          ],
+        },
+        {
+          q: '3. 如果 2027 輪到你開團，你最想揪什麼？',
+          opts: [
+            { text: '療癒手作：畫畫、烘焙或香氛品茗', scores: { art: 3, foodie: 1 } },
+            { text: '知性藝文：讀書會、建築展或劇場', scores: { study: 2, gallery: 3 } },
+            { text: '腦洞新奇：實境解謎、拉密或電競', scores: { puzzle: 2, gamer: 3 } },
+            { text: '熱血挑戰：抱石、龍舟或跨縣市旅行', scores: { climb: 2, water: 2, wanderer: 1 } },
+          ],
+        },
+        {
+          q: '4. 到了從未去過的新地方，你的第一直覺？',
+          opts: [
+            { text: '先找附近必吃美食或隱藏小店', scores: { foodie: 3, wanderer: 1 } },
+            { text: '好奇當地的故事、建築或展覽', scores: { gallery: 3, study: 1 } },
+            { text: '看看有沒有步道或運動好場地', scores: { mountain: 2, climb: 2 } },
+            { text: '直接出發，意外才是最棒回憶', scores: { wanderer: 2, cheer: 2, gamer: 1 } },
+          ],
+        },
+        {
+          q: '5. 什麼瞬間最讓你覺得「今天超值得」？',
+          opts: [
+            { text: '解鎖一項新技能或突破紀錄', scores: { climb: 2, study: 2, water: 1 } },
+            { text: '全場一起歡呼、氣氛超嗨的時刻', scores: { cheer: 3, racket: 1 } },
+            { text: '帶回親手完成的作品或滿滿靈感', scores: { art: 2, gallery: 3 } },
+            { text: '燒腦破關，或跟夥伴吃頓好料', scores: { puzzle: 2, foodie: 2, gamer: 1 } },
+          ],
+        },
+      ];
+
+      const QUIZ_PERSONAS = {
+        mountain: { name: '硬派山林征服者', desc: '流汗登頂後的山風是最強充電站，你總能用穩健步伐走出一片風景。', follow2027: '郊山古道＋秘境美食團', host2027: '高爾夫體驗 或 郊山野餐日' },
+        racket: { name: '熱血球場殺球王', desc: '在球場上來回奔跑、清脆擊球的瞬間，就是你釋放壓力的最佳儀式。', follow2027: '羽球＋餐酒館慶功團', host2027: '匹克球同樂盃 或 壁球體驗' },
+        climb: { name: '岩壁重力挑戰家', desc: '喜歡與地心引力對話，享受每一次抓點、踩點與完攀的成就感。', follow2027: '抱石館＋泰式快炒聚餐', host2027: '運動放鬆課 或 室內滑雪課' },
+        water: { name: '破風水陸冒險王', desc: '只要聽見「沒試過」三個字，你的冒險雷達就會立刻啟動。', follow2027: '河濱鐵馬騎遇 或 路跑', host2027: '大龍舟體驗 或 滑雪團' },
+        puzzle: { name: '燒腦實境神探手', desc: '觀察力敏銳、熱愛推理與腦力激盪，有你在隊伍裡就離破關不遠了。', follow2027: '主題實境解謎＋聚餐', host2027: '拉密小聚 或 沉浸式密室' },
+        gamer: { name: '零時差潮流玩家', desc: '緊跟各種新鮮娛樂與體感競技，你總能把週末玩出最潮的新花樣。', follow2027: '射箭體驗 或 空氣槍射擊', host2027: '電競組隊賽 或 桌撞球大亂鬥' },
+        foodie: { name: '懂吃美食雷達機', desc: '你深信一頓好料能拉近所有人的距離，是大家最信賴的吃貨指南。', follow2027: '主題火鍋 或 異國料理團', host2027: '河岸野餐 或 私廚探店' },
+        art: { name: '生活美學療癒師', desc: '懂得在忙碌日常裡留白，透過畫畫、手作與香氛把生活過成詩。', follow2027: '放鬆小畫聚 或 烘焙手作', host2027: '感官調香 或 療癒美體保養' },
+        gallery: { name: '藝文展演鑑賞家', desc: '喜歡走進劇場、建築展與大銀幕的世界裡吸收靈感。', follow2027: '建築藝術展 或 表演藝術', host2027: '即興劇體驗 或 電影包場' },
+        study: { name: '深度共學思考者', desc: '熱愛知識交流與實用技能學習，讓每一次相聚都充滿養分。', follow2027: '主題讀書會＋料理聚餐', host2027: '急救實用課 或 AI 創作共學' },
+        cheer: { name: '滿血應援氣氛組', desc: '天生自帶感染力，有你在的地方氣氛永遠不會冷場。', follow2027: '球賽應援 或 同志大遊行', host2027: '跨領域大亂鬥 或 變裝派對' },
+        wanderer: { name: '說走就走漫遊家', desc: '不給自己貼標籤的自由靈魂，只要跟對的人去哪都好玩。', follow2027: '走春進香 或 跨縣市小旅行', host2027: '老街導覽 或 週末輕露營' },
+      };
+
+      let quizStep = -1;
+      let quizAnswers = [];
+
+      function getScratchedState() {
+        try { return JSON.parse(localStorage.getItem(SCRATCH_STORAGE_KEY) || '{}'); } catch (e) { return {}; }
+      }
+      function setScratchedState(itemKey) {
+        try { const s = getScratchedState(); s[itemKey] = true; localStorage.setItem(SCRATCH_STORAGE_KEY, JSON.stringify(s)); } catch (e) {}
+      }
+      function clearScratchedGroup(groupPrefix) {
+        try {
+          const s = getScratchedState();
+          Object.keys(s).forEach((k) => { if (k.startsWith(`${groupPrefix}_`)) delete s[k]; });
+          localStorage.setItem(SCRATCH_STORAGE_KEY, JSON.stringify(s));
+        } catch (e) {}
+      }
+      function hasScratchedInGroup(groupPrefix) {
+        const s = getScratchedState();
+        return Object.keys(s).some((k) => k.startsWith(`${groupPrefix}_`) && s[k]);
+      }
+      function updateGroupResetButton(groupPrefix) {
+        const btn = document.querySelector(`.reset-scratch-btn[data-reset-group="${groupPrefix}"]`);
+        if (btn) btn.classList.toggle('hidden', !hasScratchedInGroup(groupPrefix));
+      }
+
+      const confettiState = { particles: [], animId: null };
+      function launchConfetti(originX, originY) {
+        try {
+          const canvas = document.getElementById('confetti-canvas');
+          if (!canvas) return;
+          const ctx = canvas.getContext('2d');
+          const dpr = window.devicePixelRatio || 1;
+          canvas.width = window.innerWidth * dpr;
+          canvas.height = window.innerHeight * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const colors = ['#0096e1', '#ffd400', '#e60012', '#ff7eb3', '#38bdf8', '#ffffff'];
+          for (let i = 0; i < 48; i++) {
+            const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.6;
+            const speed = 4 + Math.random() * 6;
+            confettiState.particles.push({
+              x: originX, y: originY,
+              vx: Math.cos(angle) * speed + (Math.random() - 0.5) * 2.5,
+              vy: Math.sin(angle) * speed - Math.random() * 2,
+              size: 5 + Math.random() * 5,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              rotation: Math.random() * 360, vRot: (Math.random() - 0.5) * 12,
+              gravity: 0.22, drag: 0.985, alpha: 1,
+            });
+          }
+
+          if (!confettiState.animId) {
+            const tick = () => {
+              ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+              confettiState.particles = confettiState.particles.filter((p) => p.alpha > 0.02 && p.y < window.innerHeight + 30);
+              for (const p of confettiState.particles) {
+                p.vx *= p.drag; p.vy = p.vy * p.drag + p.gravity; p.x += p.vx; p.y += p.vy; p.rotation += p.vRot;
+                if (p.vy > 1.5) p.alpha -= 0.015;
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.alpha);
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.6);
+                ctx.restore();
+              }
+              if (confettiState.particles.length > 0) confettiState.animId = requestAnimationFrame(tick);
+              else { confettiState.animId = null; ctx.clearRect(0, 0, window.innerWidth, window.innerHeight); }
+            };
+            confettiState.animId = requestAnimationFrame(tick);
+          }
+        } catch (e) {}
+      }
+
+      function setupScratchCard(canvas, itemKey, onReveal) {
+        const container = canvas.parentElement;
+        if (!container) return;
+        const w = Math.max(88, Math.floor(container.clientWidth || 100));
+        const h = Math.max(58, Math.floor(container.clientHeight || 64));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        if (!ctx) return;
+        ctx.scale(dpr, dpr);
+
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, '#cbd5e1'); grad.addColorStop(0.5, '#f1f5f9'); grad.addColorStop(1, '#94a3b8');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = '#1e293b';
+        ctx.font = '800 11px "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('來回刮開', w / 2, h / 2);
+
+        let isDrawing = false, isRevealed = false, lastPos = null;
+        const getLocalPos = (cx, cy) => {
+          const rect = canvas.getBoundingClientRect();
+          return { x: ((cx - rect.left) / rect.width) * w, y: ((cy - rect.top) / rect.height) * h };
+        };
+        const eraseAt = (x, y) => {
+          ctx.save();
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 18;
+          ctx.beginPath();
+          if (lastPos) { ctx.moveTo(lastPos.x, lastPos.y); ctx.lineTo(x, y); }
+          else { ctx.arc(x, y, 9, 0, Math.PI * 2); }
+          ctx.stroke();
+          ctx.restore();
+          lastPos = { x, y };
+        };
+        const triggerReveal = () => {
+          if (isRevealed) return;
+          isRevealed = true;
+          canvas.classList.add('revealed');
+          setScratchedState(itemKey);
+          const rect = canvas.getBoundingClientRect();
+          launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          if (typeof onReveal === 'function') onReveal();
+        };
+        const checkProgress = () => {
+          if (isRevealed) return;
+          try {
+            const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+            let cleared = 0;
+            const total = Math.floor(data.length / 16);
+            for (let i = 3; i < data.length; i += 16) if (data[i] < 128) cleared++;
+            if (cleared / total >= 0.42) triggerReveal();
+          } catch (e) {}
+        };
+
+        canvas.addEventListener('pointerdown', (e) => {
+          if (isRevealed) return;
+          isDrawing = true; lastPos = null; canvas.setPointerCapture(e.pointerId);
+          const p = getLocalPos(e.clientX, e.clientY); eraseAt(p.x, p.y); checkProgress();
+        });
+        canvas.addEventListener('pointermove', (e) => {
+          if (!isDrawing || isRevealed) return;
+          const p = getLocalPos(e.clientX, e.clientY); eraseAt(p.x, p.y); checkProgress();
+        });
+        const endStroke = () => { if (!isDrawing) return; isDrawing = false; lastPos = null; checkProgress(); };
+        canvas.addEventListener('pointerup', endStroke);
+        canvas.addEventListener('pointercancel', endStroke);
+      }
+
+      function initPodiumScratchCanvases(podiumEl, groupPrefix) {
+        if (!podiumEl) return;
+        podiumEl.querySelectorAll('.scratch-canvas').forEach((canvas) => {
+          const itemKey = canvas.getAttribute('data-scratch-key');
+          if (!itemKey) return;
+          setupScratchCard(canvas, itemKey, () => {
+            const contentEl = document.getElementById(`scratch-content-${itemKey}`);
+            if (contentEl) contentEl.classList.add('animate-pop-reveal');
+            updateGroupResetButton(groupPrefix);
+          });
+        });
+      }
+
+      function calculateCompetitionRanks(items, valueKey) {
+        let currentRank = 1;
+        return items.map((item, idx) => {
+          if (idx > 0 && item[valueKey] < items[idx - 1][valueKey]) currentRank = idx + 1;
+          return { ...item, rank: currentRank };
+        });
+      }
+
+      function getImageUrls(id) {
+        return [
+          `https://lh3.googleusercontent.com/d/${id}=w1600`,
+          `https://drive.google.com/thumbnail?id=${id}&sz=w1600`,
+        ];
+      }
+
+      function openLightbox(item) {
+        const lb = document.getElementById('gallery-lightbox');
+        const img = document.getElementById('lb-img');
+        const fb = document.getElementById('lb-fallback');
+        if (!lb || !img || !fb) return;
+
+        const urls = getImageUrls(item.id);
+        let tryIdx = 0;
+        img.style.display = 'block';
+        fb.classList.add('hidden');
+        img.src = urls[0];
+        img.alt = `${item.date} ${item.title}`;
+        img.onerror = () => {
+          tryIdx++;
+          if (tryIdx < urls.length) img.src = urls[tryIdx];
+          else { img.style.display = 'none'; fb.classList.remove('hidden'); }
+        };
+
+        document.getElementById('lb-city').textContent = item.city;
+        document.getElementById('lb-date').textContent = `${item.date} ・ 主揪：${item.host}`;
+        document.getElementById('lb-type').textContent = item.type;
+        document.getElementById('lb-title').textContent = item.title;
+        lb.classList.remove('hidden');
+        lb.classList.add('flex');
+      }
+
+      function renderGalleryPage() {
+        const filterBar = document.getElementById('gallery-filter-bar');
+        const gridEl = document.getElementById('gallery-grid');
+        const badgeEl = document.getElementById('gallery-count-badge');
+        if (!filterBar || !gridEl) return;
+
+        filterBar.innerHTML = `
+          <button type="button" id="cat-prev" aria-label="向左捲動" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-[#1e293b] bg-white text-base font-black text-[#1e293b] active:scale-90">‹</button>
+          <div id="cat-scroll" class="no-scrollbar flex flex-1 items-center gap-2 overflow-x-auto scroll-smooth py-0.5">
+            ${GALLERY_GROUPS.map((g) => {
+              const isActive = g.key === activeGalleryGroup;
+              const count = ALL_PHOTOS.filter((item) => g.types.includes(item.type)).length;
+              return `
+                <button type="button" data-gallery-group="${g.key}" class="gallery-filter-btn shrink-0 rounded-full border-2 px-3.5 py-1.5 text-xs font-black transition active:scale-95 ${
+                  isActive
+                    ? 'border-[#1e293b] bg-[#0096e1] text-white shadow-[0_2px_0_rgba(30,41,59,0.25)]'
+                    : 'border-sky-200 bg-white text-slate-600'
+                }">${g.label} ${count}</button>
+              `;
+            }).join('')}
+          </div>
+          <button type="button" id="cat-next" aria-label="向右捲動" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-[#1e293b] bg-white text-base font-black text-[#1e293b] active:scale-90">›</button>
+        `;
+
+        const scrollEl = document.getElementById('cat-scroll');
+        if (scrollEl) {
+          scrollEl.scrollLeft = savedGalleryScroll;
+          scrollEl.addEventListener('scroll', () => { savedGalleryScroll = scrollEl.scrollLeft; });
+        }
+        document.getElementById('cat-prev')?.addEventListener('click', () => scrollEl?.scrollBy({ left: -160, behavior: 'smooth' }));
+        document.getElementById('cat-next')?.addEventListener('click', () => scrollEl?.scrollBy({ left: 160, behavior: 'smooth' }));
+
+        filterBar.querySelectorAll('.gallery-filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (scrollEl) savedGalleryScroll = scrollEl.scrollLeft;
+            activeGalleryGroup = btn.getAttribute('data-gallery-group') || 'hiking';
+            renderGalleryPage();
+          });
+        });
+
+        const currentGroup = GALLERY_GROUPS.find((g) => g.key === activeGalleryGroup) || GALLERY_GROUPS[0];
+        const filtered = ALL_PHOTOS.filter((item) => currentGroup.types.includes(item.type));
+        if (badgeEl) badgeEl.textContent = `${filtered.length} 張回憶`;
+
+        gridEl.innerHTML = filtered.map((item, idx) => {
+          const urls = getImageUrls(item.id);
+          return `
+            <button type="button" data-photo-idx="${idx}" class="gallery-card dora-door-frame group overflow-hidden text-left transition active:scale-[0.98]">
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-sky-100">
+                <img
+                  src="${urls[0]}"
+                  data-fallback-src="${urls[1]}"
+                  alt="${item.date} ${item.title}"
+                  loading="lazy"
+                  class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                  onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src=this.dataset.fallbackSrc;}else{this.style.display='none';this.nextElementSibling.classList.remove('hidden');}"
+                />
+                <div class="hidden flex h-full w-full items-center justify-center bg-[#0096e1] p-2 text-center text-xs font-black text-white">${item.type}</div>
+                <span class="absolute right-2 top-2 rounded-full bg-black/60 px-2 py-0.5 text-[11px] font-bold text-white">${item.city}</span>
+              </div>
+              <div class="p-2.5 bg-white">
+                <div class="text-[11px] font-bold text-slate-400">${item.date}</div>
+                <h4 class="mt-0.5 line-clamp-1 text-sm font-black text-[#1e293b]">${item.title}</h4>
+                <div class="mt-1 text-xs font-bold text-[#0077b6]">主揪：${item.host}</div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        gridEl.querySelectorAll('.gallery-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            const idx = Number(card.getAttribute('data-photo-idx'));
+            if (!Number.isNaN(idx) && filtered[idx]) openLightbox(filtered[idx]);
+          });
+        });
+      }
+
+      function renderMilestones() {
+        const container = document.getElementById('milestones-timeline');
+        if (!container) return;
+        container.innerHTML = GROUP_MILESTONES.map((item) => `
+          <div class="relative">
+            <span class="absolute -left-[29px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-[#1e293b] ${item.highlight ? 'bg-[#ffd400]' : 'bg-[#0096e1]'}"></span>
+            <div class="text-xs font-black ${item.highlight ? 'text-[#e60012]' : 'text-[#0077b6]'}">${item.date}</div>
+            <h4 class="mt-0.5 text-sm font-black text-[#1e293b]">${item.title}</h4>
+            ${item.desc ? `<p class="mt-0.5 text-xs leading-relaxed text-slate-500">${item.desc}</p>` : ''}
+          </div>
+        `).join('');
+      }
+
+      function renderCoreValues() {
+        const gridEl = document.getElementById('core-values-grid');
+        if (!gridEl) return;
+
+        // 5 顆徽章圍繞圓心的角度（從正上方 -90° 開始順時針）
+        const cx = 50, cy = 50, radius = 36;
+        const positions = CORE_VALUES_DATA.map((_, i) => {
+          const deg = -90 + i * 72;
+          const rad = (deg * Math.PI) / 180;
+          return {
+            x: cx + radius * Math.cos(rad),
+            y: cy + radius * Math.sin(rad),
+            deg,
+          };
+        });
+
+        const selected = CORE_VALUES_DATA[activeCoreValueIdx] || CORE_VALUES_DATA[0];
+
+        // 繪製順時針連接箭頭（SVG viewBox 0 0 100 100）
+        const arrowsSvg = positions.map((p, i) => {
+          const startDeg = p.deg + 20;
+          const endDeg = p.deg + 52;
+          const sr = (startDeg * Math.PI) / 180;
+          const er = (endDeg * Math.PI) / 180;
+          const x1 = cx + radius * Math.cos(sr);
+          const y1 = cy + radius * Math.sin(sr);
+          const x2 = cx + radius * Math.cos(er);
+          const y2 = cy + radius * Math.sin(er);
+          return `<path d="M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${radius} ${radius} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}" fill="none" stroke="${CORE_VALUES_DATA[i].color}" stroke-width="1.4" stroke-linecap="round" marker-end="url(#cv-arrow-${i})" opacity="0.75" />`;
+        }).join('');
+
+        const markersSvg = CORE_VALUES_DATA.map((v, i) => `
+          <marker id="cv-arrow-${i}" markerWidth="4.5" markerHeight="4.5" refX="3.2" refY="2.25" orient="auto">
+            <polygon points="0 0, 4.5 2.25, 0 4.5" fill="${v.color}" />
+          </marker>
+        `).join('');
+
+        gridEl.className = 'flex flex-col items-center gap-4';
+        gridEl.innerHTML = `
+          <div class="relative mx-auto aspect-square w-full max-w-[340px] select-none">
+            <!-- 背景虛線圓軌與彩色順時針箭頭 -->
+            <svg viewBox="0 0 100 100" class="pointer-events-none h-full w-full">
+              <defs>${markersSvg}</defs>
+              <circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="#bae6fd" stroke-width="0.9" stroke-dasharray="2.5 2.5" />
+              ${arrowsSvg}
+            </svg>
+
+            <!-- 圓心：北部不分拉 -->
+            <div class="pointer-events-none absolute left-1/2 top-1/2 flex h-[34%] w-[34%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border-[2.5px] border-sky-200 bg-white text-center shadow-[0_6px_20px_rgba(0,150,225,0.16)]">
+              <span class="text-base leading-none">💙</span>
+              <span class="mt-1 text-xs font-black text-[#1e293b] sm:text-sm">北部不分拉</span>
+              <span class="mt-0.5 text-[9px] font-bold text-slate-400">點圖示看理念</span>
+            </div>
+
+            <!-- 環狀 5 顆可點擊徽章 -->
+            ${CORE_VALUES_DATA.map((val, i) => {
+              const pos = positions[i];
+              const isActive = i === activeCoreValueIdx;
+              return `
+                <button
+                  type="button"
+                  data-cv-idx="${i}"
+                  class="cv-circle-btn absolute flex h-[23%] w-[23%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border-[3px] bg-white text-center transition-all duration-200 active:scale-95 ${
+                    isActive
+                      ? 'z-10 scale-110 shadow-[0_0_0_5px_rgba(255,212,0,0.45),0_6px_14px_rgba(30,41,59,0.18)]'
+                      : 'shadow-[0_3px_10px_rgba(30,41,59,0.1)] hover:scale-105'
+                  }"
+                  style="left: ${pos.x}%; top: ${pos.y}%; border-color: ${val.color};"
+                  aria-label="查看${val.name}核心價值"
+                >
+                  <span class="text-lg leading-none sm:text-xl">${val.icon}</span>
+                  <span class="mt-0.5 text-[11px] font-black leading-tight text-[#1e293b] sm:text-xs">${val.name}</span>
+                  <span class="hidden text-[8px] font-extrabold tracking-tight text-slate-400 sm:block">${val.en}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- 點擊後顯示的理念說明卡片 -->
+          <div class="w-full max-w-md rounded-2xl border-2 border-sky-200 bg-[#f4fbff] p-4 text-left shadow-sm transition-all">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">${selected.icon}</span>
+              <h4 class="text-sm font-black" style="color: ${selected.color};">${selected.name} <span class="text-xs font-extrabold opacity-80">${selected.en}</span></h4>
+            </div>
+            <p class="mt-1.5 text-xs font-bold leading-relaxed text-slate-600 sm:text-sm">${selected.desc}</p>
+          </div>
+        `;
+
+        gridEl.querySelectorAll('.cv-circle-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeCoreValueIdx = Number(btn.getAttribute('data-cv-idx'));
+            renderCoreValues();
+          });
+        });
+      }
+
+      function renderPodiumBlock(podiumEl, groupPrefix, configs, renderInner, renderFooter) {
+        if (!podiumEl) return;
+        const scratchedMap = getScratchedState();
+        updateGroupResetButton(groupPrefix);
+        podiumEl.innerHTML = configs.map(({ key, item, height, bg }) => {
+          const already = Boolean(scratchedMap[key]);
+          return `
+            <div class="flex flex-col items-center justify-between rounded-2xl border-2 border-[#1e293b] ${bg} ${height} p-2 text-center">
+              <span class="rounded-full bg-white px-2.5 py-0.5 text-xs font-black text-[#1e293b] border border-[#1e293b]">第 ${item.rank} 名</span>
+              <div class="relative my-1.5 flex min-h-[62px] w-full items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white px-1.5 py-2">
+                <div id="scratch-content-${key}" class="w-full">${renderInner(item)}</div>
+                ${already ? '' : `<canvas data-scratch-key="${key}" class="scratch-canvas absolute inset-0 h-full w-full cursor-grab rounded-xl"></canvas>`}
+              </div>
+              <div class="w-full text-sm font-black text-[#1e293b]">${renderFooter(item)}</div>
+            </div>
+          `;
+        }).join('');
+        initPodiumScratchCanvases(podiumEl, groupPrefix);
+      }
+
+      function renderCategoryTop3Puzzle() {
+        const optionsEl = document.getElementById('category-quiz-options');
+        const podiumEl = document.getElementById('podium-container');
+        const resetBtn = document.getElementById('reset-category-guess-btn');
+        const hintEl = document.getElementById('category-guess-hint');
+        if (!optionsEl || !podiumEl) return;
+
+        if (resetBtn) resetBtn.classList.toggle('hidden', !categoryGuessSolved);
+
+        if (categoryGuessSolved) {
+          optionsEl.classList.add('hidden');
+          podiumEl.classList.remove('hidden');
+          if (hintEl) hintEl.textContent = '答對了！2026 人氣前三名揭曉';
+          const top3 = EVENT_CATEGORIES.slice(0, 3);
+          const specs = [
+            { item: top3[1], rank: 2, height: 'h-[156px]', bg: 'bg-sky-100' },
+            { item: top3[0], rank: 1, height: 'h-[204px]', bg: 'bg-[#ffd400]' },
+            { item: top3[2], rank: 3, height: 'h-[124px]', bg: 'bg-sky-50' },
+          ];
+          podiumEl.innerHTML = specs.map(({ item, rank, height, bg }) => `
+            <div class="animate-pop-reveal flex flex-col items-center justify-between rounded-2xl border-2 border-[#1e293b] ${bg} ${height} p-2 text-center">
+              <span class="rounded-full border border-[#1e293b] bg-white px-2.5 py-0.5 text-xs font-black">第 ${rank} 名</span>
+              <div class="text-base font-black text-[#1e293b]">${item.name}</div>
+              <div class="text-lg font-black text-[#0077b6]">${item.count} <span class="text-xs font-bold text-[#1e293b]">團</span></div>
+            </div>
+          `).join('');
+          return;
+        }
+
+        optionsEl.classList.remove('hidden');
+        podiumEl.classList.add('hidden');
+        if (hintEl) hintEl.textContent = '猜猜看哪個是 2026 活動類型第一名？';
+        const labels = ['A', 'B', 'C'];
+        optionsEl.innerHTML = categoryShuffledChoices.map((choice, idx) => {
+          const isWrong = categoryWrongAttemptId === choice.id;
+          return `
+            <button type="button" data-choice-id="${choice.id}" class="cat-order-choice-btn flex w-full items-center justify-between gap-2 rounded-2xl border-2 p-3 text-left transition active:scale-[0.98] ${
+              isWrong ? 'border-[#e60012] bg-rose-50 animate-shake' : 'border-[#1e293b] bg-white hover:bg-sky-50'
+            }">
+              <div class="flex items-center gap-2.5">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0096e1] text-xs font-black text-white">${labels[idx]}</span>
+                <span class="text-sm font-black text-[#1e293b]">${choice.label}</span>
+              </div>
+              <span class="text-xs font-black ${isWrong ? 'text-[#e60012]' : 'text-slate-400'}">${isWrong ? '再猜一次' : '選擇'}</span>
+            </button>
+          `;
+        }).join('');
+
+        optionsEl.querySelectorAll('.cat-order-choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-choice-id');
+            const picked = categoryShuffledChoices.find((c) => c.id === id);
+            if (!picked) return;
+            if (picked.isCorrect) {
+              categoryGuessSolved = true;
+              categoryWrongAttemptId = null;
+              try { localStorage.setItem(CATEGORY_GUESS_STORAGE_KEY, 'true'); } catch (e) {}
+              const rect = optionsEl.getBoundingClientRect();
+              launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            } else {
+              categoryWrongAttemptId = id;
+            }
+            renderCategoryTop3Puzzle();
+          });
+        });
+      }
+
+      function renderCategoryLeaderboard() {
+        const ranked = calculateCompetitionRanks(EVENT_CATEGORIES, 'count');
+        renderCategoryTop3Puzzle();
+
+        const regularEl = document.getElementById('regular-rank-list');
+        if (regularEl) {
+          const items = ranked.slice(3).filter((i) => i.count >= 2);
+          const max = items[0]?.count || 6;
+          regularEl.innerHTML = items.map((item) => `
+            <div class="flex items-center gap-3">
+              <span class="w-6 text-center text-sm font-black text-[#0077b6]">${item.rank}</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between text-sm font-bold text-[#1e293b]">
+                  <span>${item.name}</span>
+                  <span class="font-black text-[#0077b6]">${item.count} 團</span>
+                </div>
+                <div class="mt-1 h-2.5 w-full overflow-hidden rounded-full bg-sky-100">
+                  <div class="h-full rounded-full bg-[#0096e1]" style="width:${Math.max(18, Math.round((item.count / max) * 100))}%"></div>
+                </div>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        const nicheEl = document.getElementById('niche-grid');
+        if (nicheEl) {
+          nicheEl.innerHTML = ranked.filter((i) => i.count === 1).map((item) => `
+            <div class="dora-card-soft px-3 py-2 text-center text-xs font-black text-[#1e293b]">${item.name}</div>
+          `).join('');
+        }
+      }
+
+      function renderHostCountLeaderboard() {
+        const ranked = calculateCompetitionRanks(HOST_COUNT_RANKING, 'count');
+        const max = HOST_COUNT_RANKING[0]?.count || 21;
+        renderPodiumBlock(
+          document.getElementById('host-count-podium'), 'hostCount',
+          [
+            { key: 'hostCount_rank2', item: ranked[1], height: 'h-[160px]', bg: 'bg-sky-100' },
+            { key: 'hostCount_rank1', item: ranked[0], height: 'h-[208px]', bg: 'bg-[#ffd400]' },
+            { key: 'hostCount_rank3', item: ranked[2], height: 'h-[128px]', bg: 'bg-sky-50' },
+          ],
+          (i) => `<div class="text-sm font-black text-[#1e293b]">${i.name}</div>${i.title ? `<div class="mt-0.5 text-[11px] font-black text-[#0077b6]">${i.title}</div>` : ''}`,
+          (i) => `${i.count} 團`
+        );
+        const listEl = document.getElementById('host-count-list');
+        if (listEl) {
+          listEl.innerHTML = ranked.slice(3).map((item) => `
+            <div class="flex items-center gap-3">
+              <span class="w-6 text-center text-sm font-black text-[#0077b6]">${item.rank}</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between text-sm font-bold">
+                  <span>${item.name}</span>
+                  <span class="font-black text-[#0077b6]">${item.count} 團</span>
+                </div>
+                <div class="mt-1 h-2.5 w-full overflow-hidden rounded-full bg-sky-100">
+                  <div class="h-full rounded-full bg-[#0096e1]" style="width:${Math.max(20, Math.round((item.count / max) * 100))}%"></div>
+                </div>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      function renderHostVarietyLeaderboard() {
+        const ranked = calculateCompetitionRanks(HOST_VARIETY_RANKING, 'count');
+        renderPodiumBlock(
+          document.getElementById('host-variety-podium'), 'hostVariety',
+          [
+            { key: 'hostVariety_rank2', item: ranked[1], height: 'h-[160px]', bg: 'bg-sky-100' },
+            { key: 'hostVariety_rank1', item: ranked[0], height: 'h-[208px]', bg: 'bg-[#ffd400]' },
+            { key: 'hostVariety_rank3', item: ranked[2], height: 'h-[128px]', bg: 'bg-sky-50' },
+          ],
+          (i) => `<div class="text-sm font-black text-[#1e293b]">${i.name}</div>${i.title ? `<div class="mt-0.5 text-[11px] font-black text-[#0077b6]">${i.title}</div>` : ''}`,
+          (i) => `${i.count} 種`
+        );
+        const listEl = document.getElementById('host-variety-list');
+        if (listEl) {
+          listEl.innerHTML = ranked.map((item) => `
+            <div class="dora-card-soft p-3">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-black text-[#1e293b]">${item.rank}. ${item.name}</span>
+                <span class="text-xs font-black text-[#0077b6]">${item.count} 種</span>
+              </div>
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                ${item.types.map((t) => `<span class="rounded-lg bg-white px-2 py-0.5 text-xs font-bold text-slate-600 border border-sky-200">${t}</span>`).join('')}
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      function renderHostAttendanceLeaderboard() {
+        const ranked = calculateCompetitionRanks(HOST_ATTENDANCE_RANKING, 'count');
+        renderPodiumBlock(
+          document.getElementById('host-attendance-podium'), 'hostAttendance',
+          [
+            { key: 'hostAttendance_rank2', item: ranked[1], height: 'h-[172px]', bg: 'bg-sky-100' },
+            { key: 'hostAttendance_rank1', item: ranked[0], height: 'h-[220px]', bg: 'bg-[#ffd400]' },
+            { key: 'hostAttendance_rank3', item: ranked[2], height: 'h-[140px]', bg: 'bg-sky-50' },
+          ],
+          (i) => `<div class="text-sm font-black text-[#1e293b]">${i.host}</div><div class="mt-0.5 line-clamp-1 text-[10px] font-bold text-slate-500">${i.event}</div>${i.title ? `<div class="mt-0.5 text-[11px] font-black text-[#0077b6]">${i.title}</div>` : ''}`,
+          (i) => `${i.count} 人`
+        );
+        const listEl = document.getElementById('host-attendance-list');
+        if (listEl) {
+          listEl.innerHTML = ranked.slice(3).map((item) => `
+            <div class="dora-card-soft flex items-center justify-between gap-2 p-3">
+              <div class="min-w-0">
+                <div class="text-sm font-black text-[#1e293b]">${item.rank}. ${item.host}</div>
+                <div class="truncate text-xs font-bold text-slate-500">${item.event}</div>
+              </div>
+              <span class="shrink-0 text-sm font-black text-[#e60012]">${item.count} 人</span>
+            </div>
+          `).join('');
+        }
+      }
+
+      function renderHostInnovationLeaderboard() {
+        const listEl = document.getElementById('host-innovation-list');
+        if (!listEl) return;
+        listEl.innerHTML = HOST_INNOVATION_LIST.map((item) => `
+          <div class="dora-card-soft flex items-center justify-between gap-3 p-3.5">
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold text-slate-400">${item.date}</div>
+              <div class="text-sm font-black text-[#1e293b]">${item.host}</div>
+              <div class="truncate text-xs font-bold text-slate-500">${item.event}</div>
+            </div>
+            <span class="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-xs font-black text-[#0077b6] border border-sky-200">${item.category}</span>
+          </div>
+        `).join('');
+      }
+
+      function renderQuizPage() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+
+        if (quizStep === -1) {
+          container.innerHTML = `
+            <div class="dora-card bg-[#0096e1] p-6 text-center text-white">
+              <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-[3px] border-[#1e293b] bg-[#ffd400] text-2xl font-black text-[#1e293b]">?</div>
+              <h2 class="mt-4 text-2xl font-black">2027 玩咖人格測驗</h2>
+              <p class="mt-2 text-sm font-bold text-sky-100">5 題週末情境題，解鎖你的專屬社群人格與開團靈感</p>
+              <button type="button" id="start-quiz-btn" class="mt-6 w-full rounded-2xl border-[3px] border-[#1e293b] bg-[#ffd400] py-3.5 text-base font-black text-[#1e293b] shadow-[0_4px_0_rgba(30,41,59,0.28)] transition active:scale-95">開始測驗</button>
+            </div>
+          `;
+          document.getElementById('start-quiz-btn')?.addEventListener('click', () => { quizStep = 0; quizAnswers = []; renderQuizPage(); });
+          return;
+        }
+
+        if (quizStep >= 0 && quizStep < QUIZ_QUESTIONS.length) {
+          const currentQ = QUIZ_QUESTIONS[quizStep];
+          const progressPct = Math.round(((quizStep + 1) / QUIZ_QUESTIONS.length) * 100);
+          const labels = ['A', 'B', 'C', 'D'];
+          container.innerHTML = `
+            <div class="dora-card p-5">
+              <div class="flex items-center justify-between text-xs font-black text-[#0077b6]">
+                <span>第 ${quizStep + 1} / ${QUIZ_QUESTIONS.length} 題</span>
+                <span>${progressPct}%</span>
+              </div>
+              <div class="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-sky-100">
+                <div class="h-full rounded-full bg-[#0096e1] transition-all duration-300" style="width:${progressPct}%"></div>
+              </div>
+              <h3 class="mt-5 text-base font-black text-[#1e293b]">${currentQ.q}</h3>
+              <div class="mt-4 space-y-2.5">
+                ${currentQ.opts.map((opt, idx) => `
+                  <button type="button" data-opt-idx="${idx}" class="quiz-opt-btn flex w-full items-center gap-3 rounded-2xl border-2 border-sky-200 bg-[#f4fbff] p-3.5 text-left transition hover:border-[#0096e1] active:scale-[0.98]">
+                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0096e1] text-xs font-black text-white">${labels[idx]}</span>
+                    <span class="text-sm font-bold text-[#1e293b]">${opt.text}</span>
+                  </button>
+                `).join('')}
+              </div>
+              ${quizStep > 0 ? `<button type="button" id="quiz-prev-btn" class="mt-4 text-xs font-black text-slate-400">← 上一題</button>` : ''}
+            </div>
+          `;
+          container.querySelectorAll('.quiz-opt-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              quizAnswers[quizStep] = currentQ.opts[Number(btn.getAttribute('data-opt-idx'))].scores;
+              quizStep++;
+              renderQuizPage();
+            });
+          });
+          document.getElementById('quiz-prev-btn')?.addEventListener('click', () => { if (quizStep > 0) { quizStep--; renderQuizPage(); } });
+          return;
+        }
+
+        const totals = {};
+        quizAnswers.forEach((obj) => Object.entries(obj || {}).forEach(([k, v]) => { totals[k] = (totals[k] || 0) + v; }));
+        let bestKey = 'mountain', bestScore = -1;
+        Object.entries(totals).forEach(([k, v]) => { if (v > bestScore && QUIZ_PERSONAS[k]) { bestScore = v; bestKey = k; } });
+        const persona = QUIZ_PERSONAS[bestKey];
+
+        container.innerHTML = `
+          <div class="animate-pop-reveal space-y-4">
+            <div class="dora-card bg-[#0096e1] p-6 text-center text-white">
+              <div class="text-xs font-black text-[#ffd400]">你的 2027 專屬人格</div>
+              <h2 class="mt-1 text-2xl font-black">${persona.name}</h2>
+              <p class="mt-3 text-sm font-bold leading-relaxed text-sky-50">${persona.desc}</p>
+            </div>
+            <div class="dora-card p-5 space-y-3">
+              <div class="dora-card-soft p-3.5">
+                <div class="text-xs font-black text-[#0077b6]">2027 必跟首選</div>
+                <div class="mt-0.5 text-sm font-black text-[#1e293b]">${persona.follow2027}</div>
+              </div>
+              <div class="dora-card-soft p-3.5">
+                <div class="text-xs font-black text-[#e60012]">開團靈感推薦</div>
+                <div class="mt-0.5 text-sm font-black text-[#1e293b]">${persona.host2027}</div>
+              </div>
+              <button type="button" id="retake-quiz-btn" class="w-full rounded-2xl border-2 border-[#1e293b] bg-[#ffd400] py-3 text-sm font-black text-[#1e293b] active:scale-95">重新測驗</button>
+            </div>
+          </div>
+        `;
+        const rect = container.getBoundingClientRect();
+        launchConfetti(rect.left + rect.width / 2, rect.top + 100);
+        document.getElementById('retake-quiz-btn')?.addEventListener('click', () => { quizStep = 0; quizAnswers = []; renderQuizPage(); });
+      }
+
+      // 2027 命運轉盤（12 格哆啦色 SVG 轉盤＋換一批按鈕）
+      function renderWheelPage() {
+        const container = document.getElementById('wheel-container');
+        if (!container) return;
+        if (wheelOptions.length !== 12) pickRandomWheelOptions();
+
+        const cx = 160, cy = 160, r = 148;
+        const sliceAngle = 360 / 12;
+        const palette = [
+          { bg: '#0096e1', text: '#ffffff' },
+          { bg: '#ffd400', text: '#1e293b' },
+          { bg: '#ffffff', text: '#1e293b' },
+          { bg: '#ff7eb3', text: '#ffffff' },
+        ];
+
+        const slicesSvg = wheelOptions.map((label, i) => {
+          const startDeg = i * sliceAngle - 90;
+          const endDeg = startDeg + sliceAngle;
+          const startRad = (startDeg * Math.PI) / 180;
+          const endRad = (endDeg * Math.PI) / 180;
+          const x1 = cx + r * Math.cos(startRad);
+          const y1 = cy + r * Math.sin(startRad);
+          const x2 = cx + r * Math.cos(endRad);
+          const y2 = cy + r * Math.sin(endRad);
+          const midDeg = startDeg + sliceAngle / 2;
+          const midRad = (midDeg * Math.PI) / 180;
+          const tx = cx + (r * 0.64) * Math.cos(midRad);
+          const ty = cy + (r * 0.64) * Math.sin(midRad);
+          const color = palette[i % palette.length];
+          const fontSize = label.length >= 5 ? 11.5 : label.length === 4 ? 12.5 : 14;
+
+          return `
+            <g>
+              <path d="M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z" fill="${color.bg}" stroke="#1e293b" stroke-width="2" />
+              <text x="${tx.toFixed(2)}" y="${ty.toFixed(2)}" fill="${color.text}" font-size="${fontSize}" font-weight="900" text-anchor="middle" dominant-baseline="central" transform="rotate(${midDeg.toFixed(2)} ${tx.toFixed(2)} ${ty.toFixed(2)})">${label}</text>
+            </g>
+          `;
+        }).join('');
+
+        container.innerHTML = `
+          <div class="dora-card p-5 text-center space-y-4">
+            <div>
+              <h2 class="text-xl font-black text-[#0077b6]">你敢玩嗎？命運轉盤</h2>
+              <p class="mt-1 text-xs font-bold text-slate-500">轉到什麼，2027 就去玩這個！</p>
+            </div>
+
+            <div class="relative mx-auto flex aspect-square w-full max-w-[336px] items-center justify-center sm:max-w-[420px]">
+              <!-- 頂部紅色指針 -->
+              <svg viewBox="0 0 36 36" class="pointer-events-none absolute -top-3 left-1/2 z-20 h-10 w-10 -translate-x-1/2 drop-shadow">
+                <polygon points="18,34 4,6 32,6" fill="#e60012" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round" />
+              </svg>
+              <!-- 可旋轉的 12 格轉盤 -->
+              <svg id="spin-wheel-svg" viewBox="0 0 320 320" class="h-full w-full drop-shadow-md" style="transform: rotate(${wheelRotation}deg); transition: transform 4.2s cubic-bezier(0.14, 0.85, 0.22, 1);">
+                <circle cx="${cx}" cy="${cy}" r="${r + 4}" fill="#1e293b" />
+                ${slicesSvg}
+                <circle cx="${cx}" cy="${cy}" r="24" fill="#ffd400" stroke="#1e293b" stroke-width="3" />
+                <text x="${cx}" y="${cy}" fill="#1e293b" font-size="11" font-weight="900" text-anchor="middle" dominant-baseline="central">2027</text>
+              </svg>
+            </div>
+
+            <div id="wheel-result-box" class="${wheelResult ? '' : 'hidden'} rounded-2xl border-2 border-[#1e293b] bg-[#fff5f9] p-3.5 animate-pop-reveal">
+              <div class="text-xs font-black text-[#e60012]">2027 命運結果出爐！</div>
+              <div id="wheel-result-text" class="mt-1 text-lg font-black text-[#1e293b]">${wheelResult ? `2027 就去【${wheelResult}】` : ''}</div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" id="wheel-shuffle-btn" ${wheelSpinning ? 'disabled' : ''} class="rounded-2xl border-2 border-[#1e293b] bg-white py-3 text-sm font-black text-[#1e293b] shadow-[0_3px_0_rgba(30,41,59,0.18)] transition hover:bg-sky-50 active:scale-95 disabled:opacity-50">🔄 換一批選項</button>
+              <button type="button" id="wheel-spin-btn" ${wheelSpinning ? 'disabled' : ''} class="rounded-2xl border-2 border-[#1e293b] bg-[#ffd400] py-3 text-sm font-black text-[#1e293b] shadow-[0_3px_0_rgba(30,41,59,0.22)] transition hover:bg-yellow-300 active:scale-95 disabled:opacity-50">🎯 開始轉盤！</button>
+            </div>
+            <p class="text-[11px] font-bold text-slate-400">隨機自歷年 ${ALL_HISTORICAL_TYPES.length} 種活動類型抽出 12 格</p>
+          </div>
+        `;
+
+        document.getElementById('wheel-shuffle-btn')?.addEventListener('click', () => {
+          if (wheelSpinning) return;
+          pickRandomWheelOptions();
+          wheelRotation = 0;
+          renderWheelPage();
+        });
+
+        document.getElementById('wheel-spin-btn')?.addEventListener('click', () => {
+          if (wheelSpinning) return;
+          wheelSpinning = true;
+          wheelResult = null;
+
+          const resultBox = document.getElementById('wheel-result-box');
+          if (resultBox) resultBox.classList.add('hidden');
+
+          const spinBtn = document.getElementById('wheel-spin-btn');
+          const shuffleBtn = document.getElementById('wheel-shuffle-btn');
+          if (spinBtn) spinBtn.disabled = true;
+          if (shuffleBtn) shuffleBtn.disabled = true;
+
+          const extraTurns = 5 + Math.floor(Math.random() * 3); // 5～7 圈
+          const targetIdx = Math.floor(Math.random() * 12);
+          // 讓 targetIdx 的中心對準頂部 0 度指針
+          const sliceCenterFromTop = targetIdx * sliceAngle + sliceAngle / 2;
+          const desiredMod = (360 - sliceCenterFromTop) % 360;
+          const currentMod = ((wheelRotation % 360) + 360) % 360;
+          let delta = desiredMod - currentMod;
+          if (delta <= 0) delta += 360;
+          wheelRotation += extraTurns * 360 + delta;
+
+          const svg = document.getElementById('spin-wheel-svg');
+          if (svg) {
+            svg.style.transition = 'transform 4.2s cubic-bezier(0.14, 0.85, 0.22, 1)';
+            svg.style.transform = `rotate(${wheelRotation}deg)`;
+          }
+
+          setTimeout(() => {
+            wheelSpinning = false;
+            wheelResult = wheelOptions[targetIdx];
+            if (spinBtn) spinBtn.disabled = false;
+            if (shuffleBtn) shuffleBtn.disabled = false;
+            const box = document.getElementById('wheel-result-box');
+            const textEl = document.getElementById('wheel-result-text');
+            if (box && textEl) {
+              textEl.textContent = `2027 就去【${wheelResult}】`;
+              box.classList.remove('hidden');
+              box.classList.remove('animate-pop-reveal');
+              void box.offsetWidth;
+              box.classList.add('animate-pop-reveal');
+            }
+            const rect = container.getBoundingClientRect();
+            launchConfetti(rect.left + rect.width / 2, rect.top + 160);
+          }, 4250);
+        });
+      }
+
+      function switchQuizSubtab(subtabKey) {
+        activeQuizSubtab = subtabKey;
+        document.getElementById('quiz-subpanel-personality')?.classList.toggle('hidden', subtabKey !== 'personality');
+        document.getElementById('quiz-subpanel-wheel')?.classList.toggle('hidden', subtabKey !== 'wheel');
+        document.querySelectorAll('.quiz-subtab-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-quiz-subtab') === subtabKey;
+          btn.setAttribute('aria-selected', String(active));
+          btn.className = `quiz-subtab-btn rounded-full border-2 px-2 py-2 text-center text-xs font-black transition active:scale-95 ${
+            active
+              ? 'border-[#1e293b] bg-[#0096e1] text-white shadow-[0_2px_0_rgba(30,41,59,0.22)]'
+              : 'border-sky-200 bg-white text-slate-600'
+          }`;
+        });
+        if (subtabKey === 'wheel') renderWheelPage();
+      }
+
+      function renderTrendDetail(index) {
+        const detailEl = document.getElementById('trend-detail-card');
+        const d = YEARLY_TREND_DATA[index];
+        if (!detailEl || !d) return;
+        const avg = (d.participants / d.events).toFixed(1);
+        detailEl.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-black">
+            <span class="text-[#1e293b]">${d.year}：開團 <span class="text-[#0077b6]">${d.eventsLabel}</span> 場・參與 <span class="text-[#e60012]">${d.participantsLabel}</span> 人次</span>
+            <span class="text-slate-500">平均 ${avg} 人／團</span>
+          </div>
+        `;
+      }
+
+      function renderTrendChart() {
+        const container = document.getElementById('trend-chart-container');
+        if (!container) return;
+        const width = 420, height = 210, padLeft = 24, padRight = 24, padTop = 30, padBottom = 32;
+        const plotW = width - padLeft - padRight, plotH = height - padTop - padBottom;
+        const stepX = plotW / YEARLY_TREND_DATA.length;
+
+        const points = YEARLY_TREND_DATA.map((d, idx) => {
+          const cx = padLeft + stepX * idx + stepX / 2;
+          const barH = (d.events / 140) * (plotH * 0.72);
+          return { ...d, idx, cx, barH, barY: padTop + plotH - barH, lineY: padTop + plotH - (d.participants / 950) * (plotH * 0.92) };
+        });
+
+        const polylinePoints = points.map((p) => `${p.cx},${p.lineY}`).join(' ');
+        const barsSvg = points.map((p) => {
+          const isSelected = p.idx === selectedTrendIndex;
+          return `
+            <g class="trend-year-group cursor-pointer" data-year-index="${p.idx}">
+              <rect x="${p.cx - stepX / 2}" y="${padTop - 8}" width="${stepX}" height="${plotH + 38}" fill="transparent" />
+              <rect x="${p.cx - 14}" y="${p.barY}" width="28" height="${p.barH}" rx="8" fill="${isSelected ? '#0096e1' : '#7dd3fc'}" stroke="#1e293b" stroke-width="${isSelected ? '2' : '1'}" />
+              <text x="${p.cx}" y="${p.barY - 6}" text-anchor="middle" font-size="10" font-weight="800" fill="#1e293b">${p.eventsLabel}</text>
+              <text x="${p.cx}" y="${height - 10}" text-anchor="middle" font-size="11" font-weight="800" fill="${isSelected ? '#0077b6' : '#64748b'}">${p.year}</text>
+            </g>
+          `;
+        }).join('');
+
+        const dotsSvg = points.map((p) => `
+          <g class="trend-year-group cursor-pointer" data-year-index="${p.idx}">
+            <circle cx="${p.cx}" cy="${p.lineY}" r="${p.idx === selectedTrendIndex ? 6.5 : 5}" fill="#ffd400" stroke="#1e293b" stroke-width="2" />
+            <text x="${p.cx}" y="${p.lineY - 11}" text-anchor="middle" font-size="10" font-weight="800" fill="#b45309">${p.participantsLabel}</text>
+          </g>
+        `).join('');
+
+        container.innerHTML = `
+          <svg viewBox="0 0 ${width} ${height}" class="h-auto w-full select-none">
+            <line x1="${padLeft}" y1="${padTop + plotH}" x2="${width - padRight}" y2="${padTop + plotH}" stroke="#1e293b" stroke-width="2" />
+            ${barsSvg}
+            <polyline fill="none" stroke="#ffd400" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${polylinePoints}" />
+            ${dotsSvg}
+          </svg>
+        `;
+
+        container.querySelectorAll('.trend-year-group').forEach((el) => {
+          el.addEventListener('click', () => {
+            selectedTrendIndex = Number(el.getAttribute('data-year-index'));
+            renderTrendChart();
+            renderTrendDetail(selectedTrendIndex);
+          });
+        });
+        renderTrendDetail(selectedTrendIndex);
+      }
+
+      function refreshVisibleSubtab(subtabKey) {
+        if (subtabKey === 'category') requestAnimationFrame(() => renderCategoryTop3Puzzle());
+        else if (subtabKey === 'host-count') requestAnimationFrame(() => renderHostCountLeaderboard());
+        else if (subtabKey === 'host-variety') requestAnimationFrame(() => renderHostVarietyLeaderboard());
+        else if (subtabKey === 'host-attendance') requestAnimationFrame(() => renderHostAttendanceLeaderboard());
+      }
+
+      function switchLeaderboardSubtab(subtabKey) {
+        activeLeaderboardSubtab = subtabKey;
+        document.querySelectorAll('.lb-subpanel').forEach((p) => p.classList.toggle('hidden', p.id !== `subtab-${subtabKey}`));
+        document.querySelectorAll('.lb-subtab-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-subtab') === subtabKey;
+          btn.setAttribute('aria-selected', String(active));
+          btn.className = `lb-subtab-btn rounded-full border-2 px-1 py-2 text-center text-xs font-black transition active:scale-95 ${
+            active
+              ? 'border-[#1e293b] bg-[#0096e1] text-white shadow-[0_2px_0_rgba(30,41,59,0.22)]'
+              : 'border-sky-200 bg-white text-slate-600'
+          }`;
+        });
+        refreshVisibleSubtab(subtabKey);
+      }
+
+      function switchTab(tabKey) {
+        const target = TAB_TITLES[tabKey] ? tabKey : DEFAULT_TAB;
+        document.getElementById('page-title').textContent = TAB_TITLES[target];
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('hidden', p.id !== `tab-${target}`));
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          btn.setAttribute('aria-selected', String(btn.getAttribute('data-tab') === target));
+        });
+        if (target === 'leaderboard') refreshVisibleSubtab(activeLeaderboardSubtab);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function initApp() {
+        document.getElementById('dora-bell-trigger')?.addEventListener('click', (e) => {
+          const btn = e.currentTarget;
+          btn.classList.remove('bell-ring');
+          void btn.offsetWidth;
+          btn.classList.add('bell-ring');
+          showBellToast();
+        });
+
+        document.querySelectorAll('.nav-btn').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab'))));
+        document.querySelectorAll('.lb-subtab-btn').forEach((btn) => btn.addEventListener('click', () => switchLeaderboardSubtab(btn.getAttribute('data-subtab'))));
+        document.querySelectorAll('.quiz-subtab-btn').forEach((btn) => btn.addEventListener('click', () => switchQuizSubtab(btn.getAttribute('data-quiz-subtab'))));
+
+        document.querySelectorAll('.reset-scratch-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const g = btn.getAttribute('data-reset-group');
+            clearScratchedGroup(g);
+            if (g === 'hostCount') renderHostCountLeaderboard();
+            else if (g === 'hostVariety') renderHostVarietyLeaderboard();
+            else if (g === 'hostAttendance') renderHostAttendanceLeaderboard();
+          });
+        });
+
+        document.getElementById('reset-category-guess-btn')?.addEventListener('click', () => {
+          categoryGuessSolved = false;
+          categoryWrongAttemptId = null;
+          categoryShuffledChoices = [...CATEGORY_ORDER_CHOICES].sort(() => Math.random() - 0.5);
+          try { localStorage.removeItem(CATEGORY_GUESS_STORAGE_KEY); } catch (e) {}
+          renderCategoryTop3Puzzle();
+        });
+
+        const lbEl = document.getElementById('gallery-lightbox');
+        document.getElementById('lb-close')?.addEventListener('click', () => { lbEl?.classList.add('hidden'); lbEl?.classList.remove('flex'); });
+        lbEl?.addEventListener('click', (e) => { if (e.target === lbEl) { lbEl.classList.add('hidden'); lbEl.classList.remove('flex'); } });
+
+        try { if (localStorage.getItem(CATEGORY_GUESS_STORAGE_KEY) === 'true') categoryGuessSolved = true; } catch (e) {}
+
+        renderMilestones();
+        renderTrendChart();
+        renderCoreValues();
+        renderGalleryPage();
+        renderCategoryLeaderboard();
+        renderHostCountLeaderboard();
+        renderHostVarietyLeaderboard();
+        renderHostAttendanceLeaderboard();
+        renderHostInnovationLeaderboard();
+        renderQuizPage();
+        renderWheelPage();
+        switchQuizSubtab(activeQuizSubtab);
+        switchLeaderboardSubtab(activeLeaderboardSubtab);
+        switchTab(DEFAULT_TAB);
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
+      else initApp();
+    })();
+  </script>
+</body>
+</html>
