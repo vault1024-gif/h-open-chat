@@ -33,7 +33,7 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* 漫畫風圓潤粗框＋硬陰影（取代原本雜亂的細灰框） */
+    /* 漫畫風圓潤粗框＋硬陰影 */
     .dora-card {
       background: #ffffff;
       border: 2.5px solid #1e293b;
@@ -102,20 +102,81 @@
     }
     .animate-pop-reveal { animation: popReveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .animate-shake { animation: shakeError 0.35s ease-in-out; }
-
-    /* 導覽列選中狀態 */
-    .nav-btn[aria-selected="true"] {
-      background: #e0f4ff;
-      color: #006699;
-      border: 2px solid #0096e1;
-      box-shadow: 0 2px 0 rgba(0, 150, 225, 0.25);
+    /* 全域字體安全放大（統一由 CSS 管理，不動 HTML/JS 結構與版面間距） */
+    .text-\[8px\],
+    .text-\[9px\],
+    .text-\[10px\],
+    .text-\[11px\] {
+      font-size: 11.5px !important;
+      line-height: 1.3 !important;
+    }
+    .text-xs {
+      font-size: 14px !important;
+      line-height: 1.45 !important;
+    }
+    .text-sm {
+      font-size: 17px !important;
+      line-height: 1.5 !important;
+    }
+    .text-base {
+      font-size: 19px !important;
+      line-height: 1.5 !important;
+    }
+    .text-lg {
+      font-size: 21px !important;
+      line-height: 1.4 !important;
+    }
+    .text-xl {
+      font-size: 23px !important;
+      line-height: 1.35 !important;
+    }
+    .text-2xl {
+      font-size: 26px !important;
+      line-height: 1.3 !important;
     }
 
-    /* 手機橫拿（高度偏矮）微調，避免燈箱與卡片過於擁擠 */
-    @media (orientation: landscape) and (max-height: 500px) {
-      #gallery-lightbox .lb-media-area { min-height: 55dvh; }
-      #gallery-lightbox #lb-img { max-height: 58dvh; }
-      #gallery-lightbox .lb-info-area { padding: 0.625rem 1rem; }
+    /* 統一放大 SVG 圖表與轉盤內的文字（不寫死在 JS 裡） */
+    #trend-chart-container svg text {
+      font-size: 13.5px !important;
+    }
+    #spin-wheel-svg text {
+      font-size: 15px !important;
+    }
+
+    /* 排行榜 5 個膠囊按鈕維持單行好讀不爆版 */
+    .lb-subtab-btn {
+      font-size: 13.5px !important;
+      white-space: nowrap;
+      padding-left: 2px !important;
+      padding-right: 2px !important;
+    }
+
+    /* 導覽列改為 4 格後，安全放大按鈕字體 */
+    .nav-btn {
+      font-size: 15px !important;
+    }
+    .nav-btn[aria-selected="true"] {
+      background-color: #0096e1;
+      color: #ffffff;
+      border-color: #1e293b;
+      box-shadow: 0 2px 0 rgba(30, 41, 59, 0.22);
+    }
+    .nav-btn[aria-selected="true"]:hover {
+      background-color: #0082c4;
+    }
+    @media (min-width: 768px) {
+      .nav-btn {
+        font-size: 16.5px !important;
+      }
+    }
+
+    /* 核心價值未選中圓圈輕柔呼吸光暈 */
+    @keyframes softPulseRing {
+      0%, 100% { box-shadow: 0 3px 10px rgba(30, 41, 59, 0.12), 0 0 0 0 rgba(0, 150, 225, 0.35); }
+      50% { box-shadow: 0 3px 10px rgba(30, 41, 59, 0.12), 0 0 0 7px rgba(0, 150, 225, 0); }
+    }
+    .cv-circle-btn[data-active="false"] {
+      animation: softPulseRing 2.2s ease-in-out infinite;
     }
   </style>
 </head>
@@ -134,28 +195,24 @@
               <line x1="12" y1="16" x2="12" y2="21" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" />
             </svg>
           </button>
-          <h1 id="page-title" class="text-base font-black tracking-wide text-[#0077b6] sm:text-lg">首頁</h1>
+          <h1 id="page-title" class="text-base font-black tracking-wide text-[#0077b6] sm:text-lg">不分拉</h1>
         </div>
 
         <!-- 桌面／橫向平板頂部導覽列（手機直拿隱藏） -->
-        <div role="tablist" aria-label="桌面主導覽列" class="hidden md:flex items-center gap-1.5">
-          <button type="button" role="tab" data-tab="home" aria-controls="tab-home" aria-selected="true" class="nav-btn flex items-center gap-1.5 rounded-full border-2 border-transparent px-3.5 py-1.5 text-xs font-black text-slate-500 transition hover:bg-sky-50 active:scale-95">
-            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
-            <span>首頁</span>
+        <div role="tablist" aria-label="桌面主導覽列" class="hidden md:flex items-center gap-2">
+          <button type="button" role="tab" data-tab="home" aria-controls="tab-home" aria-selected="true" class="nav-btn flex items-center gap-1.5 rounded-full border-2 border-transparent px-4 py-1.5 text-xs font-black text-slate-500 transition hover:bg-sky-50 active:scale-95">
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a10 10 0 0 0-20 0"/><path d="M6 17a6 6 0 0 1 12 0"/><path d="M10 17a2 2 0 0 1 4 0"/></svg>
+            <span>不分拉</span>
           </button>
-          <button type="button" role="tab" data-tab="leaderboard" aria-controls="tab-leaderboard" aria-selected="false" class="nav-btn flex items-center gap-1.5 rounded-full border-2 border-transparent px-3.5 py-1.5 text-xs font-black text-slate-500 transition hover:bg-sky-50 active:scale-95">
+          <button type="button" role="tab" data-tab="leaderboard" aria-controls="tab-leaderboard" aria-selected="false" class="nav-btn flex items-center gap-1.5 rounded-full border-2 border-transparent px-4 py-1.5 text-xs font-black text-slate-500 transition hover:bg-sky-50 active:scale-95">
             <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
             <span>排行榜</span>
           </button>
-          <button type="button" role="tab" data-tab="gallery" aria-controls="tab-gallery" aria-selected="false" class="nav-btn flex items-center gap-1.5 rounded-full border-2 border-transparent px-3.5 py-1.5 text-xs font-black text-slate-500 transition hover:bg-sky-50 active:scale-95">
+          <button type="button" role="tab" data-tab="gallery" aria-controls="tab-gallery" aria-selected="false" class="nav-btn flex items-center gap-1.5 rounded-full border-2 border-transparent px-4 py-1.5 text-xs font-black text-slate-500 transition hover:bg-sky-50 active:scale-95">
             <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="15.5" cy="12" r="1"/></svg>
             <span>任意門</span>
           </button>
-          <button type="button" role="tab" data-tab="vision" aria-controls="tab-vision" aria-selected="false" class="nav-btn flex items-center gap-1.5 rounded-full border-2 border-transparent px-3.5 py-1.5 text-xs font-black text-slate-500 transition hover:bg-sky-50 active:scale-95">
-            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"/></svg>
-            <span>願景</span>
-          </button>
-          <button type="button" role="tab" data-tab="quiz" aria-controls="tab-quiz" aria-selected="false" class="nav-btn flex items-center gap-1.5 rounded-full border-2 border-transparent px-3.5 py-1.5 text-xs font-black text-slate-500 transition hover:bg-sky-50 active:scale-95">
+          <button type="button" role="tab" data-tab="quiz" aria-controls="tab-quiz" aria-selected="false" class="nav-btn flex items-center gap-1.5 rounded-full border-2 border-transparent px-4 py-1.5 text-xs font-black text-slate-500 transition hover:bg-sky-50 active:scale-95">
             <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2-2.4 3.7M12 17h.01"/></svg>
             <span>測驗</span>
           </button>
@@ -166,74 +223,62 @@
     </header>
 
     <main class="flex-1 px-4 pt-4 pb-28 md:px-6 md:pt-6 md:pb-12">
-      <!-- 分頁 0：首頁（大幅精簡小字與雜亂標籤，加入經典哆啦臉＋四次元百寶袋） -->
+      <!-- 分頁 0：首頁（經典哆啦臉＋四次元百寶袋） -->
       <section id="tab-home" role="tabpanel" aria-labelledby="nav-home" class="tab-panel space-y-5">
-        <!-- 哆啦A夢主視覺卡片 -->
-        <div class="relative overflow-hidden rounded-[30px] border-[3px] border-[#1e293b] bg-[#0096e1] px-5 pt-5 pb-6 text-white shadow-[0_6px_0_rgba(0,119,182,0.28)]">
-          <!-- 頂部簡約哆啦臉（紅鼻子＋左右貓鬍鬚＋竹蜻蜓） -->
+        <div class="relative overflow-hidden rounded-[30px] border-[3px] border-[#1e293b] bg-[#0096e1] px-5 pt-3 pb-4 md:pt-5 md:pb-6 text-white shadow-[0_6px_0_rgba(0,119,182,0.28)]">
           <div class="flex flex-col items-center">
-            <svg viewBox="0 0 180 76" class="h-16 w-40" aria-hidden="true">
-              <!-- 竹蜻蜓 -->
+            <svg viewBox="0 0 180 76" class="h-12 w-32 md:h-16 md:w-40" aria-hidden="true">
               <rect x="87" y="10" width="6" height="12" rx="3" fill="#ffd400" stroke="#1e293b" stroke-width="2"/>
               <ellipse cx="90" cy="9" rx="28" ry="4.5" fill="#ffd400" stroke="#1e293b" stroke-width="2"/>
-              <!-- 臉部白底弧線 -->
               <path d="M22,76 C22,36 52,22 90,22 C128,22 158,36 158,76 Z" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
-              <!-- 眼睛 -->
               <ellipse cx="77" cy="34" rx="11" ry="13" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
               <ellipse cx="103" cy="34" rx="11" ry="13" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
               <circle cx="80" cy="36" r="3.2" fill="#1e293b"/>
               <circle cx="100" cy="36" r="3.2" fill="#1e293b"/>
-              <!-- 紅鼻子 -->
               <circle cx="90" cy="48" r="8" fill="#e60012" stroke="#1e293b" stroke-width="2.5"/>
               <circle cx="87.5" cy="45.5" r="2.2" fill="#ffffff"/>
-              <!-- 嘴巴中線 -->
               <line x1="90" y1="56" x2="90" y2="70" stroke="#1e293b" stroke-width="2.4"/>
-              <!-- 左側三根鬍鬚 -->
               <line x1="36" y1="48" x2="64" y2="52" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
               <line x1="33" y1="58" x2="63" y2="58" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
               <line x1="36" y1="68" x2="64" y2="64" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
-              <!-- 右側三根鬍鬚 -->
               <line x1="144" y1="48" x2="116" y2="52" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
               <line x1="147" y1="58" x2="117" y2="58" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
               <line x1="144" y1="68" x2="116" y2="64" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
             </svg>
-            <h2 class="mt-1 text-center text-xl font-black tracking-tight sm:text-2xl">北部不分拉・2026 年度回顧</h2>
+            <h2 class="mt-1 text-center text-2xl font-black tracking-tight sm:text-3xl">北部不分拉・2026 年度回顧</h2>
             <p class="mt-1 text-center text-xs font-bold text-sky-100">創群第 5 年・一起上山下海</p>
           </div>
 
-          <!-- 四次元百寶袋：裝進 3 個核心大數字（拿掉多餘小字） -->
-          <div class="dora-pocket mx-auto mt-5 max-w-2xl px-4 pt-4 pb-6 text-[#1e293b]">
+          <div class="dora-pocket mx-auto mt-3 md:mt-5 max-w-2xl px-4 pt-3 pb-4 md:pt-4 md:pb-6 text-[#1e293b]">
             <div class="grid grid-cols-3 divide-x-2 divide-sky-100 text-center">
               <div class="px-1">
-                <div class="text-2xl font-black text-[#0096e1] sm:text-3xl">118</div>
+                <div class="pocket-count text-3xl font-black text-[#0096e1] sm:text-4xl" data-target="118">0</div>
                 <div class="mt-1 text-xs font-extrabold text-slate-600">開團數</div>
               </div>
               <div class="px-1">
-                <div class="text-2xl font-black text-[#e60012] sm:text-3xl">874</div>
+                <div class="pocket-count text-3xl font-black text-[#e60012] sm:text-4xl" data-target="874">0</div>
                 <div class="mt-1 text-xs font-extrabold text-slate-600">參與人次</div>
               </div>
               <div class="px-1">
-                <div class="text-2xl font-black text-[#d97706] sm:text-3xl">35</div>
+                <div class="pocket-count text-3xl font-black text-[#d97706] sm:text-4xl" data-target="35">0</div>
                 <div class="mt-1 text-xs font-extrabold text-slate-600">活動類型</div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- 桌面版／手機橫拿：趨勢圖與大事紀左右並排 -->
-        <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
-          <!-- 歷年趨勢圖 -->
+        <div class="grid grid-cols-1 gap-5">
           <div class="dora-card flex flex-col justify-between p-5">
             <div>
               <div class="flex items-center justify-between">
-                <h3 class="text-base font-black text-[#0077b6]">歷年成長趨勢</h3>
+                <h3 class="text-base font-black text-[#0077b6]">歷年成長</h3>
                 <span class="text-xs font-bold text-slate-400">點年份看細節</span>
               </div>
               <div class="mt-3 flex items-center justify-end gap-4 text-xs font-bold text-slate-500">
-                <div class="flex items-center gap-1.5"><span class="inline-block h-2.5 w-2.5 rounded-sm bg-[#0096e1]"></span>開團</div>
-                <div class="flex items-center gap-1.5"><span class="inline-block h-2.5 w-2.5 rounded-full bg-[#ffd400] ring-2 ring-[#1e293b]"></span>人次</div>
+                <div class="flex items-center gap-1.5"><span class="inline-block h-2.5 w-2.5 rounded-sm bg-[#0096e1]"></span>開團數</div>
+                <div class="flex items-center gap-1.5"><span class="inline-block h-2.5 w-2.5 rounded-full bg-[#ffd400] ring-2 ring-[#1e293b]"></span>參與人次</div>
               </div>
-              <div id="trend-chart-container" class="mt-2 w-full overflow-hidden rounded-2xl bg-[#f4fbff] p-2"></div>
+              <div id="trend-chart-container" class="mt-2 w-full overflow-hidden rounded-2xl bg-[#f4fbff] p-2 md:mx-auto md:max-w-[80%]"></div>
             </div>
             <div>
               <div id="trend-detail-card" class="mt-3 rounded-2xl border-2 border-sky-200 bg-sky-50 px-3.5 py-2.5"></div>
@@ -241,10 +286,29 @@
             </div>
           </div>
 
-          <!-- 歷年大事紀（清爽留白、拿掉多餘小徽章） -->
           <div class="dora-card p-5">
-            <h3 class="text-base font-black text-[#0077b6]">歷年大事紀</h3>
-            <div id="milestones-timeline" class="relative mt-4 ml-2 space-y-4 border-l-[3px] border-sky-200 pl-5"></div>
+            <h3 class="text-base font-black text-[#0077b6]">大事紀</h3>
+            <div id="milestones-timeline" class="mt-4 space-y-0"></div>
+          </div>
+        </div>
+
+        <!-- 合併自「願景」分頁：核心價值與願景 -->
+        <div class="dora-card p-5">
+          <h3 class="mb-3 text-base font-black text-[#0077b6]">核心價值</h3>
+          <div id="core-values-grid" class="grid grid-cols-1 gap-2.5 md:grid-cols-2"></div>
+        </div>
+
+        <div class="dora-card p-5 space-y-3">
+          <h3 class="text-base font-black text-[#0077b6]">社群願景</h3>
+          <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <div class="rounded-2xl border-2 border-[#1e293b] bg-[#0096e1] p-4 text-white shadow-[0_4px_0_rgba(0,119,182,0.28)]">
+              <div class="text-xs font-black text-[#ffd400]">VISION 01</div>
+              <h4 class="mt-1 text-lg font-black">最大”活人”拉拉平台</h4>
+            </div>
+            <div class="rounded-2xl border-2 border-[#1e293b] bg-[#ffd400] p-4 text-[#1e293b] shadow-[0_4px_0_rgba(30,41,59,0.22)]">
+              <div class="text-xs font-black text-[#e60012]">VISION 02</div>
+              <h4 class="mt-1 text-lg font-black">建立拉拉大數據</h4>
+            </div>
           </div>
         </div>
       </section>
@@ -352,36 +416,10 @@
         <div class="sticky top-[58px] z-20 -mx-4 bg-[#f7fcff]/95 px-4 py-2 backdrop-blur-md md:-mx-6 md:px-6">
           <div id="gallery-filter-bar" class="flex items-center gap-1.5"></div>
         </div>
-        <div class="flex items-center justify-between px-1">
-          <span class="text-sm font-black text-[#0077b6]">任意門相簿</span>
-          <span id="gallery-count-badge" class="rounded-full bg-[#ff7eb3] px-3 py-0.5 text-xs font-black text-white">0 場</span>
-        </div>
         <div id="gallery-grid" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"></div>
       </section>
 
-      <!-- 分頁 3：核心與願景 -->
-      <section id="tab-vision" role="tabpanel" aria-labelledby="nav-vision" class="tab-panel hidden space-y-5">
-        <div class="dora-card p-5">
-          <h3 class="mb-3 text-base font-black text-[#0077b6]">社群核心價值</h3>
-          <div id="core-values-grid" class="grid grid-cols-1 gap-2.5 md:grid-cols-2"></div>
-        </div>
-
-        <div class="dora-card p-5 space-y-3">
-          <h3 class="text-base font-black text-[#0077b6]">社群願景</h3>
-          <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
-            <div class="rounded-2xl border-2 border-[#1e293b] bg-[#0096e1] p-4 text-white shadow-[0_4px_0_rgba(0,119,182,0.28)]">
-              <div class="text-xs font-black text-[#ffd400]">VISION 01</div>
-              <h4 class="mt-1 text-lg font-black">最大”活人”拉拉平台</h4>
-            </div>
-            <div class="rounded-2xl border-2 border-[#1e293b] bg-[#ffd400] p-4 text-[#1e293b] shadow-[0_4px_0_rgba(30,41,59,0.22)]">
-              <div class="text-xs font-black text-[#e60012]">VISION 02</div>
-              <h4 class="mt-1 text-lg font-black">建立拉拉大數據</h4>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 分頁 4：玩咖測驗（置中適中閱讀寬度，新增雙子分頁：玩咖測驗｜命運轉盤） -->
+      <!-- 分頁 4：玩咖測驗（置中適中閱讀寬度，雙子分頁：玩咖測驗｜命運轉盤） -->
       <section id="tab-quiz" role="tabpanel" aria-labelledby="nav-quiz" class="tab-panel hidden space-y-4">
         <div class="sticky top-[58px] z-20 -mx-4 bg-[#f7fcff]/95 px-4 py-2 backdrop-blur-md md:-mx-6 md:px-6">
           <div role="tablist" aria-label="測驗子分類" class="mx-auto grid max-w-xs grid-cols-2 gap-2">
@@ -407,6 +445,8 @@
             <span class="text-sm font-black">圖片暫時無法載入</span>
           </div>
           <button type="button" id="lb-close" aria-label="關閉大圖" class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-[#e60012] text-sm font-black text-white shadow">✕</button>
+          <button type="button" id="lb-prev" aria-label="上一張照片" class="absolute left-2.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-black/55 text-xl font-black text-white backdrop-blur-sm transition hover:bg-black/80 active:scale-90">‹</button>
+          <button type="button" id="lb-next" aria-label="下一張照片" class="absolute right-2.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-black/55 text-xl font-black text-white backdrop-blur-sm transition hover:bg-black/80 active:scale-90">›</button>
           <span id="lb-city" class="absolute left-3 top-3 rounded-full bg-black/65 px-3 py-1 text-xs font-bold text-white"></span>
         </div>
         <div class="lb-info-area shrink-0 bg-white p-4">
@@ -419,26 +459,22 @@
       </div>
     </div>
 
-    <!-- 手機版底部固定導覽列（桌面／橫向平板自動隱藏，改用頂部導覽） -->
+    <!-- 手機版底部固定導覽列 -->
     <nav aria-label="主導覽列" class="fixed bottom-0 left-1/2 z-40 w-full -translate-x-1/2 border-t-[4px] border-[#e60012] bg-white/95 px-2 pt-2 pb-safe shadow-[0_-6px_24px_rgba(0,119,182,0.12)] backdrop-blur-md md:hidden">
-      <div role="tablist" class="grid grid-cols-5 gap-1">
-        <button id="nav-home" type="button" role="tab" data-tab="home" aria-controls="tab-home" aria-selected="true" class="nav-btn flex min-h-[54px] flex-col items-center justify-center gap-0.5 rounded-2xl border-2 border-transparent px-1 py-1.5 text-[11px] font-black text-slate-500 transition active:scale-95">
-          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
-          <span>首頁</span>
+      <div role="tablist" class="grid grid-cols-4 gap-1">
+        <button id="nav-home" type="button" role="tab" data-tab="home" aria-controls="tab-home" aria-selected="true" class="nav-btn flex min-h-[58px] flex-col items-center justify-center gap-0.5 rounded-2xl border-2 border-transparent px-1 py-1.5 font-black text-slate-500 transition active:scale-95">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a10 10 0 0 0-20 0"/><path d="M6 17a6 6 0 0 1 12 0"/><path d="M10 17a2 2 0 0 1 4 0"/></svg>
+          <span>不分拉</span>
         </button>
-        <button id="nav-leaderboard" type="button" role="tab" data-tab="leaderboard" aria-controls="tab-leaderboard" aria-selected="false" class="nav-btn flex min-h-[54px] flex-col items-center justify-center gap-0.5 rounded-2xl border-2 border-transparent px-1 py-1.5 text-[11px] font-black text-slate-500 transition active:scale-95">
+        <button id="nav-leaderboard" type="button" role="tab" data-tab="leaderboard" aria-controls="tab-leaderboard" aria-selected="false" class="nav-btn flex min-h-[58px] flex-col items-center justify-center gap-0.5 rounded-2xl border-2 border-transparent px-1 py-1.5 font-black text-slate-500 transition active:scale-95">
           <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
           <span>排行榜</span>
         </button>
-        <button id="nav-gallery" type="button" role="tab" data-tab="gallery" aria-controls="tab-gallery" aria-selected="false" class="nav-btn flex min-h-[54px] flex-col items-center justify-center gap-0.5 rounded-2xl border-2 border-transparent px-1 py-1.5 text-[11px] font-black text-slate-500 transition active:scale-95">
+        <button id="nav-gallery" type="button" role="tab" data-tab="gallery" aria-controls="tab-gallery" aria-selected="false" class="nav-btn flex min-h-[58px] flex-col items-center justify-center gap-0.5 rounded-2xl border-2 border-transparent px-1 py-1.5 font-black text-slate-500 transition active:scale-95">
           <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="15.5" cy="12" r="1"/></svg>
           <span>任意門</span>
         </button>
-        <button id="nav-vision" type="button" role="tab" data-tab="vision" aria-controls="tab-vision" aria-selected="false" class="nav-btn flex min-h-[54px] flex-col items-center justify-center gap-0.5 rounded-2xl border-2 border-transparent px-1 py-1.5 text-[11px] font-black text-slate-500 transition active:scale-95">
-          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"/></svg>
-          <span>願景</span>
-        </button>
-        <button id="nav-quiz" type="button" role="tab" data-tab="quiz" aria-controls="tab-quiz" aria-selected="false" class="nav-btn flex min-h-[54px] flex-col items-center justify-center gap-0.5 rounded-2xl border-2 border-transparent px-1 py-1.5 text-[11px] font-black text-slate-500 transition active:scale-95">
+        <button id="nav-quiz" type="button" role="tab" data-tab="quiz" aria-controls="tab-quiz" aria-selected="false" class="nav-btn flex min-h-[58px] flex-col items-center justify-center gap-0.5 rounded-2xl border-2 border-transparent px-1 py-1.5 font-black text-slate-500 transition active:scale-95">
           <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2-2.4 3.7M12 17h.01"/></svg>
           <span>測驗</span>
         </button>
@@ -451,10 +487,9 @@
       'use strict';
 
       const TAB_TITLES = {
-        home: '首頁',
+        home: '不分拉',
         leaderboard: '2026 排行榜',
         gallery: '任意門相簿',
-        vision: '核心與願景',
         quiz: '2027 玩咖測驗',
       };
 
@@ -463,34 +498,53 @@
       let activeGalleryGroup = 'hiking';
       let savedGalleryScroll = 0;
       let activeQuizSubtab = 'personality';
+      let currentLightboxList = [];
+      let currentLightboxIdx = 0;
+      function openLightbox(item, list = [], idx = 0) {
+        const lb = document.getElementById('gallery-lightbox');
+        const img = document.getElementById('lb-img');
+        const fb = document.getElementById('lb-fallback');
+        const prevBtn = document.getElementById('lb-prev');
+        const nextBtn = document.getElementById('lb-next');
+        if (!lb || !img || !fb) return;
 
-      // 歷年所有活動類型（已去重並合併 2026 類型）
-      const ALL_HISTORICAL_TYPES = [
-        '閃動格子', '羽球', '爬山', '聚餐', '音樂會', '展覽', '寵物聚', '卡打掐', '讀書會', '電影',
-        '射擊', '野餐', '壁球', '同志大遊行', '匹克球', '歌唱跳舞', '棒球', '籃球', '密室逃脫', '陶藝',
-        '小酌', '唱歌', '小旅行', '鎮暴槍', '書法', '人類圖', '滑輪', '繞境', '烤肉', '頌缽',
-        '散步', '皮件', '滑冰', '動物園', '保齡球', '咖啡', '音樂劇', '木工', '進香', '運動酒吧',
-        '露營', '花藝', '桌球', '雷射槍', '二日遊', '控窯', '烹飪桌遊', '滑草', '皮克敏', '桌遊',
-        '卡丁車', '麻將', '烘焙', '檔車', '絹印', '創業', '馬拉松', '釣蝦', '藝文', '閱讀',
-        '抱石', '共學分享', '賽事應援', '表演藝術', '高爾夫', '實境解謎', '拉密', '電競電玩',
-        '划龍舟', '美體保養', '研討課程', '滑雪', '射箭', '感官品味', '畫畫'
-      ];
+        if (list.length > 0) {
+          currentLightboxList = list;
+          currentLightboxIdx = idx;
+        }
+        const hasMultiple = currentLightboxList.length > 1;
+        prevBtn?.classList.toggle('hidden', !hasMultiple);
+        nextBtn?.classList.toggle('hidden', !hasMultiple);
 
-      let wheelOptions = [];
-      let wheelRotation = 0;
-      let wheelSpinning = false;
-      let wheelResult = null;
+        const urls = getImageUrls(item.id);
+        let tryIdx = 0;
+        img.style.display = 'block';
+        fb.classList.add('hidden');
+        img.src = urls[0];
+        img.alt = `${item.date} ${item.title}`;
+        img.onerror = () => {
+          tryIdx++;
+          if (tryIdx < urls.length) img.src = urls[tryIdx];
+          else { img.style.display = 'none'; fb.classList.remove('hidden'); }
+        };
 
-      function pickRandomWheelOptions() {
-        const shuffled = [...ALL_HISTORICAL_TYPES].sort(() => Math.random() - 0.5);
-        wheelOptions = shuffled.slice(0, 12);
-        wheelResult = null;
+        document.getElementById('lb-city').textContent = item.city;
+        document.getElementById('lb-date').textContent = `${item.date} ・ 主揪：${item.host}`;
+        document.getElementById('lb-type').textContent = item.type;
+        document.getElementById('lb-title').textContent = item.title;
+        lb.classList.remove('hidden');
+        lb.classList.add('flex');
+      }
+
+      function stepLightbox(delta) {
+        if (currentLightboxList.length <= 1) return;
+        currentLightboxIdx = (currentLightboxIdx + delta + currentLightboxList.length) % currentLightboxList.length;
+        openLightbox(currentLightboxList[currentLightboxIdx]);
       }
 
       const SCRATCH_STORAGE_KEY = 'group2026_scratched_podiums_dora_v1';
       const CATEGORY_GUESS_STORAGE_KEY = 'group2026_category_guess_dora_v1';
 
-      // 哆啦A夢金鈴鐺隨機語錄
       const DORA_QUOTES = [
         '叮鈴鈴～從四次元百寶袋掏出北部不分拉 2026 最棒的回憶',
         '任意門開啟！2027 繼續一起上山下海',
@@ -516,7 +570,7 @@
         }, 2300);
       }
 
-      // 完整 113 場活動明細（直接內建於單一檔案）
+      // 完整 113 場活動明細
       const RAW_113_PHOTOS = [
         '2026-01-04|川邸鍋物|聚餐|丸|雙北|1i73cP16Dkh8el5CV56iqP_ps6wtsa9P1',
         '2026-01-04|劍潭山|爬山|gucci|雙北|1YvUZXpFUctfmnOdfbRaBMRKsH4ywPbmJ',
@@ -665,8 +719,8 @@
       const GROUP_MILESTONES = [
         { date: '2021 / 10', title: '社群創立', desc: '', highlight: false },
         { date: '2022 / 11', title: '5G 管理群・製定初版公規', desc: '', highlight: false },
-        { date: '2023 / 10', title: '人數 ↑ 80 人・年齡 ↓ 1982', desc: '', highlight: false },
-        { date: '2024 / 04', title: '人數 ↑ 90 人・年齡 ↓ 1983', desc: '', highlight: false },
+        { date: '2023 / 10', title: '人數 ↑ 80 人<span class="hidden sm:inline">・</span><br class="sm:hidden" />年齡 ↓ 1982', desc: '', highlight: false },
+        { date: '2024 / 04', title: '人數 ↑ 90 人<span class="hidden sm:inline">・</span><br class="sm:hidden" />年齡 ↓ 1983', desc: '', highlight: false },
         { date: '2025 / 03', title: '首次達成 100 人', desc: '', highlight: false },
         { date: '2026 / 04', title: '人數 ↑ 120 人', desc: '', highlight: true },
       ];
@@ -897,7 +951,7 @@
         ctx.fillRect(0, 0, w, h);
 
         ctx.fillStyle = '#1e293b';
-        ctx.font = '800 11px "Noto Sans TC", sans-serif';
+        ctx.font = '800 14.5px "Noto Sans TC", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText('來回刮開', w / 2, h / 2);
@@ -980,36 +1034,9 @@
         ];
       }
 
-      function openLightbox(item) {
-        const lb = document.getElementById('gallery-lightbox');
-        const img = document.getElementById('lb-img');
-        const fb = document.getElementById('lb-fallback');
-        if (!lb || !img || !fb) return;
-
-        const urls = getImageUrls(item.id);
-        let tryIdx = 0;
-        img.style.display = 'block';
-        fb.classList.add('hidden');
-        img.src = urls[0];
-        img.alt = `${item.date} ${item.title}`;
-        img.onerror = () => {
-          tryIdx++;
-          if (tryIdx < urls.length) img.src = urls[tryIdx];
-          else { img.style.display = 'none'; fb.classList.remove('hidden'); }
-        };
-
-        document.getElementById('lb-city').textContent = item.city;
-        document.getElementById('lb-date').textContent = `${item.date} ・ 主揪：${item.host}`;
-        document.getElementById('lb-type').textContent = item.type;
-        document.getElementById('lb-title').textContent = item.title;
-        lb.classList.remove('hidden');
-        lb.classList.add('flex');
-      }
-
       function renderGalleryPage() {
         const filterBar = document.getElementById('gallery-filter-bar');
         const gridEl = document.getElementById('gallery-grid');
-        const badgeEl = document.getElementById('gallery-count-badge');
         if (!filterBar || !gridEl) return;
 
         filterBar.innerHTML = `
@@ -1048,7 +1075,6 @@
 
         const currentGroup = GALLERY_GROUPS.find((g) => g.key === activeGalleryGroup) || GALLERY_GROUPS[0];
         const filtered = ALL_PHOTOS.filter((item) => currentGroup.types.includes(item.type));
-        if (badgeEl) badgeEl.textContent = `${filtered.length} 張回憶`;
 
         gridEl.innerHTML = filtered.map((item, idx) => {
           const urls = getImageUrls(item.id);
@@ -1069,7 +1095,7 @@
               <div class="p-2.5 bg-white">
                 <div class="text-[11px] font-bold text-slate-400">${item.date}</div>
                 <h4 class="mt-0.5 line-clamp-1 text-sm font-black text-[#1e293b]">${item.title}</h4>
-                <div class="mt-1 text-xs font-bold text-[#0077b6]">主揪：${item.host}</div>
+                <div class="mt-1 text-xs font-bold text-[#0077b6]">${item.host}</div>
               </div>
             </button>
           `;
@@ -1078,7 +1104,7 @@
         gridEl.querySelectorAll('.gallery-card').forEach((card) => {
           card.addEventListener('click', () => {
             const idx = Number(card.getAttribute('data-photo-idx'));
-            if (!Number.isNaN(idx) && filtered[idx]) openLightbox(filtered[idx]);
+            if (!Number.isNaN(idx) && filtered[idx]) openLightbox(filtered[idx], filtered, idx);
           });
         });
       }
@@ -1086,21 +1112,29 @@
       function renderMilestones() {
         const container = document.getElementById('milestones-timeline');
         if (!container) return;
-        container.innerHTML = GROUP_MILESTONES.map((item) => `
-          <div class="relative">
-            <span class="absolute -left-[29px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-[#1e293b] ${item.highlight ? 'bg-[#ffd400]' : 'bg-[#0096e1]'}"></span>
-            <div class="text-xs font-black ${item.highlight ? 'text-[#e60012]' : 'text-[#0077b6]'}">${item.date}</div>
-            <h4 class="mt-0.5 text-sm font-black text-[#1e293b]">${item.title}</h4>
-            ${item.desc ? `<p class="mt-0.5 text-xs leading-relaxed text-slate-500">${item.desc}</p>` : ''}
+        const orderedMilestones = [...GROUP_MILESTONES].reverse();
+        container.innerHTML = orderedMilestones.map((item, idx) => {
+          const isLast = idx === orderedMilestones.length - 1;
+          return `
+          <div class="grid grid-cols-[108px_28px_1fr] items-start sm:grid-cols-[136px_32px_1fr]">
+            <div class="pt-0.5 pr-2 text-right text-sm font-black sm:text-base ${item.highlight ? 'text-[#e60012]' : 'text-[#0077b6]'}">${item.date}</div>
+            <div class="relative flex flex-col items-center self-stretch">
+              <span class="z-10 mt-1.5 h-4 w-4 shrink-0 rounded-full border-2 border-[#1e293b] ${item.highlight ? 'bg-[#ffd400]' : 'bg-[#0096e1]'}"></span>
+              ${isLast ? '' : '<span class="w-[3px] flex-1 bg-sky-200"></span>'}
+            </div>
+            <div class="${isLast ? 'pb-1' : 'pb-5'} pl-2">
+              <h4 class="text-base font-black leading-snug text-[#1e293b] sm:text-lg">${item.title}</h4>
+              ${item.desc ? `<p class="mt-0.5 text-sm leading-relaxed text-slate-500">${item.desc}</p>` : ''}
+            </div>
           </div>
-        `).join('');
+        `;
+        }).join('');
       }
 
       function renderCoreValues() {
         const gridEl = document.getElementById('core-values-grid');
         if (!gridEl) return;
 
-        // 5 顆徽章圍繞圓心的角度（從正上方 -90° 開始順時針）
         const cx = 50, cy = 50, radius = 36;
         const positions = CORE_VALUES_DATA.map((_, i) => {
           const deg = -90 + i * 72;
@@ -1114,7 +1148,6 @@
 
         const selected = CORE_VALUES_DATA[activeCoreValueIdx] || CORE_VALUES_DATA[0];
 
-        // 繪製順時針連接箭頭（SVG viewBox 0 0 100 100）
         const arrowsSvg = positions.map((p, i) => {
           const startDeg = p.deg + 20;
           const endDeg = p.deg + 52;
@@ -1135,22 +1168,19 @@
 
         gridEl.className = 'flex flex-col items-center gap-4';
         gridEl.innerHTML = `
-          <div class="relative mx-auto aspect-square w-full max-w-[340px] select-none">
-            <!-- 背景虛線圓軌與彩色順時針箭頭 -->
+          <div class="relative mx-auto aspect-square w-full max-w-[380px] select-none">
             <svg viewBox="0 0 100 100" class="pointer-events-none h-full w-full">
               <defs>${markersSvg}</defs>
               <circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="#bae6fd" stroke-width="0.9" stroke-dasharray="2.5 2.5" />
               ${arrowsSvg}
             </svg>
 
-            <!-- 圓心：北部不分拉 -->
-            <div class="pointer-events-none absolute left-1/2 top-1/2 flex h-[34%] w-[34%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border-[2.5px] border-sky-200 bg-white text-center shadow-[0_6px_20px_rgba(0,150,225,0.16)]">
-              <span class="text-base leading-none">💙</span>
-              <span class="mt-1 text-xs font-black text-[#1e293b] sm:text-sm">北部不分拉</span>
-              <span class="mt-0.5 text-[9px] font-bold text-slate-400">點圖示看理念</span>
+            <div class="pointer-events-none absolute left-1/2 top-1/2 flex h-[35%] w-[35%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border-[2.5px] border-sky-200 bg-white text-center shadow-[0_6px_20px_rgba(0,150,225,0.16)]">
+              <span class="text-xl leading-none">💙</span>
+              <span class="mt-1 text-base font-black text-[#1e293b] sm:text-lg">北部不分拉</span>
+              <span class="mt-0.5 text-xs font-bold text-slate-400">點圖示看理念</span>
             </div>
 
-            <!-- 環狀 5 顆可點擊徽章 -->
             ${CORE_VALUES_DATA.map((val, i) => {
               const pos = positions[i];
               const isActive = i === activeCoreValueIdx;
@@ -1158,7 +1188,8 @@
                 <button
                   type="button"
                   data-cv-idx="${i}"
-                  class="cv-circle-btn absolute flex h-[23%] w-[23%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border-[3px] bg-white text-center transition-all duration-200 active:scale-95 ${
+                  data-active="${isActive}"
+                  class="cv-circle-btn absolute flex h-[24%] w-[24%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border-[3px] bg-white text-center transition-all duration-200 active:scale-95 ${
                     isActive
                       ? 'z-10 scale-110 shadow-[0_0_0_5px_rgba(255,212,0,0.45),0_6px_14px_rgba(30,41,59,0.18)]'
                       : 'shadow-[0_3px_10px_rgba(30,41,59,0.1)] hover:scale-105'
@@ -1166,21 +1197,19 @@
                   style="left: ${pos.x}%; top: ${pos.y}%; border-color: ${val.color};"
                   aria-label="查看${val.name}核心價值"
                 >
-                  <span class="text-lg leading-none sm:text-xl">${val.icon}</span>
-                  <span class="mt-0.5 text-[11px] font-black leading-tight text-[#1e293b] sm:text-xs">${val.name}</span>
-                  <span class="hidden text-[8px] font-extrabold tracking-tight text-slate-400 sm:block">${val.en}</span>
+                  <span class="text-2xl leading-none sm:text-3xl">${val.icon}</span>
+                  <span class="mt-0.5 text-sm font-black leading-tight text-[#1e293b] sm:text-base">${val.name}</span>
                 </button>
               `;
             }).join('')}
           </div>
 
-          <!-- 點擊後顯示的理念說明卡片 -->
           <div class="w-full max-w-md rounded-2xl border-2 border-sky-200 bg-[#f4fbff] p-4 text-left shadow-sm transition-all">
             <div class="flex items-center gap-2">
-              <span class="text-lg">${selected.icon}</span>
-              <h4 class="text-sm font-black" style="color: ${selected.color};">${selected.name} <span class="text-xs font-extrabold opacity-80">${selected.en}</span></h4>
+              <span class="text-xl">${selected.icon}</span>
+              <h4 class="text-base font-black" style="color: ${selected.color};">${selected.name} <span class="text-sm font-extrabold opacity-80">${selected.en}</span></h4>
             </div>
-            <p class="mt-1.5 text-xs font-bold leading-relaxed text-slate-600 sm:text-sm">${selected.desc}</p>
+            <p class="mt-1.5 text-sm font-bold leading-relaxed text-slate-600 sm:text-base">${selected.desc}</p>
           </div>
         `;
 
@@ -1497,6 +1526,26 @@
       }
 
       // 2027 命運轉盤（12 格哆啦色 SVG 轉盤＋換一批按鈕）
+      const EXTRA_HISTORICAL_TYPES = [
+        '閃動格子', '羽球', '爬山', '聚餐', '音樂會', '展覽', '寵物聚', '卡打掐', '讀書會', '電影',
+        '射擊', '野餐', '壁球', '同志大遊行', '匹克球', '歌唱跳舞', '棒球', '籃球', '密室逃脫', '陶藝',
+        '小酌', '唱歌', '小旅行', '鎮暴槍', '書法', '人類圖', '滑輪', '繞境', '烤肉', '頌缽',
+        '散步', '皮件', '滑冰', '動物園', '保齡球', '咖啡', '音樂劇', '木工', '進香', '運動酒吧',
+        '露營', '花藝', '桌球', '雷射槍', '二日遊', '控窯', '烹飪桌遊', '滑草', '皮克敏', '綜合',
+        '桌遊', '卡丁車', '麻將', '烘焙', '檔車', '絹印', '創業', '馬拉松', '釣蝦', '藝文', '閱讀',
+      ];
+      const ALL_HISTORICAL_TYPES = [...new Set([...EVENT_CATEGORIES.map((c) => c.name), ...EXTRA_HISTORICAL_TYPES])];
+      let wheelOptions = [];
+      let wheelRotation = 0;
+      let wheelSpinning = false;
+      let wheelResult = null;
+
+      function pickRandomWheelOptions() {
+        const pool = [...ALL_HISTORICAL_TYPES].sort(() => Math.random() - 0.5);
+        wheelOptions = pool.slice(0, 12);
+        wheelResult = null;
+      }
+
       function renderWheelPage() {
         const container = document.getElementById('wheel-container');
         if (!container) return;
@@ -1525,7 +1574,7 @@
           const tx = cx + (r * 0.64) * Math.cos(midRad);
           const ty = cy + (r * 0.64) * Math.sin(midRad);
           const color = palette[i % palette.length];
-          const fontSize = label.length >= 5 ? 11.5 : label.length === 4 ? 12.5 : 14;
+          const fontSize = label.length >= 5 ? 13 : label.length === 4 ? 14 : 15.5;
 
           return `
             <g>
@@ -1543,16 +1592,14 @@
             </div>
 
             <div class="relative mx-auto flex aspect-square w-full max-w-[336px] items-center justify-center sm:max-w-[420px]">
-              <!-- 頂部紅色指針 -->
               <svg viewBox="0 0 36 36" class="pointer-events-none absolute -top-3 left-1/2 z-20 h-10 w-10 -translate-x-1/2 drop-shadow">
                 <polygon points="18,34 4,6 32,6" fill="#e60012" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round" />
               </svg>
-              <!-- 可旋轉的 12 格轉盤 -->
               <svg id="spin-wheel-svg" viewBox="0 0 320 320" class="h-full w-full drop-shadow-md" style="transform: rotate(${wheelRotation}deg); transition: transform 4.2s cubic-bezier(0.14, 0.85, 0.22, 1);">
                 <circle cx="${cx}" cy="${cy}" r="${r + 4}" fill="#1e293b" />
                 ${slicesSvg}
                 <circle cx="${cx}" cy="${cy}" r="24" fill="#ffd400" stroke="#1e293b" stroke-width="3" />
-                <text x="${cx}" y="${cy}" fill="#1e293b" font-size="11" font-weight="900" text-anchor="middle" dominant-baseline="central">2027</text>
+                <text x="${cx}" y="${cy}" fill="#1e293b" font-size="13" font-weight="900" text-anchor="middle" dominant-baseline="central">2027</text>
               </svg>
             </div>
 
@@ -1589,9 +1636,8 @@
           if (spinBtn) spinBtn.disabled = true;
           if (shuffleBtn) shuffleBtn.disabled = true;
 
-          const extraTurns = 5 + Math.floor(Math.random() * 3); // 5～7 圈
+          const extraTurns = 5 + Math.floor(Math.random() * 3);
           const targetIdx = Math.floor(Math.random() * 12);
-          // 讓 targetIdx 的中心對準頂部 0 度指針
           const sliceCenterFromTop = targetIdx * sliceAngle + sliceAngle / 2;
           const desiredMod = (360 - sliceCenterFromTop) % 360;
           const currentMod = ((wheelRotation % 360) + 360) % 360;
@@ -1657,41 +1703,47 @@
       function renderTrendChart() {
         const container = document.getElementById('trend-chart-container');
         if (!container) return;
-        const width = 420, height = 210, padLeft = 24, padRight = 24, padTop = 30, padBottom = 32;
+        const width = 420, height = 240, padLeft = 24, padRight = 24, padTop = 34, padBottom = 34;
         const plotW = width - padLeft - padRight, plotH = height - padTop - padBottom;
         const stepX = plotW / YEARLY_TREND_DATA.length;
 
         const points = YEARLY_TREND_DATA.map((d, idx) => {
           const cx = padLeft + stepX * idx + stepX / 2;
-          const barH = (d.events / 140) * (plotH * 0.72);
-          return { ...d, idx, cx, barH, barY: padTop + plotH - barH, lineY: padTop + plotH - (d.participants / 950) * (plotH * 0.92) };
+          // 藍色柱狀圖（開團數）集中在下半部
+          const barH = (d.events / 140) * (plotH * 0.48);
+          // 黃色折線（參與人次）整體往上拉開到上半部
+          const lineY = padTop + (1 - d.participants / 950) * (plotH * 0.56);
+          return { ...d, idx, cx, barH, barY: padTop + plotH - barH, lineY };
         });
 
         const polylinePoints = points.map((p) => `${p.cx},${p.lineY}`).join(' ');
+        const baselineY = padTop + plotH;
         const barsSvg = points.map((p) => {
           const isSelected = p.idx === selectedTrendIndex;
           return `
             <g class="trend-year-group cursor-pointer" data-year-index="${p.idx}">
-              <rect x="${p.cx - stepX / 2}" y="${padTop - 8}" width="${stepX}" height="${plotH + 38}" fill="transparent" />
-              <rect x="${p.cx - 14}" y="${p.barY}" width="28" height="${p.barH}" rx="8" fill="${isSelected ? '#0096e1' : '#7dd3fc'}" stroke="#1e293b" stroke-width="${isSelected ? '2' : '1'}" />
-              <text x="${p.cx}" y="${p.barY - 6}" text-anchor="middle" font-size="10" font-weight="800" fill="#1e293b">${p.eventsLabel}</text>
-              <text x="${p.cx}" y="${height - 10}" text-anchor="middle" font-size="11" font-weight="800" fill="${isSelected ? '#0077b6' : '#64748b'}">${p.year}</text>
+              <rect x="${p.cx - stepX / 2}" y="${padTop - 8}" width="${stepX}" height="${plotH + 40}" fill="transparent" />
+              <rect id="trend-bar-${p.idx}" x="${p.cx - 16}" y="${p.barY}" width="32" height="${p.barH}" rx="8" fill="${isSelected ? '#0096e1' : '#7dd3fc'}" stroke="#1e293b" stroke-width="${isSelected ? '2' : '1'}" />
+              <text id="trend-events-${p.idx}" x="${p.cx}" y="${p.barY - 6}" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e293b">${p.eventsLabel}</text>
+              <text x="${p.cx}" y="${height - 10}" text-anchor="middle" font-size="13.5" font-weight="800" fill="${isSelected ? '#0077b6' : '#64748b'}">${p.year}</text>
             </g>
           `;
         }).join('');
 
-        const dotsSvg = points.map((p) => `
+        const dotsSvg = points.map((p) => {
+          return `
           <g class="trend-year-group cursor-pointer" data-year-index="${p.idx}">
-            <circle cx="${p.cx}" cy="${p.lineY}" r="${p.idx === selectedTrendIndex ? 6.5 : 5}" fill="#ffd400" stroke="#1e293b" stroke-width="2" />
-            <text x="${p.cx}" y="${p.lineY - 11}" text-anchor="middle" font-size="10" font-weight="800" fill="#b45309">${p.participantsLabel}</text>
+            <circle id="trend-dot-${p.idx}" cx="${p.cx}" cy="${p.lineY}" r="${p.idx === selectedTrendIndex ? 6.5 : 5}" fill="#ffd400" stroke="#1e293b" stroke-width="2" />
+            <text id="trend-participants-${p.idx}" x="${p.cx}" y="${p.lineY - 12}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b45309">${p.participantsLabel}</text>
           </g>
-        `).join('');
+        `;
+        }).join('');
 
         container.innerHTML = `
           <svg viewBox="0 0 ${width} ${height}" class="h-auto w-full select-none">
-            <line x1="${padLeft}" y1="${padTop + plotH}" x2="${width - padRight}" y2="${padTop + plotH}" stroke="#1e293b" stroke-width="2" />
+            <line x1="${padLeft}" y1="${baselineY}" x2="${width - padRight}" y2="${baselineY}" stroke="#1e293b" stroke-width="2" />
             ${barsSvg}
-            <polyline fill="none" stroke="#ffd400" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${polylinePoints}" />
+            <polyline id="trend-polyline" fill="none" stroke="#ffd400" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${polylinePoints}" />
             ${dotsSvg}
           </svg>
         `;
@@ -1739,6 +1791,101 @@
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
 
+      // 四次元百寶袋數字跳動動畫（延遲 0.25s 啟動，2.2s easeOutQuint 明顯減速煞車，並同步動畫歷年成長 2022*～2026 的全部柱子、折線、圓點與數字）
+      function animatePocketCounts() {
+        const els = document.querySelectorAll('.pocket-count');
+        if (!els.length) return;
+        const duration = 2200;
+        const delay = 250;
+        const start = performance.now() + delay;
+        const detailEl = document.getElementById('trend-detail-card');
+        const polylineEl = document.getElementById('trend-polyline');
+
+        // 計算與 renderTrendChart 相同的座標基準
+        const width = 420, height = 240, padLeft = 24, padRight = 24, padTop = 34, padBottom = 34;
+        const plotW = width - padLeft - padRight, plotH = height - padTop - padBottom;
+        const baselineY = padTop + plotH;
+        const stepX = plotW / YEARLY_TREND_DATA.length;
+
+        const yearTargets = YEARLY_TREND_DATA.map((d, idx) => {
+          const cx = padLeft + stepX * idx + stepX / 2;
+          const targetBarH = (d.events / 140) * (plotH * 0.48);
+          const targetLineY = padTop + (1 - d.participants / 950) * (plotH * 0.56);
+          return {
+            ...d,
+            idx,
+            cx,
+            targetBarH,
+            targetLineY,
+            barEl: document.getElementById(`trend-bar-${idx}`),
+            eventsEl: document.getElementById(`trend-events-${idx}`),
+            dotEl: document.getElementById(`trend-dot-${idx}`),
+            participantsEl: document.getElementById(`trend-participants-${idx}`),
+          };
+        });
+
+        function frame(now) {
+          if (now < start) {
+            requestAnimationFrame(frame);
+            return;
+          }
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 5);
+          els.forEach((el) => {
+            const target = Number(el.getAttribute('data-target') || 0);
+            el.textContent = String(Math.round(target * eased));
+          });
+
+          const polyPts = [];
+          yearTargets.forEach((yt) => {
+            const curBarH = yt.targetBarH * eased;
+            const curBarY = baselineY - curBarH;
+            const curLineY = baselineY - (baselineY - yt.targetLineY) * eased;
+            const curEvents = Math.round(yt.events * eased);
+            const curParticipants = Math.round(yt.participants * eased);
+            const suffix = yt.partial ? '+' : '';
+
+            if (yt.barEl) {
+              yt.barEl.setAttribute('y', curBarY.toFixed(2));
+              yt.barEl.setAttribute('height', Math.max(0, curBarH).toFixed(2));
+            }
+            if (yt.eventsEl) {
+              yt.eventsEl.setAttribute('y', (curBarY - 6).toFixed(2));
+              yt.eventsEl.textContent = `${curEvents}${suffix}`;
+            }
+            if (yt.dotEl) {
+              yt.dotEl.setAttribute('cy', curLineY.toFixed(2));
+            }
+            if (yt.participantsEl) {
+              yt.participantsEl.setAttribute('y', (curLineY - 12).toFixed(2));
+              yt.participantsEl.textContent = `${curParticipants}${suffix}`;
+            }
+            polyPts.push(`${yt.cx.toFixed(2)},${curLineY.toFixed(2)}`);
+          });
+
+          if (polylineEl) {
+            polylineEl.setAttribute('points', polyPts.join(' '));
+          }
+
+          if (detailEl && yearTargets[selectedTrendIndex]) {
+            const sel = yearTargets[selectedTrendIndex];
+            const curEvents = Math.round(sel.events * eased);
+            const curParticipants = Math.round(sel.participants * eased);
+            const suffix = sel.partial ? '+' : '';
+            const avg = curEvents > 0 ? (curParticipants / curEvents).toFixed(1) : '0.0';
+            detailEl.innerHTML = `
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-black">
+                <span class="text-[#1e293b]">${sel.year}：開團 <span class="text-[#0077b6]">${curEvents}${suffix}</span> 場・參與 <span class="text-[#e60012]">${curParticipants}${suffix}</span> 人次</span>
+                <span class="text-slate-500">平均 ${avg} 人／團</span>
+              </div>
+            `;
+          }
+
+          if (progress < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+
       function initApp() {
         document.getElementById('dora-bell-trigger')?.addEventListener('click', (e) => {
           const btn = e.currentTarget;
@@ -1772,7 +1919,15 @@
 
         const lbEl = document.getElementById('gallery-lightbox');
         document.getElementById('lb-close')?.addEventListener('click', () => { lbEl?.classList.add('hidden'); lbEl?.classList.remove('flex'); });
+        document.getElementById('lb-prev')?.addEventListener('click', (e) => { e.stopPropagation(); stepLightbox(-1); });
+        document.getElementById('lb-next')?.addEventListener('click', (e) => { e.stopPropagation(); stepLightbox(1); });
         lbEl?.addEventListener('click', (e) => { if (e.target === lbEl) { lbEl.classList.add('hidden'); lbEl.classList.remove('flex'); } });
+        document.addEventListener('keydown', (e) => {
+          if (!lbEl || lbEl.classList.contains('hidden')) return;
+          if (e.key === 'ArrowLeft') stepLightbox(-1);
+          else if (e.key === 'ArrowRight') stepLightbox(1);
+          else if (e.key === 'Escape') { lbEl.classList.add('hidden'); lbEl.classList.remove('flex'); }
+        });
 
         try { if (localStorage.getItem(CATEGORY_GUESS_STORAGE_KEY) === 'true') categoryGuessSolved = true; } catch (e) {}
 
@@ -1790,6 +1945,7 @@
         switchQuizSubtab(activeQuizSubtab);
         switchLeaderboardSubtab(activeLeaderboardSubtab);
         switchTab(DEFAULT_TAB);
+        animatePocketCounts();
       }
 
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
