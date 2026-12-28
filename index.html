@@ -515,12 +515,12 @@
     </div>
 
     <!-- 影片全螢幕播放燈箱 -->
-    <div id="video-lightbox" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-black/95 p-2 sm:p-4 backdrop-blur-sm">
-      <div class="relative flex w-full max-w-5xl flex-col overflow-hidden rounded-2xl border-[3px] border-[#ffd400] bg-black shadow-2xl">
+    <div id="video-lightbox" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-black p-0 sm:p-4">
+      <div class="relative flex w-full max-w-5xl flex-col overflow-hidden bg-black sm:rounded-2xl sm:border-[3px] sm:border-[#ffd400] shadow-2xl">
         <button type="button" id="video-lb-close" aria-label="關閉影片" class="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-[#e60012] text-base font-black text-white shadow">✕</button>
         <div id="video-player-mount" class="aspect-video w-full bg-black"></div>
         <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 px-4 py-2.5 text-xs font-bold text-slate-200">
-          <span>若無法載入，請改用外部開啟：</span>
+          <span>手機橫放觀看更清楚・若無法載入：</span>
           <a
             href="https://youtu.be/N-BXgxwTvv8"
             target="_blank"
@@ -634,15 +634,22 @@
             <p class="mt-1 text-xs font-bold text-slate-300">把 Google Drive 或 YouTube 影片連結貼給我就會馬上接上囉！</p>
           </div>`;
         } else if (RECAP_VIDEO_IS_IFRAME) {
-          mount.innerHTML = `<iframe src="${RECAP_VIDEO_URL}" class="h-full w-full" title="2026 年度回顧影片" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+          mount.innerHTML = `<iframe id="recap-video-iframe" src="${RECAP_VIDEO_URL}" class="h-full w-full" title="2026 年度回顧影片" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>`;
         } else {
           mount.innerHTML = `<video src="${RECAP_VIDEO_URL}" class="h-full w-full" controls autoplay playsinline></video>`;
         }
         vlb.classList.remove('hidden');
         vlb.classList.add('flex');
+        const iframeEl = document.getElementById('recap-video-iframe');
+        if (iframeEl?.requestFullscreen) {
+          iframeEl.requestFullscreen().catch(() => {});
+        }
       }
 
       function closeVideoLightbox() {
+        if (document.fullscreenElement) {
+          document.exitFullscreen?.().catch(() => {});
+        }
         const vlb = document.getElementById('video-lightbox');
         const mount = document.getElementById('video-player-mount');
         if (mount) mount.innerHTML = '';
