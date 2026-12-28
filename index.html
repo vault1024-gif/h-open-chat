@@ -571,10 +571,12 @@
       };
 
       // 將 Google Drive 影片連結（preview）或 YouTube embed / mp4 網址填在這裡
-      const RECAP_VIDEO_URL = 'https://www.youtube.com/embed/N-BXgxwTvv8?autoplay=1&rel=0&playsinline=1';
+      const RECAP_VIDEO_URL = 'https://www.youtube.com/embed/N-BXgxwTvv8?autoplay=1&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3';
       const RECAP_VIDEO_IS_IFRAME = true;
 
       const DEFAULT_TAB = 'home';
+      let activeTab = DEFAULT_TAB;
+      let isHandlingPopstate = false;
       let activeLeaderboardSubtab = 'category';
       let activeGalleryGroup = 'hiking';
       let savedGalleryScroll = 0;
@@ -615,6 +617,19 @@
         document.getElementById('lb-title').textContent = item.title;
         lb.classList.remove('hidden');
         lb.classList.add('flex');
+        if (!isHandlingPopstate) {
+          try { history.pushState({ tab: activeTab, overlay: 'gallery-lightbox' }, ''); } catch (e) {}
+        }
+      }
+
+      function closeGalleryLightbox(fromPopstate = false) {
+        const lb = document.getElementById('gallery-lightbox');
+        if (!lb || lb.classList.contains('hidden')) return;
+        lb.classList.add('hidden');
+        lb.classList.remove('flex');
+        if (!fromPopstate && !isHandlingPopstate && history.state?.overlay === 'gallery-lightbox') {
+          try { history.back(); } catch (e) {}
+        }
       }
 
       function stepLightbox(delta) {
@@ -640,17 +655,24 @@
         }
         vlb.classList.remove('hidden');
         vlb.classList.add('flex');
+        if (!isHandlingPopstate) {
+          try { history.pushState({ tab: activeTab, overlay: 'video-lightbox' }, ''); } catch (e) {}
+        }
       }
 
-      function closeVideoLightbox() {
+      function closeVideoLightbox(fromPopstate = false) {
         if (document.fullscreenElement) {
           document.exitFullscreen?.().catch(() => {});
         }
         const vlb = document.getElementById('video-lightbox');
         const mount = document.getElementById('video-player-mount');
         if (mount) mount.innerHTML = '';
-        vlb?.classList.add('hidden');
-        vlb?.classList.remove('flex');
+        if (!vlb || vlb.classList.contains('hidden')) return;
+        vlb.classList.add('hidden');
+        vlb.classList.remove('flex');
+        if (!fromPopstate && !isHandlingPopstate && history.state?.overlay === 'video-lightbox') {
+          try { history.back(); } catch (e) {}
+        }
       }
 
       const SCRATCH_STORAGE_KEY = 'group2026_scratched_podiums_dora_v1';
@@ -1893,13 +1915,18 @@
         refreshVisibleSubtab(subtabKey);
       }
 
-      function switchTab(tabKey) {
+      function switchTab(tabKey, pushHistory = true) {
         const target = TAB_TITLES[tabKey] ? tabKey : DEFAULT_TAB;
+        const prevTab = activeTab;
+        activeTab = target;
         document.getElementById('page-title').textContent = TAB_TITLES[target];
         document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('hidden', p.id !== `tab-${target}`));
         document.querySelectorAll('.nav-btn').forEach((btn) => {
           btn.setAttribute('aria-selected', String(btn.getAttribute('data-tab') === target));
         });
+        if (pushHistory && !isHandlingPopstate && target !== prevTab) {
+          try { history.pushState({ tab: target }, ''); } catch (e) {}
+        }
         if (target === 'leaderboard') refreshVisibleSubtab(activeLeaderboardSubtab);
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
@@ -2031,18 +2058,33 @@
         });
 
         const lbEl = document.getElementById('gallery-lightbox');
-        document.getElementById('lb-close')?.addEventListener('click', () => { lbEl?.classList.add('hidden'); lbEl?.classList.remove('flex'); });
+        document.getElementById('lb-close')?.addEventListener('click', () => closeGalleryLightbox());
         document.getElementById('lb-prev')?.addEventListener('click', (e) => { e.stopPropagation(); stepLightbox(-1); });
         document.getElementById('lb-next')?.addEventListener('click', (e) => { e.stopPropagation(); stepLightbox(1); });
-        lbEl?.addEventListener('click', (e) => { if (e.target === lbEl) { lbEl.classList.add('hidden'); lbEl.classList.remove('flex'); } });
+        lbEl?.addEventListener('click', (e) => { if (e.target === lbEl) closeGalleryLightbox(); });
 
         const vlbEl = document.getElementById('video-lightbox');
         document.getElementById('open-video-btn')?.addEventListener('click', openVideoLightbox);
-        document.getElementById('video-lb-close')?.addEventListener('click', closeVideoLightbox);
+        document.getElementById('video-lb-close')?.addEventListener('click', () => closeVideoLightbox());
         vlbEl?.addEventListener('click', (e) => { if (e.target === vlbEl) closeVideoLightbox(); });
         if (RECAP_VIDEO_URL) {
           document.getElementById('video-link-hint')?.classList.add('hidden');
         }
+
+        window.addEventListener('popstate', (e) => {
+          isHandlingPopstate = true;
+          const vOpen = vlbEl && !vlbEl.classList.contains('hidden');
+          const gOpen = lbEl && !lbEl.classList.contains('hidden');
+          if (vOpen) {
+            closeVideoLightbox(true);
+          } else if (gOpen) {
+            closeGalleryLightbox(true);
+          } else {
+            const targetTab = e.state?.tab || DEFAULT_TAB;
+            if (targetTab !== activeTab) switchTab(targetTab, false);
+          }
+          isHandlingPopstate = false;
+        });
 
         document.addEventListener('keydown', (e) => {
           if (vlbEl && !vlbEl.classList.contains('hidden') && e.key === 'Escape') {
@@ -2052,7 +2094,7 @@
           if (!lbEl || lbEl.classList.contains('hidden')) return;
           if (e.key === 'ArrowLeft') stepLightbox(-1);
           else if (e.key === 'ArrowRight') stepLightbox(1);
-          else if (e.key === 'Escape') { lbEl.classList.add('hidden'); lbEl.classList.remove('flex'); }
+          else if (e.key === 'Escape') closeGalleryLightbox();
         });
 
         try { if (localStorage.getItem(CATEGORY_GUESS_STORAGE_KEY) === 'true') categoryGuessSolved = true; } catch (e) {}
@@ -2070,7 +2112,8 @@
         renderWheelPage();
         switchQuizSubtab(activeQuizSubtab);
         switchLeaderboardSubtab(activeLeaderboardSubtab);
-        switchTab(DEFAULT_TAB);
+        try { history.replaceState({ tab: DEFAULT_TAB }, ''); } catch (e) {}
+        switchTab(DEFAULT_TAB, false);
         animatePocketCounts();
       }
 
