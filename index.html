@@ -347,6 +347,47 @@
           </div>
 
           <div class="dora-card p-4">
+            <h3 class="mb-3 text-base font-black text-[#0077b6]">熱門常駐（第 4～14 名）</h3>
+            <div id="regular-rank-list" class="space-y-2.5"></div>
+          </div>
+
+          <div class="dora-card p-4">
+            <h3 class="mb-3 text-base font-black text-[#0077b6]">特色企劃（1 團獨家）</h3>
+            <div id="niche-grid" class="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"></div>
+          </div>
+        </div>
+
+        <!-- 子分頁 2：開團次數 -->
+        <div id="subtab-host-count" class="lb-subpanel hidden space-y-5">
+          <div class="dora-card p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-black text-[#0077b6]">開團次數三冠王</h3>
+                <p class="text-xs font-bold text-slate-500">按住銀漆來回刮開揭曉</p>
+              </div>
+              <button type="button" data-reset-group="hostCount" class="reset-scratch-btn hidden rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">重刮</button>
+            </div>
+            <div id="host-count-podium" class="grid grid-cols-3 items-end gap-2 pt-1"></div>
+          </div>
+          <div class="dora-card p-4">
+            <h3 class="mb-3 text-base font-black text-[#0077b6]">主力主揪（第 4～8 名）</h3>
+            <div id="host-count-list" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- 子分頁 3：類型多元 -->
+        <div id="subtab-host-variety" class="lb-subpanel hidden space-y-5">
+          <div class="dora-card p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-black text-[#0077b6]">跨界全能三冠王（開團 BY 類型）</h3>
+                <p class="text-xs font-bold text-slate-500">按住銀漆來回刮開揭曉</p>
+              </div>
+              <button type="button" data-reset-group="hostVariety" class="reset-scratch-btn hidden rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">重刮</button>
+            </div>
+            <div id="host-variety-podium" class="grid grid-cols-3 items-end gap-2 pt-1"></div>
+          </div>
+          <div class="dora-card p-4">
             <h3 class="mb-3 text-base font-black text-[#0077b6]">涉獵領域（3 種以上）</h3>
             <div id="host-variety-list" class="grid grid-cols-1 gap-2.5 md:grid-cols-2"></div>
           </div>
@@ -397,12 +438,10 @@
               </div>
             </div>
 
-            <a
+            <button
+              type="button"
               id="open-video-btn"
-              href="https://youtu.be/N-BXgxwTvv8"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="前往 YouTube 全螢幕觀看 2026 年度回顧影片"
+              aria-label="播放 2026 年度回顧影片"
               class="group relative block aspect-video w-full overflow-hidden rounded-2xl border-[3px] border-[#1e293b] bg-gradient-to-br from-[#fdf6ef] via-[#fff9f2] to-[#eef6fb] text-center shadow-[0_5px_0_rgba(30,41,59,0.18)] transition active:scale-[0.99]"
             >
               <!-- 模擬影片溫柔彩虹開場封面 -->
@@ -427,10 +466,10 @@
                 <div class="flex h-20 w-20 items-center justify-center rounded-full border-[3.5px] border-[#1e293b] bg-[#e60012] text-white shadow-[0_6px_0_rgba(30,41,59,0.28)] transition group-hover:scale-110">
                   <svg viewBox="0 0 24 24" class="ml-1 h-9 w-9 fill-current" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
                 </div>
-                <span class="mt-3 rounded-full border-2 border-[#1e293b] bg-white/95 px-4 py-1 text-xs font-black text-[#1e293b] shadow">點此全螢幕播放 ↗</span>
+                <span class="mt-3 rounded-full border-2 border-[#1e293b] bg-white/95 px-4 py-1 text-xs font-black text-[#1e293b] shadow">點此全螢幕播放</span>
               </div>
               <span class="absolute bottom-3 right-3 rounded-lg bg-black/75 px-2.5 py-0.5 text-xs font-black text-white">03:41</span>
-            </a>
+            </button>
           </div>
         </div>
       </section>
