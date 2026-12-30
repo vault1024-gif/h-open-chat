@@ -102,7 +102,8 @@
     }
     .animate-pop-reveal { animation: popReveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .animate-shake { animation: shakeError 0.35s ease-in-out; }
-    /* 全域字體安全放大（統一由 CSS 管理，不動 HTML/JS 結構與版面間距） */
+
+    /* 全域字體安全放大 */
     .text-\[8px\],
     .text-\[9px\],
     .text-\[10px\],
@@ -110,45 +111,19 @@
       font-size: 11.5px !important;
       line-height: 1.3 !important;
     }
-    .text-xs {
-      font-size: 14px !important;
-      line-height: 1.45 !important;
-    }
-    .text-sm {
-      font-size: 17px !important;
-      line-height: 1.5 !important;
-    }
-    .text-base {
-      font-size: 19px !important;
-      line-height: 1.5 !important;
-    }
-    .text-lg {
-      font-size: 21px !important;
-      line-height: 1.4 !important;
-    }
-    .text-xl {
-      font-size: 23px !important;
-      line-height: 1.35 !important;
-    }
-    .text-2xl {
-      font-size: 26px !important;
-      line-height: 1.3 !important;
-    }
+    .text-xs { font-size: 14px !important; line-height: 1.45 !important; }
+    .text-sm { font-size: 17px !important; line-height: 1.5 !important; }
+    .text-base { font-size: 19px !important; line-height: 1.5 !important; }
+    .text-lg { font-size: 21px !important; line-height: 1.4 !important; }
+    .text-xl { font-size: 23px !important; line-height: 1.35 !important; }
+    .text-2xl { font-size: 26px !important; line-height: 1.3 !important; }
 
-    /* 統一放大 SVG 圖表與轉盤內的文字（不寫死在 JS 裡） */
-    #trend-chart-container svg text {
-      font-size: 17px !important;
-    }
+    #trend-chart-container svg text { font-size: 17px !important; }
     @media (min-width: 640px) {
-      #trend-chart-container svg text {
-        font-size: 14px !important;
-      }
+      #trend-chart-container svg text { font-size: 14px !important; }
     }
-    #spin-wheel-svg text {
-      font-size: 15px !important;
-    }
+    #spin-wheel-svg text { font-size: 15px !important; }
 
-    /* 排行榜 5 個膠囊按鈕維持單行好讀不爆版 */
     .lb-subtab-btn {
       font-size: 13.5px !important;
       white-space: nowrap;
@@ -156,26 +131,18 @@
       padding-right: 2px !important;
     }
 
-    /* 導覽列改為 4 格後，安全放大按鈕字體 */
-    .nav-btn {
-      font-size: 15px !important;
-    }
+    .nav-btn { font-size: 15px !important; }
     .nav-btn[aria-selected="true"] {
       background-color: #0096e1;
       color: #ffffff;
       border-color: #1e293b;
       box-shadow: 0 2px 0 rgba(30, 41, 59, 0.22);
     }
-    .nav-btn[aria-selected="true"]:hover {
-      background-color: #0082c4;
-    }
+    .nav-btn[aria-selected="true"]:hover { background-color: #0082c4; }
     @media (min-width: 768px) {
-      .nav-btn {
-        font-size: 16.5px !important;
-      }
+      .nav-btn { font-size: 16.5px !important; }
     }
 
-    /* 核心價值未選中圓圈輕柔呼吸光暈 */
     @keyframes softPulseRing {
       0%, 100% { box-shadow: 0 3px 10px rgba(30, 41, 59, 0.12), 0 0 0 0 rgba(0, 150, 225, 0.35); }
       50% { box-shadow: 0 3px 10px rgba(30, 41, 59, 0.12), 0 0 0 7px rgba(0, 150, 225, 0); }
@@ -189,7 +156,7 @@
   <canvas id="confetti-canvas" class="pointer-events-none fixed inset-0 z-50 h-full w-full"></canvas>
 
   <div class="mx-auto flex min-h-dvh w-full max-w-5xl flex-col bg-[#f7fcff] shadow-xl">
-    <!-- 頂部：紅項圈＋立體金鈴鐺標題列（桌面版同步內嵌 5 大分頁導覽） -->
+    <!-- 頂部：紅項圈＋立體金鈴鐺標題列 -->
     <header class="sticky top-0 z-30 border-b-[4px] border-[#e60012] bg-white/95 px-4 py-2.5 backdrop-blur-md">
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
@@ -203,7 +170,7 @@
           <h1 id="page-title" class="text-base font-black tracking-wide text-[#0077b6] sm:text-lg">不分拉</h1>
         </div>
 
-        <!-- 桌面／橫向平板頂部導覽列（手機直拿隱藏） -->
+        <!-- 桌面頂部導覽列 -->
         <div role="tablist" aria-label="桌面主導覽列" class="hidden md:flex items-center gap-2">
           <button type="button" role="tab" data-tab="home" aria-controls="tab-home" aria-selected="true" class="nav-btn flex items-center gap-1.5 rounded-full border-2 border-transparent px-4 py-1.5 text-xs font-black text-slate-500 transition hover:bg-sky-50 active:scale-95">
             <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a10 10 0 0 0-20 0"/><path d="M6 17a6 6 0 0 1 12 0"/><path d="M10 17a2 2 0 0 1 4 0"/></svg>
@@ -214,11 +181,11 @@
             <span>排行榜</span>
           </button>
           <button type="button" role="tab" data-tab="video" aria-controls="tab-video" aria-selected="false" class="nav-btn flex items-center gap-1.5 rounded-full border-2 border-transparent px-4 py-1.5 text-xs font-black text-slate-500 transition hover:bg-sky-50 active:scale-95">
-            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
             <span>時光機</span>
           </button>
           <button type="button" role="tab" data-tab="quiz" aria-controls="tab-quiz" aria-selected="false" class="nav-btn flex items-center gap-1.5 rounded-full border-2 border-transparent px-4 py-1.5 text-xs font-black text-slate-500 transition hover:bg-sky-50 active:scale-95">
-            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2-2.4 3.7M12 17h.01"/></svg>
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="7" rx="9" ry="2.6"/><path d="M12 9.6V17"/><path d="M9.5 17h5a2.5 2.5 0 0 1-5 0Z"/></svg>
             <span>竹蜻蜓</span>
           </button>
         </div>
@@ -228,7 +195,7 @@
     </header>
 
     <main class="flex-1 px-4 pt-4 pb-28 md:px-6 md:pt-6 md:pb-12">
-      <!-- 分頁 0：首頁（經典哆啦臉＋四次元百寶袋） -->
+      <!-- 分頁 0：首頁 -->
       <section id="tab-home" role="tabpanel" aria-labelledby="nav-home" class="tab-panel space-y-5">
         <div class="relative overflow-hidden rounded-[30px] border-[3px] border-[#1e293b] bg-[#0096e1] px-5 pt-3 pb-4 md:pt-5 md:pb-6 text-white shadow-[0_6px_0_rgba(0,119,182,0.28)]">
           <div class="flex flex-col items-center">
@@ -297,12 +264,13 @@
           </div>
         </div>
 
-        <!-- 合併自「願景」分頁：核心價值與願景 -->
+        <!-- 核心價值 -->
         <div class="dora-card p-5">
           <h3 class="mb-3 text-base font-black text-[#0077b6]">核心價值</h3>
           <div id="core-values-grid" class="grid grid-cols-1 gap-2.5 md:grid-cols-2"></div>
         </div>
 
+        <!-- 社群願景 -->
         <div class="dora-card p-5 space-y-3">
           <h3 class="text-base font-black text-[#0077b6]">社群願景</h3>
           <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -318,7 +286,7 @@
         </div>
       </section>
 
-      <!-- 分頁 1：排行榜（乾淨子分頁膠囊） -->
+      <!-- 分頁 1：排行榜 -->
       <section id="tab-leaderboard" role="tabpanel" aria-labelledby="nav-leaderboard" class="tab-panel hidden space-y-4">
         <div class="sticky top-[58px] z-20 -mx-4 bg-[#f7fcff]/95 px-4 py-2 backdrop-blur-md md:-mx-6 md:px-6">
           <div role="tablist" aria-label="排行榜子分類" class="grid grid-cols-5 gap-1.5 md:mx-auto md:max-w-lg md:gap-2">
@@ -330,7 +298,6 @@
           </div>
         </div>
 
-        <!-- 子分頁 1：活動類型 -->
         <div id="subtab-category" class="lb-subpanel space-y-5">
           <div class="dora-card p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
@@ -353,7 +320,6 @@
           </div>
         </div>
 
-        <!-- 子分頁 2：開團次數 -->
         <div id="subtab-host-count" class="lb-subpanel hidden space-y-5">
           <div class="dora-card p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
@@ -371,7 +337,6 @@
           </div>
         </div>
 
-        <!-- 子分頁 3：類型多元 -->
         <div id="subtab-host-variety" class="lb-subpanel hidden space-y-5">
           <div class="dora-card p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
@@ -389,7 +354,6 @@
           </div>
         </div>
 
-        <!-- 子分頁 4：單場人氣 -->
         <div id="subtab-host-attendance" class="lb-subpanel hidden space-y-5">
           <div class="dora-card p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
@@ -407,7 +371,6 @@
           </div>
         </div>
 
-        <!-- 子分頁 5：創新開團 -->
         <div id="subtab-host-innovation" class="lb-subpanel hidden space-y-4">
           <div class="dora-card p-4">
             <h3 class="mb-3 text-base font-black text-[#0077b6]">年度創新開團先鋒</h3>
@@ -416,14 +379,15 @@
         </div>
       </section>
 
-      <!-- 分頁 2：照片牆（任意門粉紅相框＋完整 113 張活動回憶） -->
+      <!-- 分頁 2：照片牆 -->
       <section id="tab-gallery" role="tabpanel" aria-labelledby="nav-gallery" class="tab-panel hidden space-y-4">
         <div class="sticky top-[58px] z-20 -mx-4 bg-[#f7fcff]/95 px-4 py-2 backdrop-blur-md md:-mx-6 md:px-6">
           <div id="gallery-filter-bar" class="flex items-center gap-1.5"></div>
         </div>
         <div id="gallery-grid" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"></div>
       </section>
-      <!-- 分頁 3：年度回顧影片（獨立分頁，不自動播放，點擊後直接開 YouTube） -->
+
+      <!-- 分頁 3：時光機（年度回顧影片） -->
       <section id="tab-video" role="tabpanel" aria-labelledby="nav-video" class="tab-panel hidden space-y-4">
         <div class="mx-auto w-full max-w-2xl space-y-4">
           <div class="dora-card overflow-hidden p-4 sm:p-5 space-y-4">
@@ -440,7 +404,6 @@
               aria-label="播放 2026 年度回顧影片"
               class="group relative block aspect-video w-full overflow-hidden rounded-2xl border-[3px] border-[#1e293b] bg-gradient-to-br from-[#fdf6ef] via-[#fff9f2] to-[#eef6fb] text-center shadow-[0_5px_0_rgba(30,41,59,0.18)] transition active:scale-[0.99]"
             >
-              <!-- 模擬影片溫柔彩虹開場封面 -->
               <svg viewBox="0 0 640 360" class="h-full w-full" aria-hidden="true">
                 <circle cx="110" cy="70" r="90" fill="#fce7f3" opacity="0.55" />
                 <circle cx="540" cy="290" r="110" fill="#dbeafe" opacity="0.55" />
@@ -457,7 +420,6 @@
                 </g>
               </svg>
 
-              <!-- 明顯的播放按鈕遮罩 -->
               <div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-900/15 transition group-hover:bg-slate-900/25">
                 <div class="flex h-20 w-20 items-center justify-center rounded-full border-[3.5px] border-[#1e293b] bg-[#e60012] text-white shadow-[0_6px_0_rgba(30,41,59,0.28)] transition group-hover:scale-110">
                   <svg viewBox="0 0 24 24" class="ml-1 h-9 w-9 fill-current" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
@@ -470,7 +432,7 @@
         </div>
       </section>
 
-      <!-- 分頁 4：玩咖測驗（置中適中閱讀寬度，三子分頁：玩咖測驗｜命運轉盤｜知識王） -->
+      <!-- 分頁 4：竹蜻蜓（三子分頁：玩咖測驗｜命運轉盤｜知識王） -->
       <section id="tab-quiz" role="tabpanel" aria-labelledby="nav-quiz" class="tab-panel hidden space-y-4">
         <div class="sticky top-[58px] z-20 -mx-4 bg-[#f7fcff]/95 px-4 py-2 backdrop-blur-md md:-mx-6 md:px-6">
           <div role="tablist" aria-label="測驗子分類" class="mx-auto grid max-w-sm grid-cols-3 gap-1.5">
@@ -491,7 +453,7 @@
       </section>
     </main>
 
-    <!-- 照片放大燈箱（任意門粉紅外框） -->
+    <!-- 照片放大燈箱 -->
     <div id="gallery-lightbox" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-slate-950/85 p-3 sm:p-4 backdrop-blur-sm">
       <div class="flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-[28px] border-[4px] border-[#ff7eb3] bg-slate-900 shadow-2xl">
         <div class="lb-media-area relative flex min-h-[40dvh] flex-1 items-center justify-center overflow-hidden bg-black">
@@ -543,11 +505,11 @@
           <span>排行榜</span>
         </button>
         <button id="nav-video" type="button" role="tab" data-tab="video" aria-controls="tab-video" aria-selected="false" class="nav-btn flex min-h-[58px] flex-col items-center justify-center gap-0.5 rounded-2xl border-2 border-transparent px-1 py-1.5 font-black text-slate-500 transition active:scale-95">
-          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
           <span>時光機</span>
         </button>
         <button id="nav-quiz" type="button" role="tab" data-tab="quiz" aria-controls="tab-quiz" aria-selected="false" class="nav-btn flex min-h-[58px] flex-col items-center justify-center gap-0.5 rounded-2xl border-2 border-transparent px-1 py-1.5 font-black text-slate-500 transition active:scale-95">
-          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2-2.4 3.7M12 17h.01"/></svg>
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="7" rx="9" ry="2.6"/><path d="M12 9.6V17"/><path d="M9.5 17h5a2.5 2.5 0 0 1-5 0Z"/></svg>
           <span>竹蜻蜓</span>
         </button>
       </div>
@@ -565,7 +527,6 @@
         quiz: '2027 竹蜻蜓',
       };
 
-      // 將 Google Drive 影片連結（preview）或 YouTube embed / mp4 網址填在這裡
       const RECAP_VIDEO_URL = 'https://www.youtube.com/embed/N-BXgxwTvv8?autoplay=1&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3';
       const RECAP_VIDEO_IS_IFRAME = true;
 
@@ -699,7 +660,6 @@
         }, 2300);
       }
 
-      // 完整 113 場活動明細
       const RAW_113_PHOTOS = [
         '2026-01-04|川邸鍋物|聚餐|丸|雙北|1i73cP16Dkh8el5CV56iqP_ps6wtsa9P1',
         '2026-01-04|劍潭山|爬山|gucci|雙北|1YvUZXpFUctfmnOdfbRaBMRKsH4ywPbmJ',
@@ -1633,7 +1593,13 @@
         if (quizStep === -1) {
           container.innerHTML = `
             <div class="dora-card bg-[#0096e1] p-6 text-center text-white">
-              <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-[3px] border-[#1e293b] bg-[#ffd400] text-2xl font-black text-[#1e293b]">?</div>
+              <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-[3px] border-[#1e293b] bg-[#ffd400] text-[#1e293b]">
+                <svg viewBox="0 0 24 24" class="h-9 w-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <ellipse cx="12" cy="7" rx="9" ry="2.6" />
+                  <path d="M12 9.6V17" />
+                  <path d="M9.5 17h5a2.5 2.5 0 0 1-5 0Z" />
+                </svg>
+              </div>
               <h2 class="mt-4 text-2xl font-black">2027 玩咖人格測驗</h2>
               <p class="mt-2 text-sm font-bold text-sky-100">5 題週末情境題，解鎖你的專屬社群人格與開團靈感</p>
               <button type="button" id="start-quiz-btn" class="mt-6 w-full rounded-2xl border-[3px] border-[#1e293b] bg-[#ffd400] py-3.5 text-base font-black text-[#1e293b] shadow-[0_4px_0_rgba(30,41,59,0.28)] transition active:scale-95">開始測驗</button>
@@ -1710,7 +1676,7 @@
         document.getElementById('retake-quiz-btn')?.addEventListener('click', () => { quizStep = 0; quizAnswers = []; renderQuizPage(); });
       }
 
-      // 2027 命運轉盤（12 格哆啦色 SVG 轉盤＋換一批按鈕）
+      // 2027 命運轉盤
       const EXTRA_HISTORICAL_TYPES = [
         '閃動格子', '羽球', '爬山', '聚餐', '音樂會', '展覽', '寵物聚', '卡打掐', '讀書會', '電影',
         '射擊', '野餐', '壁球', '同志大遊行', '匹克球', '歌唱跳舞', '棒球', '籃球', '密室逃脫', '陶藝',
@@ -1856,24 +1822,24 @@
         });
       }
 
-      // 知識王題庫（4 題，含第 3 題複選）
+      // 知識王問答（共 5 題，選完直接進下一題可回上一題改答案，最後一題按送出一次看總分與解析）
       const TRIVIA_QUESTIONS = [
         {
           q: '1. 北部不分拉創立於何年？',
           multi: false,
           opts: ['2020', '2021', '2022', '2023'],
           ans: [1],
-          explain: '我們創立於 2021 年 10 月，到 2026 年已經是創群第 5 年囉！',
+          explain: '我們是在 2021 / 10 創立的，2026 正好是創群第 5 年！',
         },
         {
           q: '2. 下列哪個是咱群的核心價值？',
           multi: false,
           opts: ['同理', '共融', '多元', '成長', 'YOLO', '以上皆是'],
           ans: [5],
-          explain: '沒錯！同理、共融、多元、成長、YOLO 全都是北部不分拉的核心價值。',
+          explain: '同理、共融、多元、成長、YOLO 全都是北部不分拉的核心價值！',
         },
         {
-          q: '3. 我怕忘記雙月月底結算..怎辦？（複選）',
+          q: '3. 我怕忘記雙月月底結算，怎辦？（複選）',
           multi: true,
           opts: ['等群長@我', '等群長小統計', '主動參加活動抵發言數', '(設行事曆)主動浮出來聊天'],
           ans: [2, 3],
@@ -1884,11 +1850,24 @@
           multi: false,
           opts: ['33%', '66%', '99%'],
           ans: [1],
-          explain: '群裡單身比例約 66%！歡迎多多參加活動認識新朋友。',
+          explain: '沒錯～約 66% 都是單身夥伴！',
+        },
+        {
+          q: '5. 群長可以私訊任何成員，這是 Line 的功能',
+          multi: false,
+          opts: ['是', '否'],
+          ans: [1],
+          explain: '答案是「否」！Line 社群為了保護隱私，群長也無法隨意私訊成員喔。',
         },
       ];
-      let triviaStep = -1;
+      let triviaStep = -1; // -1: 封面, 0..N-1: 題目, N: 總結
       let triviaAnswers = [];
+
+      function isTriviaCorrect(q, pickedArr) {
+        const sortedUser = [...(pickedArr || [])].sort((a, b) => a - b);
+        const sortedAns = [...q.ans].sort((a, b) => a - b);
+        return sortedUser.length === sortedAns.length && sortedUser.every((v, i) => v === sortedAns[i]);
+      }
 
       function renderTriviaPage() {
         const container = document.getElementById('trivia-container');
@@ -1896,81 +1875,96 @@
 
         if (triviaStep === -1) {
           container.innerHTML = `
-            <div class="dora-card bg-[#0096e1] p-6 text-center text-white">
-              <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-[3px] border-[#1e293b] bg-[#ffd400] text-2xl font-black text-[#1e293b]">🏆</div>
-              <h2 class="mt-4 text-2xl font-black">不分拉知識王</h2>
-              <p class="mt-2 text-sm font-bold text-sky-100">共 ${TRIVIA_QUESTIONS.length} 題，測測你有多了解北部不分拉！</p>
-              <button type="button" id="start-trivia-btn" class="mt-6 w-full rounded-2xl border-[3px] border-[#1e293b] bg-[#ffd400] py-3.5 text-base font-black text-[#1e293b] shadow-[0_4px_0_rgba(30,41,59,0.28)] transition active:scale-95">開始挑戰</button>
+            <div class="dora-card bg-[#ffd400] p-6 text-center text-[#1e293b]">
+              <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-[3px] border-[#1e293b] bg-white text-[#1e293b]">
+                <svg viewBox="0 0 40 40" class="h-10 w-10" fill="none" aria-hidden="true">
+                  <!-- 吐司外框與金黃烤邊 -->
+                  <path d="M9 17c0-5 4.5-8 11-8s11 3 11 8c0 2.1-.8 3.6-1.8 4.4V31a2.5 2.5 0 0 1-2.5 2.5H13.3A2.5 2.5 0 0 1 10.8 31v-9.6C9.8 20.6 9 19.1 9 17Z" fill="#d97706" stroke="#1e293b" stroke-width="2.4" stroke-linejoin="round"/>
+                  <!-- 白吐司內面 -->
+                  <path d="M12.2 17.2c0-3.2 3.1-5.2 7.8-5.2s7.8 2 7.8 5.2c0 1.3-.5 2.3-1.2 2.9V30H13.4v-9.9c-.7-.6-1.2-1.6-1.2-2.9Z" fill="#fffbeb"/>
+                  <!-- 記憶吐司上的文字線條 -->
+                  <line x1="16" y1="17.5" x2="24" y2="17.5" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="16" y1="22" x2="24" y2="22" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="16" y1="26.5" x2="21.5" y2="26.5" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h2 class="mt-4 text-2xl font-black">北部不分拉・知識王</h2>
+              <p class="mt-2 text-sm font-bold text-slate-700">共 ${TRIVIA_QUESTIONS.length} 題，看看你有多懂咱群！</p>
+              <button type="button" id="start-trivia-btn" class="mt-6 w-full rounded-2xl border-[3px] border-[#1e293b] bg-[#0096e1] py-3.5 text-base font-black text-white shadow-[0_4px_0_rgba(30,41,59,0.28)] transition active:scale-95">開始挑戰</button>
             </div>
           `;
           document.getElementById('start-trivia-btn')?.addEventListener('click', () => {
             triviaStep = 0;
-            triviaAnswers = TRIVIA_QUESTIONS.map(() => []);
+            triviaAnswers = [];
             renderTriviaPage();
           });
           return;
         }
 
         if (triviaStep >= 0 && triviaStep < TRIVIA_QUESTIONS.length) {
-          const item = TRIVIA_QUESTIONS[triviaStep];
-          const selected = triviaAnswers[triviaStep] || [];
+          const currentQ = TRIVIA_QUESTIONS[triviaStep];
           const progressPct = Math.round(((triviaStep + 1) / TRIVIA_QUESTIONS.length) * 100);
-          const isLast = triviaStep + 1 === TRIVIA_QUESTIONS.length;
+          const labels = ['A', 'B', 'C', 'D', 'E', 'F'];
+          const picked = Array.isArray(triviaAnswers[triviaStep]) ? triviaAnswers[triviaStep] : [];
+          const isLast = triviaStep === TRIVIA_QUESTIONS.length - 1;
+          const showSubmitBtn = currentQ.multi || isLast;
 
           container.innerHTML = `
-            <div class="dora-card p-5">
-              <div class="flex items-center justify-between text-xs font-black text-[#0077b6]">
-                <span>第 ${triviaStep + 1} / ${TRIVIA_QUESTIONS.length} 題 ${item.multi ? '（複選）' : ''}</span>
-                <span>${progressPct}%</span>
+            <div class="dora-card p-5 space-y-4">
+              <div>
+                <div class="flex items-center justify-between text-xs font-black text-[#0077b6]">
+                  <span>第 ${triviaStep + 1} / ${TRIVIA_QUESTIONS.length} 題</span>
+                  <span>${progressPct}%</span>
+                </div>
+                <div class="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-sky-100">
+                  <div class="h-full rounded-full bg-[#ffd400] transition-all duration-300" style="width:${progressPct}%"></div>
+                </div>
               </div>
-              <div class="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-sky-100">
-                <div class="h-full rounded-full bg-[#0096e1] transition-all duration-300" style="width:${progressPct}%"></div>
-              </div>
-              <h3 class="mt-5 text-base font-black text-[#1e293b]">${item.q}</h3>
-              <div class="mt-4 space-y-2.5">
-                ${item.opts.map((opt, idx) => {
-                  const picked = selected.includes(idx);
-                  const cls = picked
-                    ? 'border-[#0096e1] bg-sky-100 ring-2 ring-[#0096e1]/30'
+
+              <h3 class="text-base font-black leading-snug text-[#1e293b]">${currentQ.q}</h3>
+
+              <div class="space-y-2.5">
+                ${currentQ.opts.map((opt, idx) => {
+                  const isSelected = picked.includes(idx);
+                  const cls = isSelected
+                    ? 'border-[#0096e1] bg-sky-50 ring-2 ring-[#0096e1]/30'
                     : 'border-sky-200 bg-[#f4fbff] hover:border-[#0096e1]';
                   return `
-                    <button type="button" data-trivia-idx="${idx}" class="trivia-opt-btn flex w-full items-center justify-between gap-3 rounded-2xl border-2 p-3.5 text-left transition active:scale-[0.98] ${cls}">
-                      <span class="text-sm font-bold text-[#1e293b]">${item.multi ? (picked ? '☑ ' : '☐ ') : ''}${opt}</span>
+                    <button type="button" data-trivia-opt="${idx}" class="trivia-opt-btn flex w-full items-center gap-3 rounded-2xl border-2 p-3.5 text-left transition active:scale-[0.98] ${cls}">
+                      <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${isSelected ? 'bg-[#0077b6]' : 'bg-[#0096e1]'} text-xs font-black text-white">${labels[idx] || idx + 1}</span>
+                      <span class="flex-1 text-sm font-bold text-[#1e293b]">${opt}</span>
                     </button>
                   `;
                 }).join('')}
               </div>
 
-              <div class="mt-5 flex items-center justify-between gap-2">
-                ${triviaStep > 0
-                  ? `<button type="button" id="trivia-prev-btn" class="rounded-xl px-3 py-2 text-xs font-black text-slate-500 transition hover:bg-slate-100">← 上一題</button>`
-                  : `<span></span>`
-                }
-                ${item.multi
-                  ? `<button type="button" id="trivia-next-btn" ${selected.length === 0 ? 'disabled' : ''} class="rounded-2xl border-2 border-[#1e293b] bg-[#0096e1] px-5 py-2.5 text-sm font-black text-white shadow-[0_3px_0_rgba(30,41,59,0.22)] transition active:scale-95 disabled:opacity-40">${isLast ? '送出看成績 🏆' : '下一題 →'}</button>`
-                  : (selected.length > 0 ? `<button type="button" id="trivia-next-btn" class="rounded-2xl border-2 border-[#1e293b] bg-[#ffd400] px-5 py-2.5 text-sm font-black text-[#1e293b] shadow-[0_3px_0_rgba(30,41,59,0.22)] transition active:scale-95">${isLast ? '送出看成績 🏆' : '下一題 →'}</button>` : '')
-                }
-              </div>
+              ${showSubmitBtn ? `
+                <button type="button" id="trivia-next-btn" ${picked.length === 0 ? 'disabled' : ''} class="w-full rounded-2xl border-2 border-[#1e293b] ${isLast ? 'bg-[#ffd400] text-[#1e293b]' : 'bg-[#0096e1] text-white'} py-3 text-sm font-black shadow-[0_3px_0_rgba(30,41,59,0.22)] transition active:scale-95 disabled:opacity-40">${isLast ? '送出看成績 🏆' : '下一題 →'}</button>
+              ` : ''}
+
+              ${triviaStep > 0 ? `<button type="button" id="trivia-prev-btn" class="text-xs font-black text-slate-400 hover:text-slate-600">← 上一題</button>` : ''}
             </div>
           `;
 
           container.querySelectorAll('.trivia-opt-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
-              const idx = Number(btn.getAttribute('data-trivia-idx'));
-              if (item.multi) {
-                const cur = triviaAnswers[triviaStep] || [];
-                triviaAnswers[triviaStep] = cur.includes(idx)
-                  ? cur.filter((i) => i !== idx)
-                  : [...cur, idx];
+              const idx = Number(btn.getAttribute('data-trivia-opt'));
+              if (currentQ.multi) {
+                const nextPicked = picked.includes(idx) ? picked.filter((i) => i !== idx) : [...picked, idx];
+                triviaAnswers[triviaStep] = nextPicked;
                 renderTriviaPage();
               } else {
                 triviaAnswers[triviaStep] = [idx];
-                if (!isLast) {
-                  triviaStep++;
-                }
+                if (!isLast) triviaStep++;
                 renderTriviaPage();
               }
             });
+          });
+
+          document.getElementById('trivia-next-btn')?.addEventListener('click', () => {
+            if (picked.length === 0) return;
+            triviaStep++;
+            renderTriviaPage();
           });
 
           document.getElementById('trivia-prev-btn')?.addEventListener('click', () => {
@@ -1979,63 +1973,47 @@
               renderTriviaPage();
             }
           });
-
-          document.getElementById('trivia-next-btn')?.addEventListener('click', () => {
-            if (item.multi && (triviaAnswers[triviaStep] || []).length === 0) return;
-            triviaStep++;
-            renderTriviaPage();
-          });
           return;
         }
 
-        const results = TRIVIA_QUESTIONS.map((item, i) => {
-          const picked = triviaAnswers[i] || [];
-          const isCorrect =
-            picked.length === item.ans.length &&
-            item.ans.every((idx) => picked.includes(idx));
-          return { item, picked, isCorrect };
-        });
-        const totalScore = results.filter((r) => r.isCorrect).length * 25;
-
-        const badge =
-          totalScore === 100 ? '不分拉骨灰級鐵粉 👑' :
-          totalScore >= 75 ? '超懂玩資深夥伴 🌟' :
-          totalScore >= 50 ? '潛力新星玩家 ✨' : '歡迎多多浮水聊天 💙';
+        const correctCount = TRIVIA_QUESTIONS.reduce((sum, q, i) => sum + (isTriviaCorrect(q, triviaAnswers[i]) ? 1 : 0), 0);
+        const totalQ = TRIVIA_QUESTIONS.length;
+        const score = Math.round((correctCount / totalQ) * 100);
+        const rankText = correctCount === totalQ ? '👑 北部不分拉超級知識王！' : correctCount >= Math.ceil(totalQ * 0.6) ? '🌟 資深活人夥伴！' : '💪 多來跟團聊聊天就全會啦！';
 
         container.innerHTML = `
           <div class="animate-pop-reveal space-y-4">
             <div class="dora-card bg-[#0096e1] p-6 text-center text-white">
-              <div class="text-xs font-black text-[#ffd400]">知識王挑戰完成！</div>
-              <div class="mt-2 text-4xl font-black text-[#ffd400]">${totalScore} <span class="text-lg text-white">分</span></div>
-              <h2 class="mt-2 text-xl font-black">${badge}</h2>
-              <button type="button" id="retake-trivia-btn" class="mt-5 w-full rounded-2xl border-2 border-[#1e293b] bg-[#ffd400] py-3 text-sm font-black text-[#1e293b] active:scale-95">再挑戰一次</button>
+              <div class="text-xs font-black text-[#ffd400]">挑戰完成！</div>
+              <div class="mt-2 text-5xl font-black text-[#ffd400]">${score}<span class="text-2xl text-white"> 分</span></div>
+              <p class="mt-2 text-sm font-black">答對 ${correctCount} / ${totalQ} 題・${rankText}</p>
             </div>
 
-            <div class="dora-card p-5 space-y-3">
-              <h3 class="text-base font-black text-[#0077b6]">答案與解析回顧</h3>
-              ${results.map(({ item, picked, isCorrect }) => {
-                const pickedText = picked.length > 0 ? picked.map((idx) => item.opts[idx]).join('、') : '未作答';
-                const ansText = item.ans.map((idx) => item.opts[idx]).join('、');
+            <div class="space-y-3">
+              ${TRIVIA_QUESTIONS.map((q, i) => {
+                const userPicked = triviaAnswers[i] || [];
+                const ok = isTriviaCorrect(q, userPicked);
+                const userText = userPicked.length > 0 ? userPicked.map((idx) => q.opts[idx]).join('、') : '未作答';
+                const ansText = q.ans.map((idx) => q.opts[idx]).join('、');
                 return `
-                  <div class="rounded-2xl border-2 p-3.5 ${isCorrect ? 'border-emerald-400 bg-emerald-50' : 'border-rose-300 bg-rose-50'}">
-                    <div class="flex items-start justify-between gap-2">
-                      <div class="text-sm font-black text-[#1e293b]">${item.q}</div>
-                      <span class="shrink-0 rounded-full px-2 py-0.5 text-xs font-black ${isCorrect ? 'bg-emerald-500 text-white' : 'bg-[#e60012] text-white'}">${isCorrect ? '答對' : '答錯'}</span>
-                    </div>
-                    <div class="mt-2 text-xs font-bold text-slate-600">你的答案：${pickedText}</div>
-                    ${!isCorrect ? `<div class="mt-0.5 text-xs font-black text-emerald-700">正確答案：${ansText}</div>` : ''}
-                    <div class="mt-1.5 text-xs font-bold text-slate-500">${item.explain}</div>
+                  <div class="dora-card-soft p-4 space-y-1.5 border-2 ${ok ? 'border-emerald-300 bg-emerald-50' : 'border-rose-300 bg-rose-50'}">
+                    <div class="text-sm font-black text-[#1e293b]">${ok ? '✅' : '❌'} ${q.q}</div>
+                    <div class="text-xs font-bold text-slate-600">你的答案：${userText}</div>
+                    ${ok ? '' : `<div class="text-xs font-black text-emerald-700">正確答案：${ansText}</div>`}
+                    <div class="text-xs font-bold text-slate-500 pt-0.5">${q.explain}</div>
                   </div>
                 `;
               }).join('')}
             </div>
+
+            <button type="button" id="retake-trivia-btn" class="w-full rounded-2xl border-2 border-[#1e293b] bg-[#ffd400] py-3 text-sm font-black text-[#1e293b] active:scale-95">再挑戰一次</button>
           </div>
         `;
         const rect = container.getBoundingClientRect();
         launchConfetti(rect.left + rect.width / 2, rect.top + 100);
         document.getElementById('retake-trivia-btn')?.addEventListener('click', () => {
           triviaStep = 0;
-          triviaAnswers = TRIVIA_QUESTIONS.map(() => []);
+          triviaAnswers = [];
           renderTriviaPage();
         });
       }
@@ -2080,9 +2058,7 @@
 
         const points = YEARLY_TREND_DATA.map((d, idx) => {
           const cx = padLeft + stepX * idx + stepX / 2;
-          // 藍色柱狀圖（開團數）集中在下半部
           const barH = (d.events / 140) * (plotH * 0.48);
-          // 黃色折線（參與人次）整體往上拉開到上半部
           const lineY = padTop + (1 - d.participants / 950) * (plotH * 0.56);
           return { ...d, idx, cx, barH, barY: padTop + plotH - barH, lineY };
         });
@@ -2167,7 +2143,6 @@
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
 
-      // 四次元百寶袋數字跳動動畫（延遲 0.25s 啟動，2.2s easeOutQuint 明顯減速煞車，並同步動畫歷年成長 2022*～2026 的全部柱子、折線、圓點與數字）
       function animatePocketCounts() {
         const els = document.querySelectorAll('.pocket-count');
         if (!els.length) return;
@@ -2177,7 +2152,6 @@
         const detailEl = document.getElementById('trend-detail-card');
         const polylineEl = document.getElementById('trend-polyline');
 
-        // 計算與 renderTrendChart 相同的座標基準
         const width = 420, height = 240, padLeft = 10, padRight = 10, padTop = 34, padBottom = 34;
         const plotW = width - padLeft - padRight, plotH = height - padTop - padBottom;
         const baselineY = padTop + plotH;
@@ -2303,9 +2277,6 @@
         document.getElementById('open-video-btn')?.addEventListener('click', openVideoLightbox);
         document.getElementById('video-lb-close')?.addEventListener('click', () => closeVideoLightbox());
         vlbEl?.addEventListener('click', (e) => { if (e.target === vlbEl) closeVideoLightbox(); });
-        if (RECAP_VIDEO_URL) {
-          document.getElementById('video-link-hint')?.classList.add('hidden');
-        }
 
         window.addEventListener('popstate', (e) => {
           isHandlingPopstate = true;
