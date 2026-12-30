@@ -470,12 +470,13 @@
         </div>
       </section>
 
-      <!-- 分頁 4：玩咖測驗（置中適中閱讀寬度，雙子分頁：玩咖測驗｜命運轉盤） -->
+      <!-- 分頁 4：玩咖測驗（置中適中閱讀寬度，三子分頁：玩咖測驗｜命運轉盤｜知識王） -->
       <section id="tab-quiz" role="tabpanel" aria-labelledby="nav-quiz" class="tab-panel hidden space-y-4">
         <div class="sticky top-[58px] z-20 -mx-4 bg-[#f7fcff]/95 px-4 py-2 backdrop-blur-md md:-mx-6 md:px-6">
-          <div role="tablist" aria-label="測驗子分類" class="mx-auto grid max-w-xs grid-cols-2 gap-2">
+          <div role="tablist" aria-label="測驗子分類" class="mx-auto grid max-w-sm grid-cols-3 gap-1.5">
             <button type="button" role="tab" data-quiz-subtab="personality" aria-selected="true" class="quiz-subtab-btn rounded-full border-2 border-[#1e293b] bg-[#0096e1] px-2 py-2 text-center text-xs font-black text-white shadow-[0_2px_0_rgba(30,41,59,0.22)] transition active:scale-95">玩咖測驗</button>
             <button type="button" role="tab" data-quiz-subtab="wheel" aria-selected="false" class="quiz-subtab-btn rounded-full border-2 border-sky-200 bg-white px-2 py-2 text-center text-xs font-black text-slate-600 transition active:scale-95">命運轉盤</button>
+            <button type="button" role="tab" data-quiz-subtab="trivia" aria-selected="false" class="quiz-subtab-btn rounded-full border-2 border-sky-200 bg-white px-2 py-2 text-center text-xs font-black text-slate-600 transition active:scale-95">知識王</button>
           </div>
         </div>
         <div id="quiz-subpanel-personality" class="mx-auto w-full max-w-xl">
@@ -483,6 +484,9 @@
         </div>
         <div id="quiz-subpanel-wheel" class="mx-auto hidden w-full max-w-xl">
           <div id="wheel-container"></div>
+        </div>
+        <div id="quiz-subpanel-trivia" class="mx-auto hidden w-full max-w-xl">
+          <div id="trivia-container"></div>
         </div>
       </section>
     </main>
@@ -574,6 +578,7 @@
       let activeQuizSubtab = 'personality';
       let currentLightboxList = [];
       let currentLightboxIdx = 0;
+
       function openLightbox(item, list = [], idx = 0) {
         const lb = document.getElementById('gallery-lightbox');
         const img = document.getElementById('lb-img');
@@ -1851,10 +1856,195 @@
         });
       }
 
+      // 知識王題庫（4 題，含第 3 題複選）
+      const TRIVIA_QUESTIONS = [
+        {
+          q: '1. 北部不分拉創立於何年？',
+          multi: false,
+          opts: ['2020', '2021', '2022', '2023'],
+          ans: [1],
+          explain: '我們創立於 2021 年 10 月，到 2026 年已經是創群第 5 年囉！',
+        },
+        {
+          q: '2. 下列哪個是咱群的核心價值？',
+          multi: false,
+          opts: ['同理', '共融', '多元', '成長', 'YOLO', '以上皆是'],
+          ans: [5],
+          explain: '沒錯！同理、共融、多元、成長、YOLO 全都是北部不分拉的核心價值。',
+        },
+        {
+          q: '3. 我怕忘記雙月月底結算..怎辦？（複選）',
+          multi: true,
+          opts: ['等群長@我', '等群長小統計', '主動參加活動抵發言數', '(設行事曆)主動浮出來聊天'],
+          ans: [2, 3],
+          explain: '主動參加活動抵發言數、或設好行事曆主動浮出來聊天，就完全不用怕囉！',
+        },
+        {
+          q: '4. 群裡單身比例約幾%？',
+          multi: false,
+          opts: ['33%', '66%', '99%'],
+          ans: [1],
+          explain: '群裡單身比例約 66%！歡迎多多參加活動認識新朋友。',
+        },
+      ];
+      let triviaStep = -1;
+      let triviaAnswers = [];
+
+      function renderTriviaPage() {
+        const container = document.getElementById('trivia-container');
+        if (!container) return;
+
+        if (triviaStep === -1) {
+          container.innerHTML = `
+            <div class="dora-card bg-[#0096e1] p-6 text-center text-white">
+              <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-[3px] border-[#1e293b] bg-[#ffd400] text-2xl font-black text-[#1e293b]">🏆</div>
+              <h2 class="mt-4 text-2xl font-black">不分拉知識王</h2>
+              <p class="mt-2 text-sm font-bold text-sky-100">共 ${TRIVIA_QUESTIONS.length} 題，測測你有多了解北部不分拉！</p>
+              <button type="button" id="start-trivia-btn" class="mt-6 w-full rounded-2xl border-[3px] border-[#1e293b] bg-[#ffd400] py-3.5 text-base font-black text-[#1e293b] shadow-[0_4px_0_rgba(30,41,59,0.28)] transition active:scale-95">開始挑戰</button>
+            </div>
+          `;
+          document.getElementById('start-trivia-btn')?.addEventListener('click', () => {
+            triviaStep = 0;
+            triviaAnswers = TRIVIA_QUESTIONS.map(() => []);
+            renderTriviaPage();
+          });
+          return;
+        }
+
+        if (triviaStep >= 0 && triviaStep < TRIVIA_QUESTIONS.length) {
+          const item = TRIVIA_QUESTIONS[triviaStep];
+          const selected = triviaAnswers[triviaStep] || [];
+          const progressPct = Math.round(((triviaStep + 1) / TRIVIA_QUESTIONS.length) * 100);
+          const isLast = triviaStep + 1 === TRIVIA_QUESTIONS.length;
+
+          container.innerHTML = `
+            <div class="dora-card p-5">
+              <div class="flex items-center justify-between text-xs font-black text-[#0077b6]">
+                <span>第 ${triviaStep + 1} / ${TRIVIA_QUESTIONS.length} 題 ${item.multi ? '（複選）' : ''}</span>
+                <span>${progressPct}%</span>
+              </div>
+              <div class="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-sky-100">
+                <div class="h-full rounded-full bg-[#0096e1] transition-all duration-300" style="width:${progressPct}%"></div>
+              </div>
+              <h3 class="mt-5 text-base font-black text-[#1e293b]">${item.q}</h3>
+              <div class="mt-4 space-y-2.5">
+                ${item.opts.map((opt, idx) => {
+                  const picked = selected.includes(idx);
+                  const cls = picked
+                    ? 'border-[#0096e1] bg-sky-100 ring-2 ring-[#0096e1]/30'
+                    : 'border-sky-200 bg-[#f4fbff] hover:border-[#0096e1]';
+                  return `
+                    <button type="button" data-trivia-idx="${idx}" class="trivia-opt-btn flex w-full items-center justify-between gap-3 rounded-2xl border-2 p-3.5 text-left transition active:scale-[0.98] ${cls}">
+                      <span class="text-sm font-bold text-[#1e293b]">${item.multi ? (picked ? '☑ ' : '☐ ') : ''}${opt}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="mt-5 flex items-center justify-between gap-2">
+                ${triviaStep > 0
+                  ? `<button type="button" id="trivia-prev-btn" class="rounded-xl px-3 py-2 text-xs font-black text-slate-500 transition hover:bg-slate-100">← 上一題</button>`
+                  : `<span></span>`
+                }
+                ${item.multi
+                  ? `<button type="button" id="trivia-next-btn" ${selected.length === 0 ? 'disabled' : ''} class="rounded-2xl border-2 border-[#1e293b] bg-[#0096e1] px-5 py-2.5 text-sm font-black text-white shadow-[0_3px_0_rgba(30,41,59,0.22)] transition active:scale-95 disabled:opacity-40">${isLast ? '送出看成績 🏆' : '下一題 →'}</button>`
+                  : (selected.length > 0 ? `<button type="button" id="trivia-next-btn" class="rounded-2xl border-2 border-[#1e293b] bg-[#ffd400] px-5 py-2.5 text-sm font-black text-[#1e293b] shadow-[0_3px_0_rgba(30,41,59,0.22)] transition active:scale-95">${isLast ? '送出看成績 🏆' : '下一題 →'}</button>` : '')
+                }
+              </div>
+            </div>
+          `;
+
+          container.querySelectorAll('.trivia-opt-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const idx = Number(btn.getAttribute('data-trivia-idx'));
+              if (item.multi) {
+                const cur = triviaAnswers[triviaStep] || [];
+                triviaAnswers[triviaStep] = cur.includes(idx)
+                  ? cur.filter((i) => i !== idx)
+                  : [...cur, idx];
+                renderTriviaPage();
+              } else {
+                triviaAnswers[triviaStep] = [idx];
+                if (!isLast) {
+                  triviaStep++;
+                }
+                renderTriviaPage();
+              }
+            });
+          });
+
+          document.getElementById('trivia-prev-btn')?.addEventListener('click', () => {
+            if (triviaStep > 0) {
+              triviaStep--;
+              renderTriviaPage();
+            }
+          });
+
+          document.getElementById('trivia-next-btn')?.addEventListener('click', () => {
+            if (item.multi && (triviaAnswers[triviaStep] || []).length === 0) return;
+            triviaStep++;
+            renderTriviaPage();
+          });
+          return;
+        }
+
+        const results = TRIVIA_QUESTIONS.map((item, i) => {
+          const picked = triviaAnswers[i] || [];
+          const isCorrect =
+            picked.length === item.ans.length &&
+            item.ans.every((idx) => picked.includes(idx));
+          return { item, picked, isCorrect };
+        });
+        const totalScore = results.filter((r) => r.isCorrect).length * 25;
+
+        const badge =
+          totalScore === 100 ? '不分拉骨灰級鐵粉 👑' :
+          totalScore >= 75 ? '超懂玩資深夥伴 🌟' :
+          totalScore >= 50 ? '潛力新星玩家 ✨' : '歡迎多多浮水聊天 💙';
+
+        container.innerHTML = `
+          <div class="animate-pop-reveal space-y-4">
+            <div class="dora-card bg-[#0096e1] p-6 text-center text-white">
+              <div class="text-xs font-black text-[#ffd400]">知識王挑戰完成！</div>
+              <div class="mt-2 text-4xl font-black text-[#ffd400]">${totalScore} <span class="text-lg text-white">分</span></div>
+              <h2 class="mt-2 text-xl font-black">${badge}</h2>
+              <button type="button" id="retake-trivia-btn" class="mt-5 w-full rounded-2xl border-2 border-[#1e293b] bg-[#ffd400] py-3 text-sm font-black text-[#1e293b] active:scale-95">再挑戰一次</button>
+            </div>
+
+            <div class="dora-card p-5 space-y-3">
+              <h3 class="text-base font-black text-[#0077b6]">答案與解析回顧</h3>
+              ${results.map(({ item, picked, isCorrect }) => {
+                const pickedText = picked.length > 0 ? picked.map((idx) => item.opts[idx]).join('、') : '未作答';
+                const ansText = item.ans.map((idx) => item.opts[idx]).join('、');
+                return `
+                  <div class="rounded-2xl border-2 p-3.5 ${isCorrect ? 'border-emerald-400 bg-emerald-50' : 'border-rose-300 bg-rose-50'}">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="text-sm font-black text-[#1e293b]">${item.q}</div>
+                      <span class="shrink-0 rounded-full px-2 py-0.5 text-xs font-black ${isCorrect ? 'bg-emerald-500 text-white' : 'bg-[#e60012] text-white'}">${isCorrect ? '答對' : '答錯'}</span>
+                    </div>
+                    <div class="mt-2 text-xs font-bold text-slate-600">你的答案：${pickedText}</div>
+                    ${!isCorrect ? `<div class="mt-0.5 text-xs font-black text-emerald-700">正確答案：${ansText}</div>` : ''}
+                    <div class="mt-1.5 text-xs font-bold text-slate-500">${item.explain}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+        const rect = container.getBoundingClientRect();
+        launchConfetti(rect.left + rect.width / 2, rect.top + 100);
+        document.getElementById('retake-trivia-btn')?.addEventListener('click', () => {
+          triviaStep = 0;
+          triviaAnswers = TRIVIA_QUESTIONS.map(() => []);
+          renderTriviaPage();
+        });
+      }
+
       function switchQuizSubtab(subtabKey) {
         activeQuizSubtab = subtabKey;
         document.getElementById('quiz-subpanel-personality')?.classList.toggle('hidden', subtabKey !== 'personality');
         document.getElementById('quiz-subpanel-wheel')?.classList.toggle('hidden', subtabKey !== 'wheel');
+        document.getElementById('quiz-subpanel-trivia')?.classList.toggle('hidden', subtabKey !== 'trivia');
         document.querySelectorAll('.quiz-subtab-btn').forEach((btn) => {
           const active = btn.getAttribute('data-quiz-subtab') === subtabKey;
           btn.setAttribute('aria-selected', String(active));
@@ -1865,6 +2055,7 @@
           }`;
         });
         if (subtabKey === 'wheel') renderWheelPage();
+        else if (subtabKey === 'trivia') renderTriviaPage();
       }
 
       function renderTrendDetail(index) {
@@ -2155,6 +2346,7 @@
         renderHostInnovationLeaderboard();
         renderQuizPage();
         renderWheelPage();
+        renderTriviaPage();
         switchQuizSubtab(activeQuizSubtab);
         switchLeaderboardSubtab(activeLeaderboardSubtab);
         try { history.replaceState({ tab: DEFAULT_TAB }, ''); } catch (e) {}
