@@ -156,22 +156,11 @@
   <canvas id="confetti-canvas" class="pointer-events-none fixed inset-0 z-50 h-full w-full"></canvas>
 
   <div class="mx-auto flex min-h-dvh w-full max-w-5xl flex-col bg-[#f7fcff] shadow-xl">
-    <!-- 頂部：紅項圈＋立體金鈴鐺標題列 -->
-    <header class="sticky top-0 z-30 border-b-[4px] border-[#e60012] bg-white/95 px-4 py-2.5 backdrop-blur-md">
-      <div class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <button id="dora-bell-trigger" type="button" class="dora-bell-btn shrink-0" aria-label="搖響哆啦鈴鐺">
-            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none">
-              <line x1="2" y1="9" x2="22" y2="9" stroke="#1e293b" stroke-width="2.2" />
-              <circle cx="12" cy="14" r="2.2" fill="#1e293b" />
-              <line x1="12" y1="16" x2="12" y2="21" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" />
-            </svg>
-          </button>
-          <h1 id="page-title" class="text-base font-black tracking-wide text-[#0077b6] sm:text-lg">不分拉</h1>
-        </div>
-
+    <!-- 頂部：桌面版紅項圈置中導覽列（手機版隱藏，空間全留給內容） -->
+    <header class="sticky top-0 z-30 hidden md:block border-b-[4px] border-[#e60012] bg-white/95 px-4 py-2.5 backdrop-blur-md">
+      <div class="flex items-center justify-center gap-3">
         <!-- 桌面頂部導覽列 -->
-        <div role="tablist" aria-label="桌面主導覽列" class="hidden md:flex items-center gap-2">
+        <div role="tablist" aria-label="桌面主導覽列" class="flex items-center gap-2">
           <button type="button" role="tab" data-tab="home" aria-controls="tab-home" aria-selected="true" class="nav-btn flex items-center gap-1.5 rounded-full border-2 border-transparent px-4 py-1.5 text-xs font-black text-slate-500 transition hover:bg-sky-50 active:scale-95">
             <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a10 10 0 0 0-20 0"/><path d="M6 17a6 6 0 0 1 12 0"/><path d="M10 17a2 2 0 0 1 4 0"/></svg>
             <span>不分拉</span>
@@ -189,8 +178,6 @@
             <span>竹蜻蜓</span>
           </button>
         </div>
-
-        <span class="h-[34px] w-[34px] md:hidden" aria-hidden="true"></span>
       </div>
     </header>
 
@@ -288,7 +275,7 @@
 
       <!-- 分頁 1：排行榜 -->
       <section id="tab-leaderboard" role="tabpanel" aria-labelledby="nav-leaderboard" class="tab-panel hidden space-y-4">
-        <div class="sticky top-[58px] z-20 -mx-4 bg-[#f7fcff]/95 px-4 py-2 backdrop-blur-md md:-mx-6 md:px-6">
+        <div class="sticky top-0 md:top-[58px] z-20 -mx-4 bg-[#f7fcff]/95 px-4 py-2 backdrop-blur-md md:-mx-6 md:px-6">
           <div role="tablist" aria-label="排行榜子分類" class="grid grid-cols-5 gap-1.5 md:mx-auto md:max-w-lg md:gap-2">
             <button type="button" role="tab" data-subtab="category" aria-selected="true" class="lb-subtab-btn rounded-full px-1 py-2 text-center text-xs font-black transition active:scale-95">活動類型</button>
             <button type="button" role="tab" data-subtab="host-count" aria-selected="false" class="lb-subtab-btn rounded-full px-1 py-2 text-center text-xs font-black transition active:scale-95">開團王</button>
@@ -381,7 +368,7 @@
 
       <!-- 分頁 2：照片牆 -->
       <section id="tab-gallery" role="tabpanel" aria-labelledby="nav-gallery" class="tab-panel hidden space-y-4">
-        <div class="sticky top-[58px] z-20 -mx-4 bg-[#f7fcff]/95 px-4 py-2 backdrop-blur-md md:-mx-6 md:px-6">
+        <div class="sticky top-0 md:top-[58px] z-20 -mx-4 bg-[#f7fcff]/95 px-4 py-2 backdrop-blur-md md:-mx-6 md:px-6">
           <div id="gallery-filter-bar" class="flex items-center gap-1.5"></div>
         </div>
         <div id="gallery-grid" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"></div>
@@ -434,7 +421,7 @@
 
       <!-- 分頁 4：竹蜻蜓（三子分頁：玩咖測驗｜命運轉盤｜知識王） -->
       <section id="tab-quiz" role="tabpanel" aria-labelledby="nav-quiz" class="tab-panel hidden space-y-4">
-        <div class="sticky top-[58px] z-20 -mx-4 bg-[#f7fcff]/95 px-4 py-2 backdrop-blur-md md:-mx-6 md:px-6">
+        <div class="sticky top-0 md:top-[58px] z-20 -mx-4 bg-[#f7fcff]/95 px-4 py-2 backdrop-blur-md md:-mx-6 md:px-6">
           <div role="tablist" aria-label="測驗子分類" class="mx-auto grid max-w-sm grid-cols-3 gap-1.5">
             <button type="button" role="tab" data-quiz-subtab="personality" aria-selected="true" class="quiz-subtab-btn rounded-full border-2 border-[#1e293b] bg-[#0096e1] px-2 py-2 text-center text-xs font-black text-white shadow-[0_2px_0_rgba(30,41,59,0.22)] transition active:scale-95">玩咖測驗</button>
             <button type="button" role="tab" data-quiz-subtab="wheel" aria-selected="false" class="quiz-subtab-btn rounded-full border-2 border-sky-200 bg-white px-2 py-2 text-center text-xs font-black text-slate-600 transition active:scale-95">命運轉盤</button>
@@ -2131,7 +2118,8 @@
         const target = TAB_TITLES[tabKey] ? tabKey : DEFAULT_TAB;
         const prevTab = activeTab;
         activeTab = target;
-        document.getElementById('page-title').textContent = TAB_TITLES[target];
+        const titleEl = document.getElementById('page-title');
+        if (titleEl) titleEl.textContent = TAB_TITLES[target];
         document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('hidden', p.id !== `tab-${target}`));
         document.querySelectorAll('.nav-btn').forEach((btn) => {
           btn.setAttribute('aria-selected', String(btn.getAttribute('data-tab') === target));
