@@ -150,6 +150,22 @@
     .cv-circle-btn[data-active="false"] {
       animation: softPulseRing 2.2s ease-in-out infinite;
     }
+
+    /* 翻牌問號卡 3D 翻轉效果 */
+    .flip-card { perspective: 900px; }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-card.is-flipped .flip-card-inner { transform: rotateY(180deg); }
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back { transform: rotateY(180deg); }
   </style>
 </head>
 <body class="min-h-dvh antialiased">
@@ -288,10 +304,13 @@
         <div id="subtab-category" class="lb-subpanel space-y-5">
           <div class="dora-card p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="text-base font-black text-[#0077b6]">活動類型排行前三名</h3>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-base font-black text-[#0077b6]">活動類型排行前三名</h3>
+                <span id="category-guess-badge" class="rounded-full border border-[#1e293b] bg-[#ffd400] px-2.5 py-0.5 text-[11px] font-black text-[#1e293b] shadow-[0_2px_0_rgba(30,41,59,0.18)]">點我猜猜看</span>
+              </div>
               <button type="button" id="reset-category-guess-btn" class="hidden rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">重猜</button>
             </div>
-            <p id="category-guess-hint" class="text-xs font-bold text-slate-500">猜猜看哪個是 2026 活動類型第一名？</p>
+            <p id="category-guess-hint" class="text-xs font-black text-[#0077b6]">猜猜看哪一個才是 2026 冠軍？👇</p>
             <div id="category-quiz-options" class="space-y-2.5"></div>
             <div id="podium-container" class="hidden grid grid-cols-3 items-end gap-2 pt-2"></div>
           </div>
@@ -831,7 +850,14 @@
         { id: 'dining_1st', label: '聚餐', isCorrect: false },
         { id: 'badminton_1st', label: '羽球', isCorrect: false },
       ];
-      let categoryShuffledChoices = [...CATEGORY_ORDER_CHOICES].sort(() => Math.random() - 0.5);
+      function shuffleCategoryChoices() {
+        let arr;
+        do {
+          arr = [...CATEGORY_ORDER_CHOICES].sort(() => Math.random() - 0.5);
+        } while (arr[0].isCorrect && arr[1].id === 'dining_1st');
+        return arr;
+      }
+      let categoryShuffledChoices = shuffleCategoryChoices();
       let categoryWrongAttemptId = null;
       let categoryGuessSolved = false;
 
@@ -1344,10 +1370,12 @@
         const optionsEl = document.getElementById('category-quiz-options');
         const podiumEl = document.getElementById('podium-container');
         const resetBtn = document.getElementById('reset-category-guess-btn');
+        const badgeEl = document.getElementById('category-guess-badge');
         const hintEl = document.getElementById('category-guess-hint');
         if (!optionsEl || !podiumEl) return;
 
         if (resetBtn) resetBtn.classList.toggle('hidden', !categoryGuessSolved);
+        if (badgeEl) badgeEl.classList.toggle('hidden', categoryGuessSolved);
 
         if (categoryGuessSolved) {
           optionsEl.classList.add('hidden');
@@ -1374,22 +1402,44 @@
 
         optionsEl.classList.remove('hidden');
         podiumEl.classList.add('hidden');
-        if (hintEl) hintEl.textContent = '猜猜看哪個是 2026 活動類型第一名？';
-        const labels = ['A', 'B', 'C'];
-        optionsEl.innerHTML = categoryShuffledChoices.map((choice, idx) => {
-          const isWrong = categoryWrongAttemptId === choice.id;
-          return `
-            <button type="button" data-choice-id="${choice.id}" class="cat-order-choice-btn flex w-full items-center justify-between gap-2 rounded-2xl border-2 p-3 text-left transition active:scale-[0.98] ${
-              isWrong ? 'border-[#e60012] bg-rose-50 animate-shake' : 'border-[#1e293b] bg-white hover:bg-sky-50'
-            }">
-              <div class="flex items-center gap-2.5">
-                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0096e1] text-xs font-black text-white">${labels[idx]}</span>
-                <span class="text-sm font-black text-[#1e293b]">${choice.label}</span>
-              </div>
-              <span class="text-xs font-black ${isWrong ? 'text-[#e60012]' : 'text-slate-400'}">${isWrong ? '再猜一次' : '選擇'}</span>
-            </button>
-          `;
-        }).join('');
+        if (hintEl) hintEl.textContent = '哪一張才是 2026 活動類型冠軍？點卡片翻牌揭曉 👇';
+        optionsEl.innerHTML = `
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+            ${categoryShuffledChoices.map((choice) => {
+              const isWrong = categoryWrongAttemptId === choice.id;
+              return `
+                <button
+                  type="button"
+                  data-choice-id="${choice.id}"
+                  class="cat-order-choice-btn flip-card ${isWrong ? 'is-flipped animate-shake' : ''} relative h-[132px] w-full text-center focus:outline-none active:scale-95 transition-transform"
+                >
+                  <div class="flip-card-inner">
+                    <!-- 正面：問號盲盒面 -->
+                    <div class="flip-face absolute inset-0 flex flex-col items-center justify-between rounded-2xl border-[2.5px] border-[#1e293b] bg-gradient-to-b from-[#fffdf0] to-[#e6f6ff] p-2.5 shadow-[0_4px_0_rgba(30,41,59,0.2)]">
+                      <span class="flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#1e293b] bg-[#ffd400] text-xl font-black text-[#1e293b]">？</span>
+                      <div class="text-base font-black text-[#1e293b]">${choice.label}</div>
+                      <span class="rounded-full bg-[#0096e1] px-2.5 py-0.5 text-[11px] font-black text-white">點我翻牌</span>
+                    </div>
+                    <!-- 背面：依是否正解顯示不同內容 -->
+                    ${choice.isCorrect ? `
+                    <div class="flip-face flip-back absolute inset-0 flex flex-col items-center justify-center rounded-2xl border-[2.5px] border-[#1e293b] bg-[#ffd400] p-2 shadow-[0_4px_0_rgba(30,41,59,0.2)]">
+                      <span class="text-2xl">🎉</span>
+                      <span class="mt-1 text-sm font-black text-[#1e293b]">答對囉！</span>
+                      <span class="mt-0.5 text-[11px] font-bold text-[#0077b6]">揭曉前三名</span>
+                    </div>
+                    ` : `
+                    <div class="flip-face flip-back absolute inset-0 flex flex-col items-center justify-center rounded-2xl border-[2.5px] border-[#e60012] bg-rose-50 p-2 shadow-[0_4px_0_rgba(230,0,18,0.2)]">
+                      <span class="text-2xl">🙈</span>
+                      <span class="mt-1 text-sm font-black text-[#e60012]">不是喔！</span>
+                      <span class="mt-0.5 text-[11px] font-bold text-rose-500">翻別張試試</span>
+                    </div>
+                    `}
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
 
         optionsEl.querySelectorAll('.cat-order-choice-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -1397,15 +1447,19 @@
             const picked = categoryShuffledChoices.find((c) => c.id === id);
             if (!picked) return;
             if (picked.isCorrect) {
-              categoryGuessSolved = true;
-              categoryWrongAttemptId = null;
-              try { localStorage.setItem(CATEGORY_GUESS_STORAGE_KEY, 'true'); } catch (e) {}
-              const rect = optionsEl.getBoundingClientRect();
+              btn.classList.add('is-flipped');
+              const rect = btn.getBoundingClientRect();
               launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+              setTimeout(() => {
+                categoryGuessSolved = true;
+                categoryWrongAttemptId = null;
+                try { localStorage.setItem(CATEGORY_GUESS_STORAGE_KEY, 'true'); } catch (e) {}
+                renderCategoryTop3Puzzle();
+              }, 380);
             } else {
               categoryWrongAttemptId = id;
+              renderCategoryTop3Puzzle();
             }
-            renderCategoryTop3Puzzle();
           });
         });
       }
@@ -2250,7 +2304,7 @@
         document.getElementById('reset-category-guess-btn')?.addEventListener('click', () => {
           categoryGuessSolved = false;
           categoryWrongAttemptId = null;
-          categoryShuffledChoices = [...CATEGORY_ORDER_CHOICES].sort(() => Math.random() - 0.5);
+          categoryShuffledChoices = shuffleCategoryChoices();
           try { localStorage.removeItem(CATEGORY_GUESS_STORAGE_KEY); } catch (e) {}
           renderCategoryTop3Puzzle();
         });
